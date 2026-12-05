@@ -222,9 +222,56 @@ h3 {
 
 /* ═════════ month by month: a ranking inside each month ═════════ */
 
-.runs {
-  display: grid;
-  gap: 18px;
+.months {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 16px;
+  padding-bottom: 2px;
+}
+
+.months::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s,
+    transform 0.12s ease-out;
+}
+
+.chip:active {
+  transform: scale(0.95);
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover {
+    color: var(--ink);
+  }
+
+  .chip[aria-pressed='true']:hover {
+    color: var(--on-accent);
+  }
+}
+
+.run {
+  animation: view-in 0.2s ease-out;
 }
 
 .run h4 {
