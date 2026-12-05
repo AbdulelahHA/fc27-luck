@@ -237,6 +237,54 @@
       "max": 38472,
       "maxDay": "2026-09-17",
       "card": "/27/player/13/rodrigo-hernandez-cascante"
+    },
+    "Schlotterbeck|normal|2026-09|console": {
+      "avg": 20270,
+      "max": 37615,
+      "maxDay": "2026-09-17",
+      "card": "/27/player/739/nico-schlotterbeck"
+    },
+    "Donnarumma|normal|2026-09|console": {
+      "avg": 46674,
+      "max": 65733,
+      "maxDay": "2026-09-20",
+      "card": "/27/player/67/gianluigi-donnarumma"
+    },
+    "Donnarumma|inform|2026-12|console": {
+      "avg": 38033,
+      "max": 39441,
+      "maxDay": "2026-12-02",
+      "card": "/27/player/23168/gianluigi-donnarumma"
+    },
+    "Gyokeres|inform|2026-10|console": {
+      "avg": 58075,
+      "max": 66776,
+      "maxDay": "2026-10-29",
+      "card": "/27/player/23056/viktor-gyokeres"
+    },
+    "Hakimi|normal|2026-11|console": {
+      "avg": 62327,
+      "max": 103349,
+      "maxDay": "2026-11-01",
+      "card": "/27/player/102/achraf-hakimi"
+    },
+    "Lammens|special|2026-11|console": {
+      "avg": 58077,
+      "max": 112099,
+      "maxDay": "2026-11-06",
+      "card": "/27/player/24066/senne-lammens"
+    },
+    "Courtois|normal|2026-09|console": {
+      "avg": 74099,
+      "max": 96375,
+      "maxDay": "2026-09-20",
+      "card": "/27/player/98/thibaut-courtois"
+    },
+    "Doue|normal|2026-09|console": {
+      "avg": 44122,
+      "max": 63406,
+      "maxDay": "2026-09-20",
+      "card": "/27/player/653/desire-doue"
     }
   }
 }

@@ -76,7 +76,7 @@ export const BACKLOG: BacklogEntry[] = [
   e('Osama', '2026-09', 'Donnarumma', 'normal', false),
   e('Osama', '2026-09', 'Schlotterbeck', 'normal', false),
   e('Osama', '2026-10', 'Khadija', 'normal', false),
-  e('Osama', '2026-10', 'Gyokeres', 'normal', true),
+  e('Osama', '2026-10', 'Gyokeres', 'inform', true),
   e('Osama', '2026-10', 'James', 'normal', false),
   e('Osama', '2026-10', 'Kika', 'normal', true),
   e('Osama', '2026-10', 'Joao Neves', 'normal', false),
@@ -88,7 +88,7 @@ export const BACKLOG: BacklogEntry[] = [
   e('Osama', '2026-10', 'Buhl', 'inform', false, { special: 'Red' }),
   e('Osama', '2026-11', 'Hakimi', 'normal', true),
   e('Osama', '2026-11', 'Hakimi', 'normal', true),
-  e('Osama', '2026-11', 'Lammens', 'normal', false),
+  e('Osama', '2026-11', 'Lammens', 'special', false, { special: 'UCL RTTK' }),
   e('Osama', '2026-11', 'Gordon', 'special', false),
   e('Osama', '2026-12', 'Donnarumma', 'inform', false),
 
@@ -137,7 +137,7 @@ export const BACKLOG: BacklogEntry[] = [
   e('Mohammed', '2026-10', 'Juan Garcia', 'normal', false),
   e('Mohammed', '2026-10', 'Dumornay', 'normal', false),
   e('Mohammed', '2026-11', 'Hakimi', 'normal', false),
-  e('Mohammed', '2026-11', 'Lammens', 'normal', true),
+  e('Mohammed', '2026-11', 'Lammens', 'special', true, { special: 'UCL RTTK' }),
 ]
 
 /** Plausible coin ranges per card type, used only for the stand-in prices. */
