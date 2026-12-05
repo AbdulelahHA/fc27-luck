@@ -1,55 +1,61 @@
+import { colourOf, PLAYERS } from '../config/challenge'
 import { formatCoins, formatMonth } from '../lib/scoring'
-import type { MonthLeader } from '../lib/scoring'
+import type { MonthSplit } from '../lib/scoring'
 
 /**
- * One row per month, newest first: who led it, by how much, and how much of
- * that month's coins they took. The track is the month's whole haul, so the
- * bar is filling something real rather than running at an invented ceiling.
- * Horizontal against the ladder's columns, so the two never read alike.
+ * One bar per month, newest first, split by person: each segment is that
+ * person's coins, so the bar's length is the month's whole haul and the
+ * widest segment is who led it. Months share one scale, so a big month reads
+ * long — which the earlier single bar could not show at all.
+ *
+ * Segments are separated by a 2px gap of the surface rather than a stroke,
+ * and the legend above names every colour, so identity never rests on hue.
  */
 export function MonthLeaders({
   months,
-  me,
   onPick,
 }: {
-  months: MonthLeader[]
-  me: string
+  months: MonthSplit[]
   onPick: (owner: string) => void
 }) {
   if (months.length === 0) return null
+  const ceiling = Math.max(...months.map((m) => m.total), 1)
 
   return (
-    <ol className="runs">
-      {months.map((month) => {
-        const name = month.leaders.join(' and ')
-        const mine = month.leaders.includes(me)
-        return (
+    <>
+      <ul className="legend">
+        {PLAYERS.map((p) => (
+          <li key={p}>
+            <i style={{ background: colourOf(p) }} />
+            {p}
+          </li>
+        ))}
+      </ul>
+
+      <ol className="runs">
+        {months.map((month) => (
           <li className="run" key={month.month}>
             <span className="run-month">{formatMonth(month.month)}</span>
-            {month.leaders.length === 0 ? (
-              <span className="run-none">nothing scored</span>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  className={`run-name${mine ? ' is-you' : ''}`}
-                  onClick={() => onPick(month.leaders[0])}
-                >
-                  {name}
-                </button>
-                <span className="run-value">{formatCoins(month.total)}</span>
-                <span className="run-track">
-                  <i
+            <span className="run-total">{formatCoins(month.total)}</span>
+            <span className="run-bar" style={{ width: `${(month.total / ceiling) * 100}%` }}>
+              {month.shares
+                .filter((s) => s.total > 0)
+                .map((s) => (
+                  <button
+                    type="button"
+                    key={s.owner}
+                    title={`${s.owner}, ${formatCoins(s.total)}`}
                     style={{
-                      width: `${Math.round((month.total / Math.max(month.monthTotal, 1)) * 100)}%`,
+                      flexGrow: s.total,
+                      background: colourOf(s.owner),
                     }}
+                    onClick={() => onPick(s.owner)}
                   />
-                </span>
-              </>
-            )}
+                ))}
+            </span>
           </li>
-        )
-      })}
-    </ol>
+        ))}
+      </ol>
+    </>
   )
 }

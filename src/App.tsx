@@ -5,7 +5,7 @@ import { PersonPulls } from './components/PersonPulls'
 import { MonthLeaders } from './components/MonthLeaders'
 import { Tiers } from './components/Tiers'
 import { Ladder } from './components/Podium'
-import { monthLeaders, standings } from './lib/scoring'
+import { monthSplits, standings } from './lib/scoring'
 import { importBacklog } from './lib/importBacklog'
 import { openStore, stamp } from './lib/storage'
 import type { Pull } from './lib/types'
@@ -22,7 +22,8 @@ const newId = () =>
 
 export default function App() {
   const [pulls, setPulls] = useState<Pull[]>([])
-  const [me, setMe] = useState(() => localStorage.getItem(ME_KEY) ?? PLAYERS[0])
+  // Who is making a change, for the audit trail. The form asks who pulled a card.
+  const [me] = useState(() => localStorage.getItem(ME_KEY) ?? PLAYERS[0])
   const [tab, setTab] = useState<Tab>('table')
   const [viewing, setViewing] = useState<string | null>(null)
   const [editing, setEditing] = useState<Pull | null>(null)
@@ -49,7 +50,7 @@ export default function App() {
   }, [tab, viewing])
 
   const rows = useMemo(() => standings(pulls, PLAYERS, null), [pulls])
-  const months = useMemo(() => monthLeaders(pulls, PLAYERS), [pulls])
+  const months = useMemo(() => monthSplits(pulls, PLAYERS), [pulls])
 
   async function handleSubmit(draft: Omit<Pull, 'id' | 'deleted' | 'history'>) {
     setError(null)
@@ -113,19 +114,6 @@ export default function App() {
     <>
       <header className="masthead">
         <h1>{CHALLENGE_NAME}</h1>
-        <label className="whoami">
-          <select
-            value={me}
-            onChange={(e) => setMe(e.target.value)}
-            aria-label="Which player are you"
-          >
-            {PLAYERS.map((p) => (
-              <option key={p} value={p}>
-                {p}
-              </option>
-            ))}
-          </select>
-        </label>
       </header>
 
       <div className="shell">
@@ -135,14 +123,14 @@ export default function App() {
           <div className="view">
             {scored ? (
               <>
-                <Ladder rows={rows} me={me} onPick={setViewing} />
+                <Ladder rows={rows} onPick={setViewing} />
 
                 {months.length > 0 && (
                   <>
                     <div className="section-head">
                       <h3>Month by month</h3>
                     </div>
-                    <MonthLeaders months={months} me={me} onPick={setViewing} />
+                    <MonthLeaders months={months} onPick={setViewing} />
                   </>
                 )}
               </>

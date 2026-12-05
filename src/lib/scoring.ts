@@ -121,31 +121,31 @@ export function standings(pulls: Pull[], owners: string[], month: string | null)
   return rows
 }
 
-export interface MonthLeader {
+export interface MonthSplit {
   month: string
-  /** Everyone who led that month — more than one only on a tie. */
-  leaders: string[]
-  /** The leader's coins that month. */
+  /** Everyone's coins that month, which is the bar's length. */
   total: number
-  /** Everyone's coins that month, which is what the leader's share is of. */
-  monthTotal: number
+  /** Each person's coins that month, largest first. */
+  shares: { owner: string; total: number }[]
 }
 
 /**
- * Who led each month, newest first. A month where nothing scored is kept, so
- * the run reads as a continuous sequence rather than skipping the quiet ones.
+ * How each month's coins split between everyone, newest first. A month where
+ * nothing scored is dropped, since an empty bar says nothing.
  */
-export function monthLeaders(pulls: Pull[], owners: string[]): MonthLeader[] {
-  return monthsOf(pulls).map((month) => {
-    const rows = standings(pulls, owners, month)
-    const top = rows[0]?.total ?? 0
-    return {
-      month,
-      leaders: top > 0 ? rows.filter((r) => r.total === top).map((r) => r.owner) : [],
-      total: top,
-      monthTotal: rows.reduce((sum, r) => sum + r.total, 0),
-    }
-  })
+export function monthSplits(pulls: Pull[], owners: string[]): MonthSplit[] {
+  return monthsOf(pulls)
+    .map((month) => {
+      const rows = standings(pulls, owners, month)
+      return {
+        month,
+        total: rows.reduce((sum, r) => sum + r.total, 0),
+        shares: rows
+          .filter((r) => r.total > 0)
+          .map((r) => ({ owner: r.owner, total: r.total })),
+      }
+    })
+    .filter((m) => m.total > 0)
 }
 
 export function formatCoins(value: number): string {

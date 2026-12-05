@@ -31,6 +31,12 @@ export const CARD_TYPES: CardType[] = [
   { id: 'icon', label: 'Icon', short: 'ICON' },
 ]
 
+/** The person's own colour, by their place in PLAYERS. Four hues, no cycling. */
+export function colourOf(owner: string): string {
+  const i = PLAYERS.indexOf(owner)
+  return `var(--p${(i < 0 ? 0 : i % 4) + 1})`
+}
+
 export type Platform = 'pc' | 'console'
 
 /**
@@ -96,4 +102,4 @@ export const THRESHOLDS: ThresholdRule[] = [
   },
 ]
 
-export const CHALLENGE_NAME = 'Pack Luck'
+export const CHALLENGE_NAME = 'FC 27 Luck'

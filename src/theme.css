@@ -34,6 +34,14 @@
 
   --head-bg: #0d2a1b;
   --head-ink: #eef2ea;
+
+  /* One hue per person, in the fixed order the roster lists them. Colour
+     follows the person, never their rank, so a chart never repaints when
+     the table reorders. Validated as a categorical set on both surfaces. */
+  --p1: #257de0;
+  --p2: #f47230;
+  --p3: #00b894;
+  --p4: #f2a600;
   --net: rgba(255, 255, 255, 0.16);
   --band-h: 10px;
 }
@@ -76,6 +84,10 @@
     --head-bg: #050e09;
     --head-ink: #e9f1ec;
     --net: rgba(233, 241, 236, 0.14);
+    --p1: #338ced;
+    --p2: #e76624;
+    --p3: #00a888;
+    --p4: #d28e05;
     color-scheme: dark;
   }
 }
@@ -98,5 +110,9 @@
   --head-bg: #050e09;
   --head-ink: #e9f1ec;
   --net: rgba(233, 241, 236, 0.14);
+  --p1: #338ced;
+  --p2: #e76624;
+  --p3: #00a888;
+  --p4: #d28e05;
   color-scheme: dark;
 }

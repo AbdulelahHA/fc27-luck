@@ -1,19 +1,18 @@
+import { colourOf } from '../config/challenge'
 import { formatCoins } from '../lib/scoring'
 import type { Standing } from '../lib/types'
 
 /**
  * Every contender as a column on a shared baseline, tallest first, height
- * proportional to total coins. One hue: the top three take the ordinal steps,
- * everyone below shares the last one, so tone never contradicts height.
- * Each column opens that person's pulls.
+ * proportional to total coins. Each column takes that person's own colour,
+ * so the ladder and the month chart name the same people the same way, and
+ * reordering the table never repaints anyone. Each column opens their record.
  */
 export function Ladder({
   rows,
-  me,
   onPick,
 }: {
   rows: Standing[]
-  me: string
   onPick: (owner: string) => void
 }) {
   const ceiling = Math.max(...rows.map((r) => r.total), 1)
@@ -23,8 +22,7 @@ export function Ladder({
       {rows.map((row) => (
         <button
           type="button"
-          className={`rung${row.owner === me ? ' is-you' : ''}`}
-          data-rank={Math.min(row.rank, 4)}
+          className="rung"
           key={row.owner}
           onClick={() => onPick(row.owner)}
         >
@@ -32,7 +30,10 @@ export function Ladder({
           <span className="rung-value">{formatCoins(row.total)}</span>
           <span
             className="rung-bar"
-            style={{ height: `${Math.max((row.total / ceiling) * 100, 8)}%` }}
+            style={{
+              height: `${Math.max((row.total / ceiling) * 100, 8)}%`,
+              background: colourOf(row.owner),
+            }}
           >
             <span className="rung-rank">{row.rank}</span>
           </span>
