@@ -1,12 +1,12 @@
-import { colourOf } from '../config/challenge'
+import { stepAt } from '../config/challenge'
 import { formatCoins } from '../lib/scoring'
 import type { Standing } from '../lib/types'
 
 /**
  * Every contender as a column on a shared baseline, tallest first, height
- * proportional to total coins. Each column takes that person's own colour,
- * so the ladder and the month chart name the same people the same way, and
- * reordering the table never repaints anyone. Each column opens their record.
+ * proportional to total coins. One hue in four ordinal steps: a taller bar is
+ * a darker one, so tone and height say the same thing rather than competing.
+ * Each column opens that person's record.
  */
 export function Ladder({
   rows,
@@ -19,7 +19,7 @@ export function Ladder({
 
   return (
     <div className="ladder">
-      {rows.map((row) => (
+      {rows.map((row, place) => (
         <button
           type="button"
           className="rung"
@@ -32,7 +32,7 @@ export function Ladder({
             className="rung-bar"
             style={{
               height: `${Math.max((row.total / ceiling) * 100, 8)}%`,
-              background: colourOf(row.owner),
+              background: stepAt(place),
             }}
           >
             <span className="rung-rank">{row.rank}</span>

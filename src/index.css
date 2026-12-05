@@ -222,116 +222,56 @@ h3 {
 
 /* ═════════ month by month ═════════ */
 
-/* Identity is never hue alone: the legend names every colour. */
-.legend {
-  list-style: none;
-  margin: 0 0 12px;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
-.legend li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.legend i {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  flex: none;
-}
-
 .runs {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 14px;
+  background: var(--surface);
+  border-radius: var(--r);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent);
+  overflow: hidden;
 }
 
 .run {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: 6px 12px;
+  gap: 2px 12px;
+  padding: 12px 14px;
+}
+
+.run + .run {
+  border-top: 1px solid var(--line);
 }
 
 .run-month {
-  font: 600 0.8125rem/1 var(--font-display);
+  grid-column: 1 / -1;
+  font: 600 0.75rem/1 var(--font-display);
   letter-spacing: 0.02em;
   color: var(--muted);
 }
 
-.run-total {
-  font-weight: 700;
-  font-size: 0.9375rem;
-  font-variant-numeric: tabular-nums;
-}
-
-/*
- * Every bar is the full width: the segments are shares of that month, and the
- * month's own size is the figure beside it. A 2px gap of the page separates
- * touching segments, rather than a stroke around each.
- */
-.run-bar {
-  grid-column: 1 / -1;
-  display: flex;
-  gap: 2px;
-  height: 26px;
-  border-radius: 5px;
-  overflow: hidden;
-  animation: stretch 0.5s var(--ease-drawer) backwards;
-}
-
-.run-seg {
+.run-winner {
+  grid-column: 1;
+  justify-self: start;
   border: 0;
-  padding: 0 6px;
-  min-width: 4px;
+  background: none;
+  padding: 0;
   cursor: pointer;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  transition: filter 0.15s;
-}
-
-/* The name is written into a segment wide enough to hold it, so the common
-   case needs no trip to the legend. */
-.run-seg span {
-  font-size: 0.75rem;
+  color: var(--ink);
   font-weight: 600;
-  color: #0b0b0b;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 0.9375rem;
+  transition: transform 0.12s ease-out;
 }
 
-.run:nth-child(2) .run-bar {
-  animation-delay: 60ms;
+.run-winner:active {
+  transform: scale(0.97);
 }
 
-.run:nth-child(n + 3) .run-bar {
-  animation-delay: 120ms;
-}
-
-@keyframes stretch {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .run-seg:hover {
-    filter: brightness(1.15);
-  }
+.run-total {
+  grid-column: 2;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ═════════ sections ═════════ */

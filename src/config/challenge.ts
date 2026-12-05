@@ -31,10 +31,13 @@ export const CARD_TYPES: CardType[] = [
   { id: 'icon', label: 'Icon', short: 'ICON' },
 ]
 
-/** The person's own colour, by their place in PLAYERS. Four hues, no cycling. */
-export function colourOf(owner: string): string {
-  const i = PLAYERS.indexOf(owner)
-  return `var(--p${(i < 0 ? 0 : i % 4) + 1})`
+/**
+ * The ordinal step for a place in a ranking, counting from 0. One hue, so the
+ * step encodes magnitude and nothing else — which is what a single series
+ * sorted by size should say.
+ */
+export function stepAt(place: number): string {
+  return `var(--s${Math.min(place, 3) + 1})`
 }
 
 export type Platform = 'pc' | 'console'
