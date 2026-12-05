@@ -1,5 +1,6 @@
 import data from '../config/prices.json'
 import type { BacklogEntry } from '../config/backlog'
+import { platformOf } from '../config/challenge'
 import { thresholdFor } from './scoring'
 
 interface MonthPrice {
@@ -23,7 +24,7 @@ export interface PriceRecord {
 const PRICES = (data as { prices: Record<string, MonthPrice> }).prices
 
 export function priceKey(entry: BacklogEntry): string {
-  return `${entry.name}|${entry.type}|${entry.month}`
+  return `${entry.name}|${entry.type}|${entry.month}|${platformOf(entry.owner)}`
 }
 
 /**

@@ -1,49 +1,73 @@
 {
-  "note": "Market prices read from FUTBIN's daily price history, keyed name|type|month. avg is that month's mean of the daily averages; max and maxDay are the month's peak, used when the mean falls under the threshold. Entries absent here keep a generated estimate.",
+  "note": "Market prices read from FUTBIN's daily price history, keyed name|type|month|platform. avg is that month's mean of the daily averages; max and maxDay are the month's peak, used when the mean falls under the threshold. Entries absent here keep a generated estimate.",
   "source": "futbin.com, EA FC 27 daily price history",
   "readOn": "2026-12-05",
   "prices": {
-    "Saliba|normal|2026-09": {
+    "Saliba|normal|2026-09|console": {
       "avg": 111142,
       "max": 162396,
       "maxDay": "2026-09-17",
       "card": "/27/player/92/william-saliba"
     },
-    "Saliba|normal|2026-10": {
+    "Saliba|normal|2026-10|console": {
       "avg": 56842,
       "max": 87128,
       "maxDay": "2026-10-01",
       "card": "/27/player/92/william-saliba"
     },
-    "Gilberto Silva|hero|2026-10": {
+    "Saliba|normal|2026-09|pc": {
+      "avg": 114212,
+      "max": 160043,
+      "maxDay": "2026-09-15",
+      "card": "/27/player/92/william-saliba"
+    },
+    "Saliba|normal|2026-10|pc": {
+      "avg": 46393,
+      "max": 83875,
+      "maxDay": "2026-10-01",
+      "card": "/27/player/92/william-saliba"
+    },
+    "Gilberto Silva|hero|2026-10|console": {
       "avg": 378285,
       "max": 468569,
       "maxDay": "2026-10-30",
       "card": "/27/player/21620/gilberto-silva"
     },
-    "Marchisio|hero|2026-10": {
+    "Marchisio|hero|2026-10|console": {
       "avg": 397434,
       "max": 445013,
       "maxDay": "2026-10-29",
       "card": "/27/player/21622/marchisio"
     },
-    "Ramires|hero|2026-10": {
-      "avg": 1574763,
-      "max": 1925378,
-      "maxDay": "2026-10-29",
+    "Ramires|hero|2026-10|pc": {
+      "avg": 2098704,
+      "max": 2763429,
+      "maxDay": "2026-10-27",
       "card": "/27/player/21717/ramires"
     },
-    "Valencia|hero|2026-12": {
-      "avg": 729507,
-      "max": 734573,
-      "maxDay": "2026-12-04",
+    "Valencia|hero|2026-12|pc": {
+      "avg": 821263,
+      "max": 842840,
+      "maxDay": "2026-12-03",
       "card": "/27/player/24213/antonio-valencia"
     },
-    "Park Ji Sung|hero|2026-10": {
-      "avg": 232160,
-      "max": 258049,
-      "maxDay": "2026-10-17",
+    "Park Ji Sung|hero|2026-10|pc": {
+      "avg": 281763,
+      "max": 295496,
+      "maxDay": "2026-10-23",
       "card": "/27/player/21695/park"
+    },
+    "Odegaard|inform|2026-10|pc": {
+      "avg": 103825,
+      "max": 115063,
+      "maxDay": "2026-10-29",
+      "card": "/27/player/23057/martin-odegaard"
+    },
+    "Le Tissier|inform|2026-11|pc": {
+      "avg": 29957,
+      "max": 87666,
+      "maxDay": "2026-11-18",
+      "card": "/27/player/24310/maya-le-tissier"
     }
   }
 }

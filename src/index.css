@@ -662,58 +662,30 @@ textarea:focus {
 
 .tiers {
   display: grid;
-  gap: 1px;
-  background: var(--line);
-  border-radius: var(--r);
-  overflow: hidden;
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .tier {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 7px 12px;
-  padding: 13px 14px;
   background: var(--surface);
+  border-radius: var(--r);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent);
+  padding: 14px 12px;
+}
+
+.tier-figure {
+  margin: 0;
+  font: 700 1.625rem/1 var(--font-display);
+  letter-spacing: 0.01em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .tier-types {
-  font-size: 0.875rem;
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-
-.tier-bar-figure {
-  font: 700 1.0625rem/1 var(--font-display);
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
-}
-
-/* The bars are the figures to scale, on one track width. */
-.tier-track {
-  grid-column: 1 / -1;
-  height: 5px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--ink) 8%, transparent);
-  overflow: hidden;
-}
-
-.tier-track i {
-  display: block;
-  height: 100%;
-  border-radius: 3px;
-  background: var(--accent);
-  animation: stretch 0.45s var(--ease-drawer) backwards;
-}
-
-.tier:nth-child(2) .tier-track i {
-  animation-delay: 70ms;
-}
-
-.tier:nth-child(n + 3) .tier-track i {
-  animation-delay: 140ms;
+  margin: 7px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--muted);
 }
 
 /* ═════════ tab bar ═════════ */

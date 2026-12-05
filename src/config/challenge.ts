@@ -31,6 +31,24 @@ export const CARD_TYPES: CardType[] = [
   { id: 'icon', label: 'Icon', short: 'ICON' },
 ]
 
+export type Platform = 'pc' | 'console'
+
+/**
+ * Which market each person's prices are read from. Abdulelah plays on PC;
+ * the rest are taken as console. PC and console prices diverge — Saliba's
+ * October average was 46k on PC against 57k on console — so this decides
+ * which figure a pull is scored with.
+ */
+export const PLATFORMS: Record<string, Platform> = {
+  Abdulelah: 'pc',
+}
+
+export const DEFAULT_PLATFORM: Platform = 'console'
+
+export function platformOf(owner: string): Platform {
+  return PLATFORMS[owner] ?? DEFAULT_PLATFORM
+}
+
 export interface Pack {
   id: string
   label: string
