@@ -28,7 +28,7 @@ export function PullList({
         <span className="count">{shown.length} logged</span>
       </div>
 
-      <label className="field">
+      <label className="field-group">
         <span>Show</span>
         <select value={owner} onChange={(e) => setOwner(e.target.value)}>
           <option value="everyone">Everyone</option>
@@ -55,11 +55,8 @@ export function PullList({
 
             return (
               <li key={pull.id} className={classes.join(' ')}>
-                <span
-                  className="badge"
-                  style={{ ['--badge-accent' as string]: type?.accent ?? 'var(--line)' }}
-                >
-                  <span className="num">{pull.rating}</span>
+                <span className="badge">
+                  <b>{pull.rating}</b>
                   <small>{type?.short ?? '?'}</small>
                 </span>
 
@@ -79,9 +76,7 @@ export function PullList({
                   </p>
                 </div>
 
-                <div className="pull-right">
-                  <span className="num">{formatExact(pull.value)}</span>
-                </div>
+                <div className="pull-right">{formatExact(pull.value)}</div>
 
                 <div className="pull-actions">
                   {pull.deleted ? (

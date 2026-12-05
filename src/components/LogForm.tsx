@@ -116,7 +116,7 @@ export function LogForm({
 
       <p className="banner">{UNTRADEABLE_RULE}</p>
 
-      <label className="field">
+      <label className="field-group">
         <span>Who pulled it</span>
         <select value={draft.owner} onChange={(e) => set('owner', e.target.value)}>
           {PLAYERS.map((p) => (
@@ -127,7 +127,7 @@ export function LogForm({
         </select>
       </label>
 
-      <label className="field">
+      <label className="field-group">
         <span>Player</span>
         <input
           list="known-players"
@@ -144,7 +144,7 @@ export function LogForm({
       </label>
 
       <div className="pair">
-        <label className="field">
+        <label className="field-group">
           <span>Rating</span>
           <input
             type="number"
@@ -156,7 +156,7 @@ export function LogForm({
             placeholder="91"
           />
         </label>
-        <label className="field">
+        <label className="field-group">
           <span>Date</span>
           <input
             type="date"
@@ -167,7 +167,7 @@ export function LogForm({
         </label>
       </div>
 
-      <label className="field">
+      <label className="field-group">
         <span>Card type</span>
         <select value={draft.cardType} onChange={(e) => set('cardType', e.target.value)}>
           {CARD_TYPES.map((t) => (
@@ -178,7 +178,7 @@ export function LogForm({
         </select>
       </label>
 
-      <label className="field">
+      <label className="field-group">
         <span>
           Market value <span className="hint">in coins, as it was on the day</span>
         </span>
@@ -196,7 +196,7 @@ export function LogForm({
         </p>
       )}
 
-      <label className="field">
+      <label className="field-group">
         <span>
           Pack <span className="hint">optional</span>
         </span>
@@ -223,7 +223,7 @@ export function LogForm({
         My copy is tradeable
       </label>
 
-      <label className="field">
+      <label className="field-group">
         <span>
           Note <span className="hint">optional</span>
         </span>

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { CHALLENGE_BLURB, CHALLENGE_NAME, PLAYERS } from './config/challenge'
+import { CHALLENGE_NAME, PLAYERS } from './config/challenge'
 import { LogForm } from './components/LogForm'
 import { PullList } from './components/PullList'
-import { Rulebook, Standings } from './components/Standings'
+import { Field, Podium, Rulebook } from './components/Podium'
 import { live, standings } from './lib/scoring'
 import { openStore, stamp } from './lib/storage'
 import type { Pull } from './lib/types'
@@ -109,10 +109,7 @@ export default function App() {
   return (
     <div className="shell">
       <header className="masthead">
-        <div>
-          <h1>{CHALLENGE_NAME}</h1>
-          <p>{CHALLENGE_BLURB}</p>
-        </div>
+        <h1>{CHALLENGE_NAME}</h1>
         <label className="whoami">
           <select
             value={me}
@@ -131,21 +128,22 @@ export default function App() {
 
       {error && <p className="banner error">{error}</p>}
 
-      {!store.shared && (
-        <p className="banner">
-          <strong>Saved on this device only.</strong> Add your Supabase keys to share one
-          table with everyone. The readme walks through it.
-        </p>
-      )}
-
       {tab === 'table' && (
         <>
-          <Standings rows={rows} me={me} highlight={highlight} />
-          <div className="section-head">
-            <h3>What counts</h3>
-            <span className="count">{liveCount} pulls on record</span>
-          </div>
-          <Rulebook />
+          {rows.some((r) => r.counted > 0) ? (
+            <>
+              <Podium rows={rows} />
+              <Field rows={rows} me={me} />
+            </>
+          ) : (
+            <div className="empty">
+              <strong>Nothing logged yet</strong>
+              Log the first pull and this becomes a leaderboard.
+            </div>
+          )}
+          {!store.shared && (
+            <p className="footnote">Saved on this device only. See the readme to share one table.</p>
+          )}
         </>
       )}
 
@@ -161,6 +159,16 @@ export default function App() {
             setTab('pulls')
           }}
         />
+      )}
+
+      {tab === 'log' && (
+        <>
+          <div className="section-head">
+            <h3>What counts</h3>
+            <span className="count">{liveCount} pulls on record</span>
+          </div>
+          <Rulebook />
+        </>
       )}
 
       {tab === 'pulls' && (
