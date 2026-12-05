@@ -220,58 +220,107 @@ h3 {
   }
 }
 
-/* ═════════ month by month ═════════ */
+/* ═════════ month by month: a ranking inside each month ═════════ */
 
 .runs {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  background: var(--surface);
-  border-radius: var(--r);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent);
-  overflow: hidden;
-}
-
-.run {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+}
+
+.run h4 {
+  display: flex;
   align-items: baseline;
-  gap: 2px 12px;
-  padding: 12px 14px;
-}
-
-.run + .run {
-  border-top: 1px solid var(--line);
-}
-
-.run-month {
-  grid-column: 1 / -1;
-  font: 600 0.75rem/1 var(--font-display);
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 8px;
+  font: 600 0.8125rem/1 var(--font-display);
   letter-spacing: 0.02em;
   color: var(--muted);
 }
 
-.run-winner {
-  grid-column: 1;
-  justify-self: start;
+.run h4 span {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.run ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.run li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) 3.25rem;
+  align-items: center;
+  gap: 9px;
+}
+
+.run li button {
   border: 0;
   background: none;
   padding: 0;
   cursor: pointer;
+  text-align: start;
   color: var(--ink);
-  font-weight: 600;
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   transition: transform 0.12s ease-out;
 }
 
-.run-winner:active {
-  transform: scale(0.97);
+.run li button:active {
+  transform: scale(0.96);
 }
 
-.run-total {
-  grid-column: 2;
-  font-weight: 700;
+/* Bars run against that month's leader, so the order reads the same in a
+   quiet month as in a loud one. */
+.run-track {
+  height: 10px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  overflow: hidden;
+}
+
+.run-track i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  animation: stretch 0.45s var(--ease-drawer) backwards;
+}
+
+.run li:nth-child(2) .run-track i {
+  animation-delay: 50ms;
+}
+
+.run li:nth-child(3) .run-track i {
+  animation-delay: 100ms;
+}
+
+.run li:nth-child(n + 4) .run-track i {
+  animation-delay: 150ms;
+}
+
+.run-value {
+  text-align: end;
+  font-size: 0.75rem;
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+
+@keyframes stretch {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 /* ═════════ sections ═════════ */

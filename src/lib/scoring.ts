@@ -148,15 +148,13 @@ export function monthSplits(pulls: Pull[], owners: string[]): MonthSplit[] {
     .filter((m) => m.total > 0)
 }
 
+/**
+ * Coins, short. Decimal places are fixed per unit rather than trimmed, so a
+ * column of figures lines up: 1.10m sits under 1.13m, not 1.1m.
+ */
 export function formatCoins(value: number): string {
-  if (value >= 1_000_000) {
-    const m = value / 1_000_000
-    return `${m % 1 === 0 ? m : m.toFixed(2).replace(/0$/, '')}m`
-  }
-  if (value >= 1_000) {
-    const k = value / 1_000
-    return `${k % 1 === 0 ? k : k.toFixed(1)}k`
-  }
+  if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(2)}m`
+  if (value >= 1_000) return `${Math.round(value / 1_000)}k`
   return String(value)
 }
 
