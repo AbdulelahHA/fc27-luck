@@ -1,14 +1,12 @@
 /**
  * The record so far, transcribed from the Discord thread.
  *
- * TWO THINGS HERE ARE GUESSES and want checking:
- *  - Spellings were read off a screenshot. Some were already shorthand.
- *  - Card types are inferred from the brackets and from who the player is.
- *    A card with no bracket in the record is 'normal'.
+ * Spellings were read off a screenshot and some were already shorthand, so
+ * they want checking. Card types are a first guess and are expected to be
+ * corrected from FUTBIN along with the prices.
  *
- * Prices are not here at all. They are generated as stand-ins by
- * `estimateValue` below and flagged as estimates everywhere they appear, so
- * real FUTBIN figures can replace them without hunting.
+ * Prices are not here. They are generated as stand-ins by `estimateValue`
+ * below and flagged as estimates everywhere they appear.
  */
 
 export interface BacklogEntry {
@@ -17,11 +15,11 @@ export interface BacklogEntry {
   month: string
   name: string
   type: 'normal' | 'special' | 'inform' | 'hero' | 'icon'
+  /** Which special, where the record said. */
+  special?: string
   /** The trailing "+" in the record. */
   tradeable: boolean
-  quantity?: number
   pack?: string
-  note?: string
 }
 
 const e = (
@@ -42,32 +40,36 @@ export const BACKLOG: BacklogEntry[] = [
   e('Abdulelah', '2026-09', 'Marquinhos', 'normal', false),
   e('Abdulelah', '2026-09', 'Pickford', 'normal', true),
   e('Abdulelah', '2026-09', 'Chawinga', 'normal', false),
+  e('Abdulelah', '2026-09', 'Chawinga', 'normal', false),
   e('Abdulelah', '2026-09', 'Bruno', 'normal', false),
   e('Abdulelah', '2026-09', 'Rodrygo', 'normal', false),
-  e('Abdulelah', '2026-09', 'Chawinga', 'normal', false, { note: 'Listed twice in the record' }),
   e('Abdulelah', '2026-10', 'Eric Garcia', 'normal', false),
   e('Abdulelah', '2026-10', 'Lamine Yamal', 'normal', true),
   e('Abdulelah', '2026-10', 'Doue', 'normal', false),
-  e('Abdulelah', '2026-10', 'Joan Garcia', 'normal', false, { quantity: 2 }),
+  e('Abdulelah', '2026-10', 'Joan Garcia', 'normal', false),
+  e('Abdulelah', '2026-10', 'Joan Garcia', 'normal', false),
   e('Abdulelah', '2026-10', 'Odegaard', 'inform', false),
-  e('Abdulelah', '2026-10', 'Park Ji Sung', 'icon', false, { quantity: 2, pack: 'SBC pack' }),
+  e('Abdulelah', '2026-10', 'Park Ji Sung', 'icon', false, { pack: 'guaranteed' }),
+  e('Abdulelah', '2026-10', 'Park Ji Sung', 'icon', false, { pack: 'guaranteed' }),
   e('Abdulelah', '2026-10', 'Bonmati', 'normal', true),
-  e('Abdulelah', '2026-10', 'Ramires', 'hero', false, { note: 'Gallery level 10' }),
-  e('Abdulelah', '2026-10', 'Bellingham', 'special', false, { note: 'Red' }),
+  e('Abdulelah', '2026-10', 'Ramires', 'hero', false),
+  e('Abdulelah', '2026-10', 'Bellingham', 'special', false, { special: 'Red' }),
   e('Abdulelah', '2026-10', 'Kvara', 'normal', false),
   e('Abdulelah', '2026-11', 'Le Tissier', 'inform', false),
-  e('Abdulelah', '2026-11', 'Elena Julve', 'special', false, { note: 'Thunder' }),
-  e('Abdulelah', '2026-11', 'Zaire Emery', 'special', false, { note: 'Thunder' }),
-  e('Abdulelah', '2026-12', 'Valencia', 'hero', false, { note: 'Hall of Fut' }),
+  e('Abdulelah', '2026-11', 'Elena Julve', 'special', false, { special: 'Thunder' }),
+  e('Abdulelah', '2026-11', 'Zaire Emery', 'special', false, { special: 'Thunder' }),
+  e('Abdulelah', '2026-12', 'Valencia', 'hero', false, { special: 'Hall of Fut' }),
 
   // ---- Osama ----
   e('Osama', '2026-09', 'Kvara', 'normal', false),
   e('Osama', '2026-09', 'Hincapie', 'normal', false),
-  e('Osama', '2026-09', 'Mariona', 'normal', false, { quantity: 2 }),
+  e('Osama', '2026-09', 'Mariona', 'normal', false),
+  e('Osama', '2026-09', 'Mariona', 'normal', false),
   e('Osama', '2026-09', 'Saliba', 'normal', true),
   e('Osama', '2026-09', 'Chawinga', 'normal', true),
   e('Osama', '2026-09', 'Messi', 'normal', false),
-  e('Osama', '2026-09', 'Rodri', 'normal', false, { quantity: 2 }),
+  e('Osama', '2026-09', 'Rodri', 'normal', false),
+  e('Osama', '2026-09', 'Rodri', 'normal', false),
   e('Osama', '2026-09', 'Donnarumma', 'normal', false),
   e('Osama', '2026-09', 'Schlotterbeck', 'normal', false),
   e('Osama', '2026-10', 'Khadija', 'normal', false),
@@ -78,9 +80,11 @@ export const BACKLOG: BacklogEntry[] = [
   e('Osama', '2026-10', 'Diomande', 'normal', true),
   e('Osama', '2026-10', 'Gosens', 'normal', true),
   e('Osama', '2026-10', 'De Jong', 'normal', true),
-  e('Osama', '2026-10', 'Stanway', 'normal', true, { quantity: 2 }),
-  e('Osama', '2026-10', 'Buhl', 'special', false, { note: 'Red' }),
-  e('Osama', '2026-11', 'Hakimi', 'normal', true, { quantity: 2 }),
+  e('Osama', '2026-10', 'Stanway', 'normal', true),
+  e('Osama', '2026-10', 'Stanway', 'normal', true),
+  e('Osama', '2026-10', 'Buhl', 'special', false, { special: 'Red' }),
+  e('Osama', '2026-11', 'Hakimi', 'normal', true),
+  e('Osama', '2026-11', 'Hakimi', 'normal', true),
   e('Osama', '2026-11', 'Lammens', 'normal', false),
   e('Osama', '2026-11', 'Gordon', 'special', false),
   e('Osama', '2026-12', 'Donnarumma', 'inform', false),
@@ -104,11 +108,11 @@ export const BACKLOG: BacklogEntry[] = [
   e('Saif', '2026-10', 'Cisse', 'normal', false),
   e('Saif', '2026-10', 'Dumornay', 'normal', true),
   e('Saif', '2026-10', 'Osimhen', 'inform', true),
-  e('Saif', '2026-10', 'Osimhen', 'special', false, { note: 'Red' }),
+  e('Saif', '2026-10', 'Osimhen', 'special', false, { special: 'Red' }),
   e('Saif', '2026-11', 'Patri', 'normal', false),
   e('Saif', '2026-11', 'Haaland', 'normal', false),
   e('Saif', '2026-11', 'Dumornay', 'normal', true),
-  e('Saif', '2026-11', 'Soule', 'special', false, { note: 'UEFA' }),
+  e('Saif', '2026-11', 'Soule', 'special', false, { special: 'UEFA' }),
   e('Saif', '2026-11', 'Olise', 'normal', false),
 
   // ---- Mohammed ----
@@ -147,8 +151,8 @@ const RANGES: Record<BacklogEntry['type'], [number, number]> = {
  * reload, and rounded to the nearest 1,000 so it never looks like a real
  * market figure. These are invented numbers — replace them.
  */
-export function estimateValue(entry: BacklogEntry): number {
-  const seed = `${entry.owner}|${entry.month}|${entry.name}|${entry.type}`
+export function estimateValue(entry: BacklogEntry, index: number): number {
+  const seed = `${entry.owner}|${entry.month}|${entry.name}|${entry.type}|${index}`
   let hash = 2166136261
   for (let i = 0; i < seed.length; i += 1) {
     hash ^= seed.charCodeAt(i)

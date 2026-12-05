@@ -94,13 +94,12 @@ export function standings(pulls: Pull[], owners: string[], month: string | null)
     let pending = 0
 
     for (const pull of mine) {
-      const copies = Math.max(pull.quantity ?? 1, 1)
       const verdict = judge(pull.cardType, pull.value, pull.pulledAt)
-      if (verdict.pending) pending += copies
+      if (verdict.pending) pending += 1
       else if (verdict.counts) {
-        counted += copies
-        total += (pull.value ?? 0) * copies
-      } else rejected += copies
+        counted += 1
+        total += pull.value ?? 0
+      } else rejected += 1
     }
 
     return { owner, rank: 0, total, counted, rejected, pending }

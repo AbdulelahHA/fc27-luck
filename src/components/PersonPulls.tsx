@@ -1,5 +1,8 @@
+import { PACKS } from '../config/challenge'
 import { cardType, formatDate, formatExact, judge } from '../lib/scoring'
 import type { Pull, Standing } from '../lib/types'
+
+const packLabel = (id: string) => PACKS.find((p) => p.id === id)?.label ?? id
 
 export function PersonPulls({
   owner,
@@ -38,7 +41,6 @@ export function PersonPulls({
         <p className="person-total">
           <b>{formatExact(standing.total)}</b> coins from {standing.counted}{' '}
           {standing.counted === 1 ? 'card' : 'cards'}
-          {standing.pending > 0 && `, ${standing.pending} waiting on a price`}
         </p>
       )}
 
@@ -60,20 +62,14 @@ export function PersonPulls({
 
             return (
               <li key={pull.id} className={classes.join(' ')}>
-                <span className="badge">
-                  <b>{pull.rating ?? '–'}</b>
-                  <small>{type?.short ?? '?'}</small>
-                </span>
+                <span className="badge">{type?.short ?? '?'}</span>
 
                 <div>
-                  <p className="pull-player">
-                    {pull.quantity > 1 && <span className="copies">{pull.quantity}&times;</span>}
-                    {pull.playerName}
-                  </p>
+                  <p className="pull-player">{pull.playerName}</p>
                   <p className="pull-meta">
-                    {formatDate(pull.pulledAt)}
-                    {pull.packName && ` from a ${pull.packName}`}
-                    {pull.tradeable && ', tradeable'}
+                    {pull.specialType ? `${pull.specialType}, ` : ''}
+                    {formatDate(pull.pulledAt)}, {packLabel(pull.pack).toLowerCase()},{' '}
+                    {pull.tradeable ? 'tradeable' : 'untradeable'}
                   </p>
                   <p className="pull-verdict">
                     {pull.deleted ? 'Removed by group decision' : verdict.reason}
@@ -84,8 +80,6 @@ export function PersonPulls({
                   {formatExact(pull.value)}
                   {pull.estimated && <span className="guess">estimate</span>}
                 </div>
-
-                {pull.note && <p className="pull-note">{pull.note}</p>}
 
                 <div className="pull-actions">
                   {pull.deleted ? (
@@ -103,20 +97,6 @@ export function PersonPulls({
                     </>
                   )}
                 </div>
-
-                {pull.history.length > 1 && (
-                  <details className="pull-history">
-                    <summary>{pull.history.length} changes</summary>
-                    <ol>
-                      {pull.history.map((event, i) => (
-                        <li key={i}>
-                          {event.action} by {event.by},{' '}
-                          {new Date(event.at).toLocaleString('en-GB')}
-                        </li>
-                      ))}
-                    </ol>
-                  </details>
-                )}
               </li>
             )
           })}

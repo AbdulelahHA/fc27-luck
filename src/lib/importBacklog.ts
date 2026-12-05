@@ -9,23 +9,20 @@ const newId = () =>
 
 /**
  * Turns the transcribed Discord record into pulls, giving each one a stand-in
- * price flagged as an estimate. Ratings are left empty: the record never had
- * them.
+ * price flagged as an estimate.
  */
 export function backlogToPulls(by: string): Pull[] {
-  return BACKLOG.map((entry) => ({
+  return BACKLOG.map((entry, index) => ({
     id: newId(),
     owner: entry.owner,
     playerName: entry.name,
-    rating: null,
     cardType: entry.type,
-    value: estimateValue(entry),
+    specialType: entry.special,
+    value: estimateValue(entry, index),
     estimated: true,
-    quantity: entry.quantity ?? 1,
-    packName: entry.pack,
+    pack: entry.pack ?? 'normal',
     tradeable: entry.tradeable,
     pulledAt: entry.month,
-    note: entry.note,
     deleted: false,
     history: [stamp(by, 'created', 'imported from the Discord record')],
   }))

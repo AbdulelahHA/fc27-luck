@@ -3,7 +3,7 @@ import { CHALLENGE_NAME, PLAYERS } from './config/challenge'
 import { LogForm } from './components/LogForm'
 import { PersonPulls } from './components/PersonPulls'
 import { Ladder, Rulebook } from './components/Podium'
-import { formatMonth, live, monthsOf, standings } from './lib/scoring'
+import { formatMonth, monthsOf, standings } from './lib/scoring'
 import { importBacklog } from './lib/importBacklog'
 import { openStore, stamp } from './lib/storage'
 import type { Pull } from './lib/types'
@@ -49,7 +49,6 @@ export default function App() {
 
   const rows = useMemo(() => standings(pulls, PLAYERS, month), [pulls, month])
   const months = useMemo(() => monthsOf(pulls), [pulls])
-  const awaiting = useMemo(() => live(pulls).filter((p) => p.value === null).length, [pulls])
 
   async function handleSubmit(draft: Omit<Pull, 'id' | 'deleted' | 'history'>) {
     setError(null)
@@ -94,13 +93,8 @@ export default function App() {
     () => [...new Set(pulls.map((p) => p.playerName))].sort(),
     [pulls],
   )
-  const knownPacks = useMemo(
-    () => [...new Set(pulls.map((p) => p.packName).filter((n): n is string => !!n))].sort(),
-    [pulls],
-  )
 
   const scored = rows.some((r) => r.counted > 0)
-  const estimates = useMemo(() => live(pulls).filter((p) => p.estimated).length, [pulls])
 
   async function handleImport() {
     setImporting(true)
@@ -178,12 +172,6 @@ export default function App() {
               )}
             </div>
           )}
-
-          <p className="footnote">
-            Tap a name to see everything they packed.
-            {awaiting > 0 && ` ${awaiting} still waiting on a price.`}
-            {estimates > 0 && ` ${estimates} prices are stand-ins, not looked up.`}
-          </p>
         </>
       )}
 
@@ -204,21 +192,21 @@ export default function App() {
 
       {tab === 'log' && (
         <>
+          <div className="section-head">
+            <h3>What counts now</h3>
+          </div>
+          <Rulebook />
+          <div className="rule-gap" />
           <LogForm
             me={me}
             editing={editing}
             knownPlayers={knownPlayers}
-            knownPacks={knownPacks}
             onSubmit={handleSubmit}
             onCancel={() => {
               setEditing(null)
               setTab('table')
             }}
           />
-          <div className="section-head" style={{ marginTop: '2rem' }}>
-            <h3>What counts now</h3>
-          </div>
-          <Rulebook />
         </>
       )}
 

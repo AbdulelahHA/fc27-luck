@@ -1,21 +1,19 @@
 -- Run this once in the Supabase SQL editor.
 
 create table if not exists public.pulls (
-  id          uuid primary key,
-  owner       text        not null,
-  player_name text        not null,
-  rating      int         check (rating between 1 and 99),
-  card_type   text        not null,
-  value       bigint      check (value >= 0),   -- null until someone looks the price up
-  quantity    int         not null default 1 check (quantity >= 1),
-  estimated   boolean     not null default false, -- value is a stand-in, not looked up
-  pack_name   text,
-  tradeable   boolean     not null default true,
-  pulled_at   text        not null,            -- YYYY-MM-DD, or YYYY-MM for the back catalogue
-  note        text,
-  deleted     boolean     not null default false,
-  history     jsonb       not null default '[]'::jsonb,
-  created_at  timestamptz not null default now()
+  id           uuid primary key,
+  owner        text        not null,
+  player_name  text        not null,
+  card_type    text        not null,
+  special_type text,                              -- which special, where it is one
+  value        bigint      check (value >= 0),    -- null until someone looks the price up
+  estimated    boolean     not null default false,-- value is a stand-in, not looked up
+  pack         text        not null default 'normal',
+  tradeable    boolean     not null,
+  pulled_at    text        not null,              -- YYYY-MM-DD, or YYYY-MM for the back catalogue
+  deleted      boolean     not null default false,
+  history      jsonb       not null default '[]'::jsonb,
+  created_at   timestamptz not null default now()
 );
 
 create index if not exists pulls_owner_idx on public.pulls (owner);

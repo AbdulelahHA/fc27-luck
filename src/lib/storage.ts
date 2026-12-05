@@ -70,15 +70,13 @@ interface Row {
   id: string
   owner: string
   player_name: string
-  rating: number | null
   card_type: string
+  special_type: string | null
   value: number | null
-  quantity: number
   estimated: boolean
-  pack_name: string | null
+  pack: string
   tradeable: boolean
   pulled_at: string
-  note: string | null
   deleted: boolean
   history: Pull['history']
 }
@@ -87,15 +85,13 @@ const toPull = (r: Row): Pull => ({
   id: r.id,
   owner: r.owner,
   playerName: r.player_name,
-  rating: r.rating,
   cardType: r.card_type,
+  specialType: r.special_type ?? undefined,
   value: r.value,
-  quantity: r.quantity ?? 1,
   estimated: r.estimated ?? false,
-  packName: r.pack_name ?? undefined,
+  pack: r.pack ?? 'normal',
   tradeable: r.tradeable,
   pulledAt: r.pulled_at,
-  note: r.note ?? undefined,
   deleted: r.deleted,
   history: r.history ?? [],
 })
@@ -104,15 +100,13 @@ const toRow = (p: Pull): Row => ({
   id: p.id,
   owner: p.owner,
   player_name: p.playerName,
-  rating: p.rating,
   card_type: p.cardType,
+  special_type: p.specialType ?? null,
   value: p.value,
-  quantity: p.quantity,
   estimated: p.estimated,
-  pack_name: p.packName ?? null,
+  pack: p.pack,
   tradeable: p.tradeable,
   pulled_at: p.pulledAt,
-  note: p.note ?? null,
   deleted: p.deleted,
   history: p.history,
 })

@@ -31,6 +31,18 @@ export const CARD_TYPES: CardType[] = [
   { id: 'icon', label: 'Icon', short: 'ICON' },
 ]
 
+export interface Pack {
+  id: string
+  label: string
+}
+
+/** Every pull comes out of one of these. */
+export const PACKS: Pack[] = [
+  { id: 'normal', label: 'Normal package' },
+  { id: 'guaranteed', label: 'Guaranteed pack' },
+  { id: 'pick', label: 'Pick player pack' },
+]
+
 export interface ThresholdRule {
   /** In force from this date onwards, as YYYY-MM-DD. */
   from: string
@@ -65,8 +77,5 @@ export const THRESHOLDS: ThresholdRule[] = [
     minValue: { default: 25_000, hero: 250_000, icon: 400_000 },
   },
 ]
-
-export const UNTRADEABLE_RULE =
-  'Pulled from a pack and sold on the market? It counts, even if your copy is untradeable. Cards that only come from Squad Building Challenges or objectives do not.'
 
 export const CHALLENGE_NAME = 'Pack Luck'

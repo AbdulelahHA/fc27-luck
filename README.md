@@ -23,7 +23,7 @@ that one file is the rulebook.
 - **Packs only.** A card you pulled counts even if your copy is untradeable, as
   long as that card is sold on the market. Cards that only come from Squad
   Building Challenges or objectives have no market value and cannot be logged.
-- **Duplicates count in full.**
+- **One card per entry.** Two copies of the same player are two entries.
 - **One running table.** No resets, no per-pack normalisation. The month
   filter is a view, not a separate contest.
 - **Nothing is hard-deleted.** Removing an entry hides it from the table but
@@ -83,7 +83,9 @@ their internal endpoints anyway. So you type the value you saw.
 [`src/config/backlog.ts`](src/config/backlog.ts) holds the Discord history,
 transcribed. The record never had prices, so each entry is given a stand-in
 generated from its card type — a plausible number, rounded to the nearest
-thousand, deterministic so the table does not reshuffle on reload.
+thousand, deterministic so the table does not reshuffle on reload. Card types
+in that file are first guesses and are expected to be corrected from FUTBIN
+along with the prices.
 
 **None of those numbers is real.** Every one is flagged `estimated`, shown as
 "estimate" beside the value, and counted on the leaderboard, so they can all be

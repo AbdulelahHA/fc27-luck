@@ -287,27 +287,16 @@ textarea {
 }
 
 .badge {
-  width: 2.75rem;
-  display: grid;
-  justify-items: center;
-  padding: 0.25rem 0;
+  align-self: center;
+  min-width: 3rem;
+  text-align: center;
+  padding: 0.3rem 0.4rem;
   border-radius: 6px;
   background: var(--raised);
   border: 1px solid var(--hairline);
-}
-
-.badge b {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.badge small {
   color: var(--ink-2);
-  font-size: 0.5625rem;
+  font-size: 0.625rem;
   font-weight: 600;
-  margin-top: 0.15rem;
 }
 
 .pull-player {
@@ -384,6 +373,10 @@ textarea {
   padding-left: 1.1rem;
   display: grid;
   gap: 0.15rem;
+}
+
+.rule-gap {
+  height: calc(var(--step) * 5);
 }
 
 /* ---------- controls ---------- */
@@ -685,6 +678,7 @@ textarea:hover {
 .segmented {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  margin-top: 0;
   gap: 2px;
   background: var(--hairline);
   border: 1px solid var(--hairline);
