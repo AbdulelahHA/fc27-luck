@@ -275,27 +275,40 @@ h3 {
 }
 
 /*
- * The bar's own width is the month against the biggest month; inside it the
- * segments are each person's coins. A 2px gap of the page separates touching
- * segments, rather than a stroke around each.
+ * Every bar is the full width: the segments are shares of that month, and the
+ * month's own size is the figure beside it. A 2px gap of the page separates
+ * touching segments, rather than a stroke around each.
  */
 .run-bar {
   grid-column: 1 / -1;
   display: flex;
   gap: 2px;
-  height: 16px;
-  min-width: 2%;
-  border-radius: 4px;
+  height: 26px;
+  border-radius: 5px;
   overflow: hidden;
   animation: stretch 0.5s var(--ease-drawer) backwards;
 }
 
-.run-bar button {
+.run-seg {
   border: 0;
-  padding: 0;
-  min-width: 3px;
+  padding: 0 6px;
+  min-width: 4px;
   cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
   transition: filter 0.15s;
+}
+
+/* The name is written into a segment wide enough to hold it, so the common
+   case needs no trip to the legend. */
+.run-seg span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #0b0b0b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .run:nth-child(2) .run-bar {
@@ -316,7 +329,7 @@ h3 {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .run-bar button:hover {
+  .run-seg:hover {
     filter: brightness(1.15);
   }
 }

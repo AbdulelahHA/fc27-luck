@@ -2,14 +2,17 @@ import { colourOf, PLAYERS } from '../config/challenge'
 import { formatCoins, formatMonth } from '../lib/scoring'
 import type { MonthSplit } from '../lib/scoring'
 
+/** A segment gets its name written in it once it is wide enough to hold it. */
+const LABEL_AT = 0.18
+
 /**
- * One bar per month, newest first, split by person: each segment is that
- * person's coins, so the bar's length is the month's whole haul and the
- * widest segment is who led it. Months share one scale, so a big month reads
- * long — which the earlier single bar could not show at all.
+ * One bar per month, newest first, each the full width: the segments are how
+ * that month's coins split between people, and the month's own size is the
+ * figure beside it.
  *
- * Segments are separated by a 2px gap of the surface rather than a stroke,
- * and the legend above names every colour, so identity never rests on hue.
+ * Length and share were encoded in the same bar before, which made a quiet
+ * month a row of unreadable slivers. Splitting them means every month reads
+ * the same way, whatever it was worth.
  */
 export function MonthLeaders({
   months,
@@ -19,7 +22,6 @@ export function MonthLeaders({
   onPick: (owner: string) => void
 }) {
   if (months.length === 0) return null
-  const ceiling = Math.max(...months.map((m) => m.total), 1)
 
   return (
     <>
@@ -37,21 +39,22 @@ export function MonthLeaders({
           <li className="run" key={month.month}>
             <span className="run-month">{formatMonth(month.month)}</span>
             <span className="run-total">{formatCoins(month.total)}</span>
-            <span className="run-bar" style={{ width: `${(month.total / ceiling) * 100}%` }}>
-              {month.shares
-                .filter((s) => s.total > 0)
-                .map((s) => (
+            <span className="run-bar">
+              {month.shares.map((s) => {
+                const share = s.total / month.total
+                return (
                   <button
                     type="button"
                     key={s.owner}
+                    className="run-seg"
+                    style={{ flexGrow: s.total, background: colourOf(s.owner) }}
                     title={`${s.owner}, ${formatCoins(s.total)}`}
-                    style={{
-                      flexGrow: s.total,
-                      background: colourOf(s.owner),
-                    }}
                     onClick={() => onPick(s.owner)}
-                  />
-                ))}
+                  >
+                    {share >= LABEL_AT && <span>{s.owner}</span>}
+                  </button>
+                )
+              })}
             </span>
           </li>
         ))}

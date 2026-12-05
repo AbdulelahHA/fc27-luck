@@ -1,6 +1,9 @@
 /**
  * The record so far, transcribed from the Discord thread.
  *
+ * A "Red" card is the FUT Champions reward version of a Team of the Week
+ * card, so it is recorded as an inform with Red as its name.
+ *
  * Spellings were read off a screenshot and some were already shorthand, so
  * they want checking. Card types are a first guess and are expected to be
  * corrected from FUTBIN along with the prices.
@@ -53,7 +56,7 @@ export const BACKLOG: BacklogEntry[] = [
   e('Abdulelah', '2026-10', 'Park Ji Sung', 'hero', false, { pack: 'guaranteed' }),
   e('Abdulelah', '2026-10', 'Bonmati', 'normal', true),
   e('Abdulelah', '2026-10', 'Ramires', 'hero', false),
-  e('Abdulelah', '2026-10', 'Bellingham', 'special', false, { special: 'Red' }),
+  e('Abdulelah', '2026-10', 'Bellingham', 'inform', false, { special: 'Red' }),
   e('Abdulelah', '2026-10', 'Kvara', 'normal', false),
   e('Abdulelah', '2026-11', 'Le Tissier', 'inform', false),
   e('Abdulelah', '2026-11', 'Elena Julve', 'special', false, { special: 'Thunder' }),
@@ -82,7 +85,7 @@ export const BACKLOG: BacklogEntry[] = [
   e('Osama', '2026-10', 'De Jong', 'normal', true),
   e('Osama', '2026-10', 'Stanway', 'normal', true),
   e('Osama', '2026-10', 'Stanway', 'normal', true),
-  e('Osama', '2026-10', 'Buhl', 'special', false, { special: 'Red' }),
+  e('Osama', '2026-10', 'Buhl', 'inform', false, { special: 'Red' }),
   e('Osama', '2026-11', 'Hakimi', 'normal', true),
   e('Osama', '2026-11', 'Hakimi', 'normal', true),
   e('Osama', '2026-11', 'Lammens', 'normal', false),
@@ -108,7 +111,7 @@ export const BACKLOG: BacklogEntry[] = [
   e('Saif', '2026-10', 'Cisse', 'normal', false),
   e('Saif', '2026-10', 'Dumornay', 'normal', true),
   e('Saif', '2026-10', 'Osimhen', 'inform', true),
-  e('Saif', '2026-10', 'Osimhen', 'special', false, { special: 'Red' }),
+  e('Saif', '2026-10', 'Osimhen', 'inform', false, { special: 'Red' }),
   e('Saif', '2026-11', 'Patri', 'normal', false),
   e('Saif', '2026-11', 'Haaland', 'normal', false),
   e('Saif', '2026-11', 'Dumornay', 'normal', true),

@@ -68,6 +68,24 @@
       "max": 87666,
       "maxDay": "2026-11-18",
       "card": "/27/player/24310/maya-le-tissier"
+    },
+    "Zaire Emery|special|2026-11|pc": {
+      "avg": 277306,
+      "max": 378600,
+      "maxDay": "2026-11-20",
+      "card": "/27/player/24376/warren-zaire-emery"
+    },
+    "Elena Julve|special|2026-11|pc": {
+      "avg": 95977,
+      "max": 152058,
+      "maxDay": "2026-11-22",
+      "card": "/27/player/24382/elena-julve-perez"
+    },
+    "Bellingham|inform|2026-10|pc": {
+      "avg": 2744272,
+      "max": 3294655,
+      "maxDay": "2026-10-14",
+      "card": "/27/player/23166/jude-bellingham"
     }
   }
 }
