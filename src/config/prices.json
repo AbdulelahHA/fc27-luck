@@ -285,6 +285,54 @@
       "max": 63406,
       "maxDay": "2026-09-20",
       "card": "/27/player/653/desire-doue"
+    },
+    "Bruno Fernandes|normal|2026-10|console": {
+      "avg": 19819,
+      "max": 23846,
+      "maxDay": "2026-10-24",
+      "card": "/27/player/53/bruno-miguel-borges-fernandes"
+    },
+    "Yamal|normal|2026-10|console": {
+      "avg": 195063,
+      "max": 281111,
+      "maxDay": "2026-10-01",
+      "card": "/27/player/81/lamine-yamal-nasraoui-ebana"
+    },
+    "Bonmati|normal|2026-09|console": {
+      "avg": 278023,
+      "max": 309472,
+      "maxDay": "2026-09-20",
+      "card": "/27/player/6/aitana-bonmati-conca"
+    },
+    "Joan Garcia|normal|2026-10|console": {
+      "avg": 37600,
+      "max": 43059,
+      "maxDay": "2026-10-13",
+      "card": "/27/player/551/joan-garcia-pons"
+    },
+    "Haaland|normal|2026-11|console": {
+      "avg": 47173,
+      "max": 55067,
+      "maxDay": "2026-11-01",
+      "card": "/27/player/1/erling-haaland"
+    },
+    "Olise|normal|2026-11|console": {
+      "avg": 49663,
+      "max": 97665,
+      "maxDay": "2026-11-01",
+      "card": "/27/player/62/michael-olise"
+    },
+    "Vitinha|normal|2026-10|console": {
+      "avg": 54593,
+      "max": 90236,
+      "maxDay": "2026-10-01",
+      "card": "/27/player/44/vitor-machado-ferreira"
     }
+  },
+  "method": {
+    "month": "Exact. The whole daily series is read and bucketed by month; the figure comes from the month the log names, never a neighbouring one.",
+    "card": "The record's rule is that a bare name means the standard gold, so that is what is taken. Where a gold cannot clear the bar that month, the entry must be a special, and the special is used instead — this has corrected Park Ji Sung, Gyokeres and Lammens.",
+    "residualRisk": "A special whose gold ALSO clears the bar is not detectable this way, and would be recorded as the cheaper gold. Every figure carries its card URL so a wrong match can be traced.",
+    "cardNotYetReleased": "A card with no data in the logged month yields no figure at all, so the entry falls back to a flagged estimate rather than a wrong number."
   }
 }
