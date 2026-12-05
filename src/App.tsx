@@ -109,7 +109,7 @@ export default function App() {
   }
 
   return (
-    <div className="shell">
+    <>
       <header className="masthead">
         <h1>{CHALLENGE_NAME}</h1>
         <label className="whoami">
@@ -117,7 +117,6 @@ export default function App() {
             value={me}
             onChange={(e) => setMe(e.target.value)}
             aria-label="Which player are you"
-            style={{ border: 'none', background: 'none', padding: 0, width: 'auto' }}
           >
             {PLAYERS.map((p) => (
               <option key={p} value={p}>
@@ -128,110 +127,117 @@ export default function App() {
         </label>
       </header>
 
-      {error && <p className="banner error">{error}</p>}
+      <div className="shell">
+        {error && <p className="banner error">{error}</p>}
 
-      {tab === 'table' && viewing === null && (
-        <>
-          {months.length > 0 && (
-            <div className="months">
-              <button className="chip" aria-pressed={month === null} onClick={() => setMonth(null)}>
-                All time
-              </button>
-              {months.map((m) => (
-                <button
-                  key={m}
-                  className="chip"
-                  aria-pressed={month === m}
-                  onClick={() => setMonth(m)}
-                >
-                  {formatMonth(m)}
+        {tab === 'table' && viewing === null && (
+          <div className="view">
+            {months.length > 0 && (
+              <div className="months">
+                <button className="chip" aria-pressed={month === null} onClick={() => setMonth(null)}>
+                  All time
                 </button>
-              ))}
-            </div>
-          )}
-
-          {scored ? (
-            <Ladder rows={rows} me={me} onPick={setViewing} />
-          ) : (
-            <div className="empty">
-              <strong>{months.length > 0 ? 'Nothing scored here yet' : 'Nothing logged yet'}</strong>
-              {months.length > 0 ? (
-                'No pull in this month has cleared its threshold.'
-              ) : (
-                <>
-                  Log a pull, or bring in what is already written down.
+                {months.map((m) => (
                   <button
-                    className="btn"
-                    style={{ marginTop: '1rem' }}
-                    onClick={handleImport}
-                    disabled={importing}
+                    key={m}
+                    className="chip"
+                    aria-pressed={month === m}
+                    onClick={() => setMonth(m)}
                   >
-                    {importing ? 'Importing' : 'Import the Discord record'}
+                    {formatMonth(m)}
                   </button>
-                </>
-              )}
-            </div>
-          )}
-        </>
-      )}
+                ))}
+              </div>
+            )}
 
-      {tab === 'table' && viewing !== null && (
-        <PersonPulls
-          owner={viewing}
-          standing={rows.find((r) => r.owner === viewing)}
-          pulls={pulls}
-          onBack={() => setViewing(null)}
-          onEdit={(pull) => {
-            setEditing(pull)
-            setTab('log')
-          }}
-          onDelete={handleDelete}
-          onRestore={handleRestore}
-        />
-      )}
-
-      {tab === 'log' && (
-        <>
-          <div className="section-head">
-            <h3>What counts now</h3>
+            {scored ? (
+              <Ladder rows={rows} me={me} onPick={setViewing} />
+            ) : (
+              <div className="empty">
+                <strong>{months.length > 0 ? 'Nothing scored here yet' : 'Nothing logged yet'}</strong>
+                {months.length > 0 ? (
+                  'No pull in this month has cleared its threshold.'
+                ) : (
+                  <>
+                    Log a pull, or bring in what is already written down.
+                    <button
+                      className="btn"
+                      style={{ marginTop: '1rem' }}
+                      onClick={handleImport}
+                      disabled={importing}
+                    >
+                      {importing ? 'Importing' : 'Import the Discord record'}
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
           </div>
-          <Rulebook />
-          <div className="rule-gap" />
-          <LogForm
-            me={me}
-            editing={editing}
-            knownPlayers={knownPlayers}
-            onSubmit={handleSubmit}
-            onCancel={() => {
-              setEditing(null)
-              setTab('table')
+        )}
+
+        {tab === 'table' && viewing !== null && (
+          <div className="view">
+            <PersonPulls
+            owner={viewing}
+            standing={rows.find((r) => r.owner === viewing)}
+            pulls={pulls}
+            onBack={() => setViewing(null)}
+            onEdit={(pull) => {
+              setEditing(pull)
+              setTab('log')
             }}
-          />
-        </>
-      )}
+              onDelete={handleDelete}
+              onRestore={handleRestore}
+            />
+          </div>
+        )}
+
+        {tab === 'log' && (
+          <div className="view">
+            <div className="section-head">
+              <h3>What counts now</h3>
+            </div>
+            <Rulebook />
+            <div className="rule-gap" />
+            <LogForm
+              me={me}
+              editing={editing}
+              knownPlayers={knownPlayers}
+              onSubmit={handleSubmit}
+              onCancel={() => {
+                setEditing(null)
+                setTab('table')
+              }}
+            />
+          </div>
+        )}
+
+      </div>
 
       <nav className="tabs">
-        <button
-          className="tab"
-          aria-current={tab === 'table'}
-          onClick={() => {
-            setViewing(null)
-            setTab('table')
-          }}
-        >
-          Table
-        </button>
-        <button
-          className="tab"
-          aria-current={tab === 'log'}
-          onClick={() => {
-            setEditing(null)
-            setTab('log')
-          }}
-        >
-          Log a pull
-        </button>
+        <div className="tabs-in">
+          <button
+            className="tab"
+            aria-current={tab === 'table'}
+            onClick={() => {
+              setViewing(null)
+              setTab('table')
+            }}
+          >
+            Table
+          </button>
+          <button
+            className="tab"
+            aria-current={tab === 'log'}
+            onClick={() => {
+              setEditing(null)
+              setTab('log')
+            }}
+          >
+            Log a pull
+          </button>
+        </div>
       </nav>
-    </div>
+    </>
   )
 }

@@ -35,8 +35,8 @@ export function PersonPulls({
     <>
       <div className="section-head">
         <h3>{owner}</h3>
-        <button className="btn-quiet" onClick={onBack}>
-          Back to the table
+        <button className="back" onClick={onBack}>
+          Table
         </button>
       </div>
 

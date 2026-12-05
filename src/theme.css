@@ -1,0 +1,102 @@
+/*
+ * One theme, light and dark, built the way the AFC2027 project builds its
+ * styles: every colour, the display/UI font pair, the corner radius, the
+ * header band and the wall pattern are tokens, and nothing downstream knows
+ * a hex.
+ *
+ * The identity is the pitch. The page is mown turf, panels are the chalked
+ * surface on top of it, the header carries a strip of goal netting, and the
+ * ladder stands on a touchline.
+ */
+
+:root {
+  --font-display: 'Saira Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-ui: 'Inter Tight', system-ui, sans-serif;
+  --r: 10px;
+
+  /* Mown stripes: the mower's alternating pass across the pitch. */
+  --pat-size: 128px 64px;
+  --pat-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='64'%3E%3Crect width='64' height='64'/%3E%3C/svg%3E");
+
+  --bg: #eef2ea;
+  --pat: #e4ebe0;
+  --wall: #e8eee5;
+  --surface: #ffffff;
+  --ink: #10211a;
+  --muted: #5e7268;
+  --line: #d6e0d3;
+
+  --accent: #15663c;
+  --on-accent: #ffffff;
+  --live: #b23a2b;
+  --ok: #2f7d4f;
+  --win: #a9761a;
+
+  --head-bg: #0d2a1b;
+  --head-ink: #eef2ea;
+  --net: rgba(255, 255, 255, 0.16);
+  --band-h: 10px;
+}
+
+/* The header band is a strip of goal net. */
+:root {
+  --band: linear-gradient(
+        45deg,
+        transparent calc(50% - 0.5px),
+        var(--net) calc(50% - 0.5px) calc(50% + 0.5px),
+        transparent calc(50% + 0.5px)
+      )
+      0 0 / 10px 10px repeat,
+    linear-gradient(
+        -45deg,
+        transparent calc(50% - 0.5px),
+        var(--net) calc(50% - 0.5px) calc(50% + 0.5px),
+        transparent calc(50% + 0.5px)
+      )
+      0 0 / 10px 10px repeat,
+    var(--head-bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #09150f;
+    --pat: #0c1b14;
+    --wall: #0b1811;
+    --surface: #112419;
+    --ink: #e9f1ec;
+    --muted: #8aa497;
+    --line: #1d3a2a;
+
+    --accent: #3cb46e;
+    --on-accent: #06120b;
+    --live: #ff6f5c;
+    --ok: #3cb46e;
+    --win: #d9b457;
+
+    --head-bg: #050e09;
+    --head-ink: #e9f1ec;
+    --net: rgba(233, 241, 236, 0.14);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #09150f;
+  --pat: #0c1b14;
+  --wall: #0b1811;
+  --surface: #112419;
+  --ink: #e9f1ec;
+  --muted: #8aa497;
+  --line: #1d3a2a;
+
+  --accent: #3cb46e;
+  --on-accent: #06120b;
+  --live: #ff6f5c;
+  --ok: #3cb46e;
+  --win: #d9b457;
+
+  --head-bg: #050e09;
+  --head-ink: #e9f1ec;
+  --net: rgba(233, 241, 236, 0.14);
+  color-scheme: dark;
+}

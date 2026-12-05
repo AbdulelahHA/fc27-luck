@@ -203,7 +203,12 @@ export function LogForm({
 
       <div className="field-group">
         <span>Copy</span>
-        <div className="segmented">
+        <div
+          className="seg"
+          data-chosen={draft.tradeable !== null}
+          style={{ ['--pos' as string]: draft.tradeable === false ? 1 : 0 }}
+        >
+          <span className="seg-pill" aria-hidden="true" />
           <button
             type="button"
             aria-pressed={draft.tradeable === true}

@@ -32,6 +32,25 @@ that one file is the rulebook.
   keeps it visible and restorable, with an audit trail, so a group vote has the
   full record.
 
+## The look
+
+[`src/theme.css`](src/theme.css) holds the whole identity: colours for light
+and dark, the display and UI fonts, the corner radius, the header band and the
+page pattern. Nothing else in the app knows a hex, so changing the look means
+editing that one file.
+
+It is built the way [AFC2027](https://github.com/AbdulelahHA/AFC2027) builds
+its regional styles, and it borrows that project's motion: everything
+pressable settles under the finger, the segmented control slides its pill, and
+views fade in rather than snapping. The subject is the pitch — the page is mown
+turf, panels are chalked surfaces on it, the header carries a strip of goal
+net, and the ladder stands on a touchline.
+
+The ladder's four bars are one hue in four ordinal steps, the accent mixed
+100 / 80 / 64 / 50 percent toward the page. Both modes pass the ordinal
+checks: single hue, monotone lightness, visible gaps between steps, and the
+faintest bar clearing the page behind it.
+
 ## Running it locally
 
 ```
