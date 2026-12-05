@@ -86,6 +86,42 @@
       "max": 3294655,
       "maxDay": "2026-10-14",
       "card": "/27/player/23166/jude-bellingham"
+    },
+    "Lamine Yamal|normal|2026-10|pc": {
+      "avg": 177330,
+      "max": 280660,
+      "maxDay": "2026-10-01",
+      "card": "/27/player/81/lamine-yamal-nasraoui-ebana"
+    },
+    "Kvara|normal|2026-09|pc": {
+      "avg": 194104,
+      "max": 256146,
+      "maxDay": "2026-09-17",
+      "card": "/27/player/49/khvicha-kvaratskhelia"
+    },
+    "Kvara|normal|2026-10|pc": {
+      "avg": 72386,
+      "max": 138729,
+      "maxDay": "2026-10-01",
+      "card": "/27/player/49/khvicha-kvaratskhelia"
+    },
+    "Bonmati|normal|2026-10|pc": {
+      "avg": 310637,
+      "max": 341382,
+      "maxDay": "2026-10-15",
+      "card": "/27/player/6/aitana-bonmati-conca"
+    },
+    "Messi|normal|2026-09|pc": {
+      "avg": 63057,
+      "max": 101545,
+      "maxDay": "2026-09-17",
+      "card": "/27/player/22/lionel-messi"
+    },
+    "Joao Neves|normal|2026-09|pc": {
+      "avg": 37981,
+      "max": 57275,
+      "maxDay": "2026-09-21",
+      "card": "/27/player/97/joao-pedro-goncalves-neves"
     }
   }
 }
