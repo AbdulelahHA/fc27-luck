@@ -1,8 +1,11 @@
-import { PACKS } from '../config/challenge'
-import { cardType, formatDate, formatExact, judge } from '../lib/scoring'
+import { cardType, formatExact, judge } from '../lib/scoring'
 import type { Pull, Standing } from '../lib/types'
 
-const packLabel = (id: string) => PACKS.find((p) => p.id === id)?.label ?? id
+/** The card type, naming the special where there is one. */
+function typeLabel(pull: Pull): string {
+  if (pull.specialType) return pull.specialType
+  return cardType(pull.cardType)?.label ?? pull.cardType
+}
 
 export function PersonPulls({
   owner,
@@ -52,7 +55,6 @@ export function PersonPulls({
       ) : (
         <ul className="pulls">
           {mine.map((pull) => {
-            const type = cardType(pull.cardType)
             const verdict = judge(pull.cardType, pull.value, pull.pulledAt)
             const classes = [
               'pull',
@@ -62,17 +64,10 @@ export function PersonPulls({
 
             return (
               <li key={pull.id} className={classes.join(' ')}>
-                <span className="badge">{type?.short ?? '?'}</span>
-
                 <div>
                   <p className="pull-player">{pull.playerName}</p>
                   <p className="pull-meta">
-                    {pull.specialType ? `${pull.specialType}, ` : ''}
-                    {formatDate(pull.pulledAt)}, {packLabel(pull.pack).toLowerCase()},{' '}
-                    {pull.tradeable ? 'tradeable' : 'untradeable'}
-                  </p>
-                  <p className="pull-verdict">
-                    {pull.deleted ? 'Removed by group decision' : verdict.reason}
+                    {typeLabel(pull)}, {pull.tradeable ? 'tradeable' : 'untradeable'}
                   </p>
                 </div>
 
