@@ -16,9 +16,16 @@
   --ink-2: #9c9c9c;
   --on-fill: #ffffff;
 
-  --rank-1: #338ced;
-  --rank-2: #2370cd;
-  --rank-3: #1757ac;
+  /* Ladder steps: one blue hue, four ordinal steps, validated against the
+     dark surface for monotone lightness, step gaps and light-end contrast. */
+  --rank-1: #6aabf1;
+  --rank-2: #338ced;
+  --rank-3: #2370cd;
+  --rank-4: #1757ac;
+
+  /* The interface accent is its own token, so restyling the chart never
+     repaints the buttons. */
+  --accent: #338ced;
 
   --good: #0aac23;
   --critical: #dc3c3d;
@@ -64,7 +71,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--rank-1);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -101,71 +108,101 @@ textarea {
   flex-shrink: 0;
 }
 
-/* ---------- podium ---------- */
+/* ---------- ladder: one column per contender ---------- */
 
-.podium {
+.ladder {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   align-items: end;
   gap: 2px; /* the 2px surface gap between adjacent bars */
   height: 15rem;
   border-bottom: 1px solid var(--baseline);
-  margin-bottom: calc(var(--step) * 4);
+  margin-bottom: calc(var(--step) * 2);
 }
 
-.plinth {
+.rung {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   height: 100%;
   min-width: 0;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: center;
+  color: inherit;
+  transition: transform 160ms var(--ease-out);
 }
 
-.plinth-name {
-  margin: 0;
-  font-size: 0.875rem;
+.rung:active {
+  transform: scale(0.98);
+}
+
+.rung-name {
+  font-size: 0.8125rem;
   font-weight: 600;
-  text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding: 0 0.15rem;
 }
 
-.plinth-value {
-  margin: 0 0 0.4rem;
-  font-size: 0.8125rem;
+.rung.is-you .rung-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rung-value {
+  font-size: 0.75rem;
   color: var(--ink-2);
-  text-align: center;
+  margin-bottom: 0.35rem;
   font-variant-numeric: tabular-nums;
 }
 
-.plinth-bar {
+.rung-bar {
   position: relative;
   border-radius: 4px 4px 0 0; /* rounded data-end, square against the baseline */
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: 0.4rem;
+  padding-bottom: 0.35rem;
+  background: var(--rank-4);
   animation: rise 420ms var(--ease-out) backwards;
 }
 
-.plinth[data-rank='1'] .plinth-bar {
+.rung[data-rank='1'] .rung-bar {
   background: var(--rank-1);
-  animation-delay: 120ms;
 }
 
-.plinth[data-rank='2'] .plinth-bar {
+.rung[data-rank='1'] .rung-rank {
+  color: #0b0b0b;
+}
+
+.rung[data-rank='2'] .rung-bar {
   background: var(--rank-2);
-  animation-delay: 60ms;
 }
 
-.plinth[data-rank='3'] .plinth-bar {
+.rung[data-rank='3'] .rung-bar {
   background: var(--rank-3);
 }
 
-.plinth-rank {
+.rung:nth-child(2) .rung-bar {
+  animation-delay: 50ms;
+}
+
+.rung:nth-child(3) .rung-bar {
+  animation-delay: 100ms;
+}
+
+.rung:nth-child(n + 4) .rung-bar {
+  animation-delay: 150ms;
+}
+
+.rung-rank {
   color: var(--on-fill);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -179,64 +216,25 @@ textarea {
   }
 }
 
-/* ---------- everyone below third ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .rung:hover .rung-name {
+    color: var(--ink);
+  }
 
-.field {
-  list-style: none;
-  margin: 0 0 calc(var(--step) * 4);
-  padding: 0;
-  display: grid;
-  gap: 1px;
-  background: var(--hairline);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius);
-  overflow: hidden;
+  .rung:hover .rung-bar {
+    filter: brightness(1.12);
+  }
 }
 
-.field-row {
-  display: grid;
-  grid-template-columns: 1.25rem 1fr auto;
-  align-items: baseline;
-  gap: 0.35rem 0.75rem;
-  padding: 0.7rem 0.85rem;
-  background: var(--surface);
-}
-
-.field-row.is-you {
-  background: var(--raised);
-}
-
-.field-rank {
+.person-total {
+  margin: 0 0 calc(var(--step) * 2);
   color: var(--ink-2);
   font-size: 0.875rem;
+}
+
+.person-total b {
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
-}
-
-.field-name {
-  font-size: 0.9375rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.field-value {
-  font-size: 0.9375rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.field-track {
-  grid-column: 2 / -1;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--grid);
-  overflow: hidden;
-}
-
-.field-track i {
-  display: block;
-  height: 100%;
-  border-radius: 2px;
-  background: var(--rank-3);
 }
 
 /* ---------- sections ---------- */
@@ -456,8 +454,8 @@ textarea:hover {
 }
 
 .btn-primary {
-  background: var(--rank-1);
-  border-color: var(--rank-1);
+  background: var(--accent);
+  border-color: var(--accent);
   color: var(--on-fill);
   width: 100%;
   padding: 0.8rem;
@@ -536,7 +534,7 @@ textarea:hover {
   left: 0;
   right: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   background: rgba(11, 11, 11, 0.92);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--hairline);
@@ -735,4 +733,25 @@ textarea:hover {
   .segmented button:hover {
     color: var(--ink);
   }
+}
+
+/* Duplicate count, as the record writes it: "2x Mereliona". */
+.copies {
+  color: var(--ink-2);
+  font-weight: 400;
+  margin-right: 0.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.check .hint {
+  margin-left: 0.15rem;
+}
+
+/* A value nobody looked up. Marked wherever it shows, never silently real. */
+.guess {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: var(--ink-2);
+  margin-top: 0.1rem;
 }

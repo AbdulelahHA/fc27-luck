@@ -7,6 +7,8 @@ create table if not exists public.pulls (
   rating      int         check (rating between 1 and 99),
   card_type   text        not null,
   value       bigint      check (value >= 0),   -- null until someone looks the price up
+  quantity    int         not null default 1 check (quantity >= 1),
+  estimated   boolean     not null default false, -- value is a stand-in, not looked up
   pack_name   text,
   tradeable   boolean     not null default true,
   pulled_at   text        not null,            -- YYYY-MM-DD, or YYYY-MM for the back catalogue

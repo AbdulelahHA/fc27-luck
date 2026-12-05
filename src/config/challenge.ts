@@ -16,21 +16,54 @@ export interface CardType {
   label: string
   /** Up to five characters, shown on the rating badge. */
   short: string
-  /** Minimum market value, in coins, for a pull of this type to count. */
-  minValue: number
 }
 
 /**
- * Thresholds as agreed in Discord: 25,000 from 4 October, with Hero and Icon
- * raised on 18 October. Promo cards use the standard 25,000 bar unless you
- * split them out here.
+ * A plain card carries no bracket in the Discord record; everything else is a
+ * special of some kind. Hero and Icon are listed separately only because the
+ * thresholds below single them out.
  */
 export const CARD_TYPES: CardType[] = [
-  { id: 'standard', label: 'Standard', short: 'STD', minValue: 25_000 },
-  { id: 'inform', label: 'Inform', short: 'IF', minValue: 25_000 },
-  { id: 'promo', label: 'Promo', short: 'PROMO', minValue: 25_000 },
-  { id: 'hero', label: 'Hero', short: 'HERO', minValue: 250_000 },
-  { id: 'icon', label: 'Icon', short: 'ICON', minValue: 400_000 },
+  { id: 'normal', label: 'Normal', short: 'NORM' },
+  { id: 'special', label: 'Special', short: 'SPCL' },
+  { id: 'inform', label: 'Inform', short: 'IF' },
+  { id: 'hero', label: 'Hero', short: 'HERO' },
+  { id: 'icon', label: 'Icon', short: 'ICON' },
+]
+
+export interface ThresholdRule {
+  /** In force from this date onwards, as YYYY-MM-DD. */
+  from: string
+  /** Why it changed. Shown in the app. */
+  note: string
+  /** Minimum value in coins per card type; `default` covers the rest. */
+  minValue: { default: number } & Partial<Record<string, number>>
+}
+
+/**
+ * The bar has moved twice. Each rule applies to pulls from its date until the
+ * next one starts, so an old pull is always judged by the rule that was in
+ * force when it was pulled.
+ *
+ * A pull recorded with only a month, as the back catalogue is, is judged by the
+ * rule in force at the END of that month.
+ */
+export const THRESHOLDS: ThresholdRule[] = [
+  {
+    from: '2026-09-01',
+    note: 'Opening bar',
+    minValue: { default: 15_000 },
+  },
+  {
+    from: '2026-10-04',
+    note: 'Raised to 25,000',
+    minValue: { default: 25_000 },
+  },
+  {
+    from: '2026-10-18',
+    note: 'Hero and Icon raised',
+    minValue: { default: 25_000, hero: 250_000, icon: 400_000 },
+  },
 ]
 
 export const UNTRADEABLE_RULE =

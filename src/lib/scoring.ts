@@ -1,8 +1,38 @@
-import { CARD_TYPES } from '../config/challenge'
+import { CARD_TYPES, THRESHOLDS } from '../config/challenge'
 import type { Pull, Standing } from './types'
 
 export function cardType(id: string) {
   return CARD_TYPES.find((t) => t.id === id)
+}
+
+/** The last day of the month a YYYY-MM stamp names. */
+function endOfMonth(month: string): string {
+  const [y, m] = month.split('-').map(Number)
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate()
+  return `${month}-${String(last).padStart(2, '0')}`
+}
+
+/**
+ * The rule in force when a pull happened. A month-only stamp is judged by the
+ * rule in force at the end of that month.
+ */
+export function ruleFor(stamp: string) {
+  const day = /^\d{4}-\d{2}$/.test(stamp) ? endOfMonth(stamp) : stamp
+  let rule = THRESHOLDS[0]
+  for (const candidate of THRESHOLDS) {
+    if (candidate.from <= day) rule = candidate
+  }
+  return rule
+}
+
+export function thresholdFor(cardTypeId: string, stamp: string): number {
+  const rule = ruleFor(stamp)
+  return rule.minValue[cardTypeId] ?? rule.minValue.default
+}
+
+/** The rules as they stand now. */
+export function currentRule() {
+  return THRESHOLDS[THRESHOLDS.length - 1]
 }
 
 export interface Verdict {
@@ -13,21 +43,21 @@ export interface Verdict {
   reason: string
 }
 
-/** A pull counts when its value clears the threshold agreed for its card type. */
-export function judge(cardTypeId: string, value: number | null): Verdict {
+/**
+ * A pull counts when its value clears the threshold that applied on the day it
+ * was pulled.
+ */
+export function judge(cardTypeId: string, value: number | null, stamp: string): Verdict {
   const type = cardType(cardTypeId)
   if (!type) return { counts: false, pending: false, reason: 'Unknown card type' }
   if (value === null) {
     return { counts: false, pending: true, reason: 'Waiting on a price' }
   }
-  if (value >= type.minValue) {
-    return { counts: true, pending: false, reason: `Clears ${formatCoins(type.minValue)}` }
+  const bar = thresholdFor(cardTypeId, stamp)
+  if (value >= bar) {
+    return { counts: true, pending: false, reason: `Clears ${formatCoins(bar)}` }
   }
-  return {
-    counts: false,
-    pending: false,
-    reason: `${type.label} needs ${formatCoins(type.minValue)}`,
-  }
+  return { counts: false, pending: false, reason: `${type.label} needed ${formatCoins(bar)}` }
 }
 
 export function live(pulls: Pull[]): Pull[] {
@@ -64,12 +94,13 @@ export function standings(pulls: Pull[], owners: string[], month: string | null)
     let pending = 0
 
     for (const pull of mine) {
-      const verdict = judge(pull.cardType, pull.value)
-      if (verdict.pending) pending += 1
+      const copies = Math.max(pull.quantity ?? 1, 1)
+      const verdict = judge(pull.cardType, pull.value, pull.pulledAt)
+      if (verdict.pending) pending += copies
       else if (verdict.counts) {
-        counted += 1
-        total += pull.value ?? 0
-      } else rejected += 1
+        counted += copies
+        total += (pull.value ?? 0) * copies
+      } else rejected += copies
     }
 
     return { owner, rank: 0, total, counted, rejected, pending }

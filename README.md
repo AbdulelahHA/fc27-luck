@@ -12,11 +12,20 @@ that one file is the rulebook.
 - **The value is frozen at the moment of the pull.** Prices fall across a
   season, so recalculating would quietly rewrite history. What you log is what
   stands.
+- **Whether your copy is tradeable makes no difference to the score.** An
+  untradeable 500k card scores 500k. The record marks tradeable copies with a
+  `+`; that is a note, not a rule.
+- **The bar has moved.** Thresholds are dated, so an old pull is judged by the
+  rule that was in force when it was pulled: 15,000 from September, 25,000 from
+  4 October, and Hero 250,000 / Icon 400,000 from 18 October.
+- **A pull may be logged without a price.** It goes on record and scores
+  nothing until a value is filled in.
 - **Packs only.** A card you pulled counts even if your copy is untradeable, as
   long as that card is sold on the market. Cards that only come from Squad
   Building Challenges or objectives have no market value and cannot be logged.
 - **Duplicates count in full.**
-- **One running table.** No resets, no per-pack normalisation.
+- **One running table.** No resets, no per-pack normalisation. The month
+  filter is a view, not a separate contest.
 - **Nothing is hard-deleted.** Removing an entry hides it from the table but
   keeps it visible and restorable, with an audit trail, so a group vote has the
   full record.
@@ -69,5 +78,14 @@ There is no free public API for Ultimate Team prices. FUTBIN and FUT.GG show
 them on their own sites but publish no API, and a static site could not call
 their internal endpoints anyway. So you type the value you saw.
 
-If that ever changes, the lookup is isolated: the app reads values through one
-module, so adding a price source means changing one file rather than the app.
+## The imported record carries invented prices
+
+[`src/config/backlog.ts`](src/config/backlog.ts) holds the Discord history,
+transcribed. The record never had prices, so each entry is given a stand-in
+generated from its card type — a plausible number, rounded to the nearest
+thousand, deterministic so the table does not reshuffle on reload.
+
+**None of those numbers is real.** Every one is flagged `estimated`, shown as
+"estimate" beside the value, and counted on the leaderboard, so they can all be
+found and replaced once real FUTBIN figures are available. Spellings and card
+types in that file are transcriptions and guesses; correct them freely.

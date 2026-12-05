@@ -1,58 +1,57 @@
-import { useState } from 'react'
-import { PLAYERS } from '../config/challenge'
 import { cardType, formatDate, formatExact, judge } from '../lib/scoring'
-import type { Pull } from '../lib/types'
+import type { Pull, Standing } from '../lib/types'
 
-export function PullList({
+export function PersonPulls({
+  owner,
+  standing,
   pulls,
+  onBack,
   onEdit,
   onDelete,
   onRestore,
 }: {
+  owner: string
+  standing: Standing | undefined
   pulls: Pull[]
+  onBack: () => void
   onEdit: (pull: Pull) => void
   onDelete: (pull: Pull) => void
   onRestore: (pull: Pull) => void
 }) {
-  const [owner, setOwner] = useState('everyone')
-
-  const shown = pulls
-    .filter((p) => owner === 'everyone' || p.owner === owner)
+  const mine = pulls
+    .filter((p) => p.owner === owner)
     .slice()
     .sort(
-      (a, b) =>
-        b.pulledAt.localeCompare(a.pulledAt) || (b.value ?? -1) - (a.value ?? -1),
+      (a, b) => b.pulledAt.localeCompare(a.pulledAt) || (b.value ?? -1) - (a.value ?? -1),
     )
 
   return (
     <>
       <div className="section-head">
-        <h3>Every pull</h3>
-        <span className="count">{shown.length} logged</span>
+        <h3>{owner}</h3>
+        <button className="btn-quiet" onClick={onBack}>
+          Back to the table
+        </button>
       </div>
 
-      <label className="field-group">
-        <span>Show</span>
-        <select value={owner} onChange={(e) => setOwner(e.target.value)}>
-          <option value="everyone">Everyone</option>
-          {PLAYERS.map((p) => (
-            <option key={p} value={p}>
-              {p}
-            </option>
-          ))}
-        </select>
-      </label>
+      {standing && (
+        <p className="person-total">
+          <b>{formatExact(standing.total)}</b> coins from {standing.counted}{' '}
+          {standing.counted === 1 ? 'card' : 'cards'}
+          {standing.pending > 0 && `, ${standing.pending} waiting on a price`}
+        </p>
+      )}
 
-      {shown.length === 0 ? (
+      {mine.length === 0 ? (
         <div className="empty">
-          <strong>Nothing here</strong>
-          No pulls logged for this filter yet.
+          <strong>Nothing logged</strong>
+          {owner} has no pulls on record yet.
         </div>
       ) : (
         <ul className="pulls">
-          {shown.map((pull) => {
+          {mine.map((pull) => {
             const type = cardType(pull.cardType)
-            const verdict = judge(pull.cardType, pull.value)
+            const verdict = judge(pull.cardType, pull.value, pull.pulledAt)
             const classes = [
               'pull',
               verdict.pending ? 'pending' : verdict.counts ? 'counts' : 'rejected',
@@ -67,18 +66,26 @@ export function PullList({
                 </span>
 
                 <div>
-                  <p className="pull-player">{pull.playerName}</p>
+                  <p className="pull-player">
+                    {pull.quantity > 1 && <span className="copies">{pull.quantity}&times;</span>}
+                    {pull.playerName}
+                  </p>
                   <p className="pull-meta">
-                    {pull.owner}, {formatDate(pull.pulledAt)}
+                    {formatDate(pull.pulledAt)}
                     {pull.packName && ` from a ${pull.packName}`}
-                    {!pull.tradeable && ', untradeable copy'}
+                    {pull.tradeable && ', tradeable'}
                   </p>
                   <p className="pull-verdict">
                     {pull.deleted ? 'Removed by group decision' : verdict.reason}
                   </p>
                 </div>
 
-                <div className="pull-right">{formatExact(pull.value)}</div>
+                <div className="pull-right">
+                  {formatExact(pull.value)}
+                  {pull.estimated && <span className="guess">estimate</span>}
+                </div>
+
+                {pull.note && <p className="pull-note">{pull.note}</p>}
 
                 <div className="pull-actions">
                   {pull.deleted ? (
@@ -97,8 +104,6 @@ export function PullList({
                   )}
                 </div>
 
-                {pull.note && <p className="pull-note">{pull.note}</p>}
-
                 {pull.history.length > 1 && (
                   <details className="pull-history">
                     <summary>{pull.history.length} changes</summary>
@@ -107,7 +112,6 @@ export function PullList({
                         <li key={i}>
                           {event.action} by {event.by},{' '}
                           {new Date(event.at).toLocaleString('en-GB')}
-                          {event.detail && ` — ${event.detail}`}
                         </li>
                       ))}
                     </ol>

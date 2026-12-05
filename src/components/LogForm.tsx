@@ -12,6 +12,7 @@ interface Draft {
   rating: string
   cardType: string
   value: string
+  quantity: string
   packName: string
   tradeable: boolean
   /** 'day' records an exact date; 'month' is for back-filling the old record. */
@@ -27,6 +28,7 @@ const blank = (owner: string): Draft => ({
   rating: '',
   cardType: CARD_TYPES[0].id,
   value: '',
+  quantity: '1',
   packName: '',
   tradeable: true,
   precision: 'day',
@@ -43,6 +45,7 @@ const fromPull = (p: Pull): Draft => {
     rating: p.rating === null ? '' : String(p.rating),
     cardType: p.cardType,
     value: p.value === null ? '' : String(p.value),
+    quantity: String(p.quantity),
     packName: p.packName ?? '',
     tradeable: p.tradeable,
     precision: monthOnly ? 'month' : 'day',
@@ -77,16 +80,24 @@ export function LogForm({
   const set = <K extends keyof Draft>(key: K, v: Draft[K]) =>
     setDraft((d) => ({ ...d, [key]: v }))
 
+  // The date decides which threshold applies, so resolve it before judging.
+  const stamp = draft.precision === 'month' ? draft.month : draft.day
   const rawValue = draft.value.replace(/[,\s]/g, '')
   const value = rawValue === '' ? null : Number(rawValue)
   const rating = draft.rating === '' ? null : Number(draft.rating)
+  const quantity = Number(draft.quantity)
 
   const valid =
     draft.playerName.trim().length > 0 &&
     (value === null || (Number.isFinite(value) && value > 0)) &&
-    (rating === null || (Number.isFinite(rating) && rating >= 1 && rating <= 99))
+    (rating === null || (Number.isFinite(rating) && rating >= 1 && rating <= 99)) &&
+    Number.isFinite(quantity) &&
+    quantity >= 1
 
-  const verdict = useMemo(() => judge(draft.cardType, value), [draft.cardType, value])
+  const verdict = useMemo(
+    () => judge(draft.cardType, value, stamp),
+    [draft.cardType, value, stamp],
+  )
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
@@ -99,9 +110,11 @@ export function LogForm({
         rating,
         cardType: draft.cardType,
         value,
+        estimated: false,
+        quantity,
         packName: draft.packName.trim() || undefined,
         tradeable: draft.tradeable,
-        pulledAt: draft.precision === 'month' ? draft.month : draft.day,
+        pulledAt: stamp,
         note: draft.note.trim() || undefined,
       })
       setDraft({ ...blank(draft.owner), precision: draft.precision, month: draft.month })
@@ -212,17 +225,31 @@ export function LogForm({
         )}
       </div>
 
-      <label className="field-group">
-        <span>
-          Market value <span className="hint">leave blank to look it up later</span>
-        </span>
-        <input
-          inputMode="numeric"
-          value={draft.value}
-          onChange={(e) => set('value', e.target.value)}
-          placeholder="120000"
-        />
-      </label>
+      <div className="pair">
+        <label className="field-group">
+          <span>
+            Market value <span className="hint">blank to look up later</span>
+          </span>
+          <input
+            inputMode="numeric"
+            value={draft.value}
+            onChange={(e) => set('value', e.target.value)}
+            placeholder="120000"
+          />
+        </label>
+        <label className="field-group">
+          <span>
+            Copies <span className="hint">each scores in full</span>
+          </span>
+          <input
+            type="number"
+            inputMode="numeric"
+            min={1}
+            value={draft.quantity}
+            onChange={(e) => set('quantity', e.target.value)}
+          />
+        </label>
+      </div>
 
       <p
         className={`verdict ${verdict.pending ? 'pending' : verdict.counts ? 'counts' : 'rejected'}`}
@@ -258,7 +285,7 @@ export function LogForm({
           checked={draft.tradeable}
           onChange={(e) => set('tradeable', e.target.checked)}
         />
-        My copy is tradeable
+        Tradeable copy <span className="hint">the “+” in the record</span>
       </label>
 
       <label className="field-group">

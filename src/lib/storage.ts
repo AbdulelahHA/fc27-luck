@@ -73,6 +73,8 @@ interface Row {
   rating: number | null
   card_type: string
   value: number | null
+  quantity: number
+  estimated: boolean
   pack_name: string | null
   tradeable: boolean
   pulled_at: string
@@ -88,6 +90,8 @@ const toPull = (r: Row): Pull => ({
   rating: r.rating,
   cardType: r.card_type,
   value: r.value,
+  quantity: r.quantity ?? 1,
+  estimated: r.estimated ?? false,
   packName: r.pack_name ?? undefined,
   tradeable: r.tradeable,
   pulledAt: r.pulled_at,
@@ -103,6 +107,8 @@ const toRow = (p: Pull): Row => ({
   rating: p.rating,
   card_type: p.cardType,
   value: p.value,
+  quantity: p.quantity,
+  estimated: p.estimated,
   pack_name: p.packName ?? null,
   tradeable: p.tradeable,
   pulled_at: p.pulledAt,
