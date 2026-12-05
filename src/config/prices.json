@@ -387,6 +387,49 @@
       "max": 166139,
       "maxDay": "2026-10-06",
       "card": "/27/player/23177/kevin-de-bruyne"
+    },
+    "Osimhen|inform|2026-10|console": {
+      "avg": 102201,
+      "max": 203187,
+      "maxDay": "2026-10-28",
+      "card": "/27/player/23698/victor-osimhen",
+      "note": "the Red entry uses this same TOTW figure, as instructed"
+    },
+    "Kerkez|inform|2026-10|console": {
+      "avg": 36085,
+      "max": 79931,
+      "maxDay": "2026-10-06",
+      "card": "/27/player/23185/milos-kerkez"
+    },
+    "Marmoush|inform|2026-10|console": {
+      "avg": 47120,
+      "max": 107542,
+      "maxDay": "2026-10-06",
+      "card": "/27/player/23183/omar-marmoush"
+    },
+    "Rashford|normal|2026-10|console": {
+      "avg": 33294,
+      "max": 64844,
+      "maxDay": "2026-10-01",
+      "card": "/27/player/810/marcus-rashford"
+    },
+    "Karchaoui|normal|2026-10|console": {
+      "avg": 87269,
+      "max": 104264,
+      "maxDay": "2026-10-08",
+      "card": "/27/player/59/sakina-karchaoui"
+    },
+    "Patri|normal|2026-11|console": {
+      "avg": 86007,
+      "max": 188266,
+      "maxDay": "2026-11-01",
+      "card": "/27/player/23/patricia-guijarro-gutierrez"
+    },
+    "Soule|special|2026-11|console": {
+      "avg": 39874,
+      "max": 130465,
+      "maxDay": "2026-11-06",
+      "card": "/27/player/24081/matias-soule"
     }
   },
   "method": {
