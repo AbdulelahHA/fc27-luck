@@ -148,6 +148,13 @@ export default function App() {
                 </button>
               </div>
             )}
+
+            {/* Whether this is one shared table or a private copy is the
+                difference between the app working and only looking like it
+                does, and nothing else on the page says which. */}
+            <p className="standing">
+              {store.shared ? 'Shared with everyone' : 'This device only'}
+            </p>
           </div>
         )}
 
