@@ -430,6 +430,36 @@
       "max": 130465,
       "maxDay": "2026-11-06",
       "card": "/27/player/24081/matias-soule"
+    },
+    "Hincapie|normal|2026-09|console": {
+      "avg": 7699,
+      "max": 16637,
+      "maxDay": "2026-09-17",
+      "card": "/27/player/763/piero-hincapie"
+    },
+    "Gosens|special|2026-10|console": {
+      "avg": 37524,
+      "max": 157000,
+      "maxDay": "2026-10-01",
+      "card": "/27/player/23134/robin-gosens"
+    },
+    "Khadija Shaw|normal|2026-10|console": {
+      "avg": 31498,
+      "max": 38469,
+      "maxDay": "2026-10-24",
+      "card": "/27/player/7/khadija-shaw"
+    },
+    "Diomande|normal|2026-10|console": {
+      "avg": 15634,
+      "max": 38050,
+      "maxDay": "2026-10-01",
+      "card": "/27/player/614/yan-diomande"
+    },
+    "Buhl|inform|2026-10|console": {
+      "avg": 271415,
+      "max": 415724,
+      "maxDay": "2026-10-28",
+      "card": "/27/player/23694/klara-buhl"
     }
   },
   "method": {
