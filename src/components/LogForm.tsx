@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CARD_TYPES, PACKS, PLAYERS } from '../config/challenge'
-import { judge } from '../lib/scoring'
+import { formatMonth, judge, seasonMonths } from '../lib/scoring'
 import type { Pull } from '../lib/types'
 
 const thisMonth = () => new Date().toISOString().slice(0, 7)
@@ -63,6 +63,7 @@ export function LogForm({
   const set = <K extends keyof Draft>(key: K, v: Draft[K]) =>
     setDraft((d) => ({ ...d, [key]: v }))
 
+  const months = seasonMonths()
   const stamp = draft.month
   const rawValue = draft.value.replace(/[,\s]/g, '')
   const value = rawValue === '' ? null : Number(rawValue)
@@ -160,15 +161,25 @@ export function LogForm({
         </label>
       )}
 
-      <label className="field-group">
+      <div className="field-group">
         <span>Month</span>
-        <input
-          type="month"
-          value={draft.month}
-          max={thisMonth()}
-          onChange={(e) => set('month', e.target.value)}
-        />
-      </label>
+        {/* The browser's own month widget brings its system calendar glyph
+            and looks different on every machine. A pull belongs to one of a
+            handful of months, so offer those instead. */}
+        <div className="months months-field">
+          {months.map((m) => (
+            <button
+              key={m}
+              type="button"
+              className="chip"
+              aria-pressed={m === draft.month}
+              onClick={() => set('month', m)}
+            >
+              {formatMonth(m)}
+            </button>
+          ))}
+        </div>
+      </div>
 
       <label className="field-group">
         <span>Market value</span>

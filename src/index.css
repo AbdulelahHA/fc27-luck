@@ -948,3 +948,11 @@ textarea:focus {
     transition: none !important;
   }
 }
+
+/* In the form the months must all be visible at once — a row that scrolls
+   sideways hides the older ones behind a gesture nobody will think to make. */
+.months-field {
+  flex-wrap: wrap;
+  overflow: visible;
+  margin-bottom: 0;
+}

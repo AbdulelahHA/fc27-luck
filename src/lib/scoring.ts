@@ -74,6 +74,29 @@ export function monthsOf(pulls: Pull[]): string[] {
   return [...new Set(live(pulls).map(monthOf))].sort().reverse()
 }
 
+/**
+ * Every month of the challenge so far, newest first: from the month the first
+ * threshold took effect through the month now. The form offers these rather
+ * than a date widget, since a pull can only belong to one of them.
+ */
+export function seasonMonths(): string[] {
+  const start = THRESHOLDS[0].from.slice(0, 7)
+  const now = new Date().toISOString().slice(0, 7)
+  const months: string[] = []
+  let [y, m] = start.split('-').map(Number)
+  for (let guard = 0; guard < 240; guard += 1) {
+    const key = `${y}-${String(m).padStart(2, '0')}`
+    months.push(key)
+    if (key === now) break
+    m += 1
+    if (m > 12) {
+      m = 1
+      y += 1
+    }
+  }
+  return months.reverse()
+}
+
 export function formatMonth(month: string): string {
   const d = new Date(`${month}-01T00:00:00`)
   if (Number.isNaN(d.getTime())) return month
