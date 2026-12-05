@@ -122,6 +122,42 @@
       "max": 57275,
       "maxDay": "2026-09-21",
       "card": "/27/player/97/joao-pedro-goncalves-neves"
+    },
+    "Palmer|normal|2026-09|pc": {
+      "avg": 6296,
+      "max": 16832,
+      "maxDay": "2026-09-17",
+      "card": "/27/player/103/cole-palmer"
+    },
+    "Rodrygo|normal|2026-09|pc": {
+      "avg": 25714,
+      "max": 43436,
+      "maxDay": "2026-09-20",
+      "card": "/27/player/559/rodrygo-silva-de-goes"
+    },
+    "Marquinhos|normal|2026-09|pc": {
+      "avg": 17364,
+      "max": 20665,
+      "maxDay": "2026-09-22",
+      "card": "/27/player/651/marcos-aoas-correa"
+    },
+    "Pickford|normal|2026-09|pc": {
+      "avg": 10116,
+      "max": 18229,
+      "maxDay": "2026-09-20",
+      "card": "/27/player/222/jordan-pickford"
+    },
+    "Temwa Chawinga|normal|2026-09|pc": {
+      "avg": 29514,
+      "max": 39536,
+      "maxDay": "2026-09-20",
+      "card": "/27/player/20/temwa-chawinga"
+    },
+    "Tabitha Chawinga|normal|2026-09|pc": {
+      "avg": 66667,
+      "max": 91472,
+      "maxDay": "2026-09-20",
+      "card": "/27/player/622/tabitha-chawinga"
     }
   }
 }
