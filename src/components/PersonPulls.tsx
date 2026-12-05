@@ -1,5 +1,9 @@
-import { cardType, formatExact, judge } from '../lib/scoring'
+import { useState } from 'react'
+import { lookFor } from '../config/cardLooks'
+import { cardType, formatCoins, formatExact, judge } from '../lib/scoring'
 import type { Pull, Standing } from '../lib/types'
+
+type Order = 'recent' | 'price'
 
 /** The card type, naming the special where there is one. */
 function typeLabel(pull: Pull): string {
@@ -24,11 +28,15 @@ export function PersonPulls({
   onDelete: (pull: Pull) => void
   onRestore: (pull: Pull) => void
 }) {
+  const [order, setOrder] = useState<Order>('recent')
+
   const mine = pulls
     .filter((p) => p.owner === owner)
     .slice()
-    .sort(
-      (a, b) => b.pulledAt.localeCompare(a.pulledAt) || (b.value ?? -1) - (a.value ?? -1),
+    .sort((a, b) =>
+      order === 'price'
+        ? (b.value ?? -1) - (a.value ?? -1)
+        : b.pulledAt.localeCompare(a.pulledAt) || (b.value ?? -1) - (a.value ?? -1),
     )
 
   return (
@@ -47,6 +55,16 @@ export function PersonPulls({
         </p>
       )}
 
+      <div className="seg" style={{ ['--pos' as string]: order === 'price' ? 1 : 0 }}>
+        <span className="seg-pill" aria-hidden="true" />
+        <button type="button" aria-pressed={order === 'recent'} onClick={() => setOrder('recent')}>
+          Newest first
+        </button>
+        <button type="button" aria-pressed={order === 'price'} onClick={() => setOrder('price')}>
+          Biggest first
+        </button>
+      </div>
+
       {mine.length === 0 ? (
         <div className="empty">
           <strong>Nothing logged</strong>
@@ -55,6 +73,7 @@ export function PersonPulls({
       ) : (
         <ul className="pulls">
           {mine.map((pull) => {
+            const look = lookFor(pull.cardType, pull.specialType)
             const verdict = judge(pull.cardType, pull.value, pull.pulledAt)
             const classes = [
               'pull',
@@ -64,16 +83,21 @@ export function PersonPulls({
 
             return (
               <li key={pull.id} className={classes.join(' ')}>
-                <div>
+                <span
+                  className={`plaque look-${look.effect}`}
+                  style={{ background: look.background, color: look.ink }}
+                  title={look.label}
+                >
+                  <b>{formatCoins(pull.value ?? 0)}</b>
+                  <small>{look.label}</small>
+                </span>
+
+                <div className="pull-body">
                   <p className="pull-player">{pull.playerName}</p>
                   <p className="pull-meta">
                     {typeLabel(pull)}, {pull.tradeable ? 'tradeable' : 'untradeable'}
                   </p>
-                </div>
-
-                <div className="pull-right">
-                  {formatExact(pull.value)}
-                  {pull.estimated && <span className="guess">estimate</span>}
+                  {pull.estimated && <p className="guess">estimate</p>}
                 </div>
 
                 <div className="pull-actions">
