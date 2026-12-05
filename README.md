@@ -26,8 +26,9 @@ that one file is the rulebook.
   long as that card is sold on the market. Cards that only come from Squad
   Building Challenges or objectives have no market value and cannot be logged.
 - **One card per entry.** Two copies of the same player are two entries.
-- **One running table.** No resets, no per-pack normalisation. The month
-  filter is a view, not a separate contest.
+- **One running table.** No resets, no per-pack normalisation. The ladder at
+  the top is always the whole run; the month list under it is a read on the
+  same figures, not a separate contest.
 - **Nothing is hard-deleted.** Removing an entry hides it from the table but
   keeps it visible and restorable, with an audit trail, so a group vote has the
   full record.
@@ -45,6 +46,10 @@ pressable settles under the finger, the segmented control slides its pill, and
 views fade in rather than snapping. The subject is the pitch — the page is mown
 turf, panels are chalked surfaces on it, the header carries a strip of goal
 net, and the ladder stands on a touchline.
+
+Two chart shapes, deliberately unalike: the all-time ladder is columns on a
+touchline, and the month-by-month leaders are horizontal bars on a shared
+scale, so neither is mistaken for the other at a glance.
 
 The ladder's four bars are one hue in four ordinal steps, the accent mixed
 100 / 80 / 64 / 50 percent toward the page. Both modes pass the ordinal

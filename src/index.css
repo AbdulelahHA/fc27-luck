@@ -134,48 +134,10 @@ h3 {
   }
 }
 
-/* ═════════ month filter ═════════ */
-
-.months {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin-bottom: 20px;
-  padding-bottom: 2px;
-}
-
-.months::-webkit-scrollbar {
-  display: none;
-}
-
-.chip {
-  flex: none;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: 999px;
-  padding: 7px 14px;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--muted);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.15s, color 0.15s, transform 0.12s ease-out;
-}
-
-.chip:active {
-  transform: scale(0.95);
-}
-
-.chip[aria-pressed='true'] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-}
-
 /* ═════════ the ladder ═════════ */
 
 .ladder {
+  margin-top: 4px;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
@@ -282,6 +244,97 @@ h3 {
 @keyframes rise {
   from {
     clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ═════════ month by month ═════════ */
+
+.runs {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  background: var(--surface);
+  border-radius: var(--r);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent);
+  overflow: hidden;
+}
+
+.run {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 5px 12px;
+  padding: 12px 14px;
+}
+
+.run + .run {
+  border-top: 1px solid var(--line);
+}
+
+.run-month {
+  grid-column: 1 / -1;
+  font: 600 0.8125rem/1 var(--font-display);
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.run-name {
+  grid-column: 1;
+  justify-self: start;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: transform 0.12s ease-out;
+}
+
+.run-name:active {
+  transform: scale(0.97);
+}
+
+.run-name.is-you {
+  color: var(--accent);
+}
+
+.run-value {
+  grid-column: 2;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.run-none {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* The bar runs the full width of the row, so months compare on one scale. */
+.run-track {
+  grid-column: 1 / -1;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  overflow: hidden;
+  margin-top: 1px;
+}
+
+.run-track i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: stretch 0.5s var(--ease-drawer) backwards;
+}
+
+@keyframes stretch {
+  from {
+    clip-path: inset(0 100% 0 0);
   }
   to {
     clip-path: inset(0 0 0 0);

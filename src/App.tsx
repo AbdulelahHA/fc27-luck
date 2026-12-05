@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { CHALLENGE_NAME, PLAYERS } from './config/challenge'
 import { LogForm } from './components/LogForm'
 import { PersonPulls } from './components/PersonPulls'
+import { MonthLeaders } from './components/MonthLeaders'
 import { Ladder, Rulebook } from './components/Podium'
-import { formatMonth, monthsOf, standings } from './lib/scoring'
+import { monthLeaders, standings } from './lib/scoring'
 import { importBacklog } from './lib/importBacklog'
 import { openStore, stamp } from './lib/storage'
 import type { Pull } from './lib/types'
@@ -24,7 +25,6 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('table')
   const [viewing, setViewing] = useState<string | null>(null)
   const [editing, setEditing] = useState<Pull | null>(null)
-  const [month, setMonth] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [importing, setImporting] = useState(false)
 
@@ -47,8 +47,8 @@ export default function App() {
     window.scrollTo({ top: 0 })
   }, [tab, viewing])
 
-  const rows = useMemo(() => standings(pulls, PLAYERS, month), [pulls, month])
-  const months = useMemo(() => monthsOf(pulls), [pulls])
+  const rows = useMemo(() => standings(pulls, PLAYERS, null), [pulls])
+  const months = useMemo(() => monthLeaders(pulls, PLAYERS), [pulls])
 
   async function handleSubmit(draft: Omit<Pull, 'id' | 'deleted' | 'history'>) {
     setError(null)
@@ -132,44 +132,31 @@ export default function App() {
 
         {tab === 'table' && viewing === null && (
           <div className="view">
-            {months.length > 0 && (
-              <div className="months">
-                <button className="chip" aria-pressed={month === null} onClick={() => setMonth(null)}>
-                  All time
-                </button>
-                {months.map((m) => (
-                  <button
-                    key={m}
-                    className="chip"
-                    aria-pressed={month === m}
-                    onClick={() => setMonth(m)}
-                  >
-                    {formatMonth(m)}
-                  </button>
-                ))}
-              </div>
-            )}
-
             {scored ? (
-              <Ladder rows={rows} me={me} onPick={setViewing} />
-            ) : (
-              <div className="empty">
-                <strong>{months.length > 0 ? 'Nothing scored here yet' : 'Nothing logged yet'}</strong>
-                {months.length > 0 ? (
-                  'No pull in this month has cleared its threshold.'
-                ) : (
+              <>
+                <Ladder rows={rows} me={me} onPick={setViewing} />
+
+                {months.length > 0 && (
                   <>
-                    Log a pull, or bring in what is already written down.
-                    <button
-                      className="btn"
-                      style={{ marginTop: '1rem' }}
-                      onClick={handleImport}
-                      disabled={importing}
-                    >
-                      {importing ? 'Importing' : 'Import the Discord record'}
-                    </button>
+                    <div className="section-head">
+                      <h3>Month by month</h3>
+                    </div>
+                    <MonthLeaders months={months} me={me} onPick={setViewing} />
                   </>
                 )}
+              </>
+            ) : (
+              <div className="empty">
+                <strong>Nothing logged yet</strong>
+                Log a pull, or bring in what is already written down.
+                <button
+                  className="btn"
+                  style={{ marginTop: '1rem' }}
+                  onClick={handleImport}
+                  disabled={importing}
+                >
+                  {importing ? 'Importing' : 'Import the Discord record'}
+                </button>
               </div>
             )}
           </div>
@@ -178,14 +165,14 @@ export default function App() {
         {tab === 'table' && viewing !== null && (
           <div className="view">
             <PersonPulls
-            owner={viewing}
-            standing={rows.find((r) => r.owner === viewing)}
-            pulls={pulls}
-            onBack={() => setViewing(null)}
-            onEdit={(pull) => {
-              setEditing(pull)
-              setTab('log')
-            }}
+              owner={viewing}
+              standing={rows.find((r) => r.owner === viewing)}
+              pulls={pulls}
+              onBack={() => setViewing(null)}
+              onEdit={(pull) => {
+                setEditing(pull)
+                setTab('log')
+              }}
               onDelete={handleDelete}
               onRestore={handleRestore}
             />

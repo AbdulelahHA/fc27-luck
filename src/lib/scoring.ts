@@ -121,6 +121,29 @@ export function standings(pulls: Pull[], owners: string[], month: string | null)
   return rows
 }
 
+export interface MonthLeader {
+  month: string
+  /** Everyone who led that month — more than one only on a tie. */
+  leaders: string[]
+  total: number
+}
+
+/**
+ * Who led each month, newest first. A month where nothing scored is kept, so
+ * the run reads as a continuous sequence rather than skipping the quiet ones.
+ */
+export function monthLeaders(pulls: Pull[], owners: string[]): MonthLeader[] {
+  return monthsOf(pulls).map((month) => {
+    const rows = standings(pulls, owners, month)
+    const top = rows[0]?.total ?? 0
+    return {
+      month,
+      leaders: top > 0 ? rows.filter((r) => r.total === top).map((r) => r.owner) : [],
+      total: top,
+    }
+  })
+}
+
 export function formatCoins(value: number): string {
   if (value >= 1_000_000) {
     const m = value / 1_000_000
