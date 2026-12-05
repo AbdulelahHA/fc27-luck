@@ -70,9 +70,9 @@ interface Row {
   id: string
   owner: string
   player_name: string
-  rating: number
+  rating: number | null
   card_type: string
-  value: number
+  value: number | null
   pack_name: string | null
   tradeable: boolean
   pulled_at: string

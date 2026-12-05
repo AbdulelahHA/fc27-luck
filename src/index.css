@@ -642,3 +642,97 @@ textarea:hover {
     transition-duration: 1ms !important;
   }
 }
+
+/* ---------- month filter: one row of chips above the chart ---------- */
+
+.months {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: calc(var(--step) * 3);
+  padding-bottom: 0.15rem;
+}
+
+.months::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 160ms var(--ease-out), color 160ms ease,
+    background-color 160ms ease;
+}
+
+.chip:active {
+  transform: scale(0.97);
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--raised);
+  border-color: var(--baseline);
+  color: var(--ink);
+}
+
+/* ---------- date precision toggle ---------- */
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 0.3rem;
+}
+
+.segmented button {
+  background: var(--surface);
+  border: none;
+  padding: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--raised);
+  color: var(--ink);
+}
+
+/* ---------- pulls still waiting on a price ---------- */
+
+.pull.pending {
+  border-style: dashed;
+}
+
+.pull.pending .pull-verdict,
+.verdict.pending {
+  color: var(--ink-2);
+}
+
+.pull.pending .pull-right {
+  color: var(--ink-2);
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover {
+    color: var(--ink);
+  }
+
+  .segmented button:hover {
+    color: var(--ink);
+  }
+}

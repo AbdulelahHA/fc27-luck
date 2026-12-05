@@ -13,16 +13,24 @@ export interface Pull {
   owner: string
   /** The footballer on the card. */
   playerName: string
-  rating: number
+  /** Null when the card has no rating recorded. */
+  rating: number | null
   /** `CardType.id` from the challenge config. */
   cardType: string
-  /** Market value in coins, frozen at the moment of the pull. Never recalculated. */
-  value: number
+  /**
+   * Market value in coins, frozen at the moment of the pull.
+   * Null means nobody has looked the price up yet — the pull is on record but
+   * scores nothing until a value is filled in.
+   */
+  value: number | null
   /** Which pack it came out of, if anyone remembers. */
   packName?: string
   /** Whether this particular copy can be traded. Does not affect eligibility. */
   tradeable: boolean
-  /** Date of the pull, as YYYY-MM-DD. */
+  /**
+   * When it was pulled, as YYYY-MM-DD for a known day or YYYY-MM when only the
+   * month is known — which is how the back catalogue was recorded.
+   */
   pulledAt: string
   note?: string
   deleted: boolean
@@ -36,5 +44,6 @@ export interface Standing {
   total: number
   counted: number
   rejected: number
-  best: Pull | null
+  /** Logged, but still waiting for someone to look up the price. */
+  pending: number
 }

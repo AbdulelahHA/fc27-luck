@@ -3,7 +3,7 @@ import { CHALLENGE_NAME, PLAYERS } from './config/challenge'
 import { LogForm } from './components/LogForm'
 import { PullList } from './components/PullList'
 import { Field, Podium, Rulebook } from './components/Podium'
-import { live, standings } from './lib/scoring'
+import { formatMonth, live, monthsOf, standings } from './lib/scoring'
 import { openStore, stamp } from './lib/storage'
 import type { Pull } from './lib/types'
 
@@ -23,6 +23,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('table')
   const [editing, setEditing] = useState<Pull | null>(null)
   const [highlight, setHighlight] = useState<string | null>(null)
+  const [month, setMonth] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -50,7 +51,12 @@ export default function App() {
     return () => clearTimeout(t)
   }, [highlight])
 
-  const rows = useMemo(() => standings(pulls, PLAYERS), [pulls])
+  const rows = useMemo(() => standings(pulls, PLAYERS, month), [pulls, month])
+  const months = useMemo(() => monthsOf(pulls), [pulls])
+  const awaiting = useMemo(
+    () => live(pulls).filter((p) => p.value === null).length,
+    [pulls],
+  )
 
   const knownPlayers = useMemo(
     () => [...new Set(pulls.map((p) => p.playerName))].sort(),
@@ -130,6 +136,28 @@ export default function App() {
 
       {tab === 'table' && (
         <>
+          {months.length > 0 && (
+            <div className="months">
+              <button
+                className="chip"
+                aria-pressed={month === null}
+                onClick={() => setMonth(null)}
+              >
+                All time
+              </button>
+              {months.map((m) => (
+                <button
+                  key={m}
+                  className="chip"
+                  aria-pressed={month === m}
+                  onClick={() => setMonth(m)}
+                >
+                  {formatMonth(m)}
+                </button>
+              ))}
+            </div>
+          )}
+
           {rows.some((r) => r.counted > 0) ? (
             <>
               <Podium rows={rows} />
@@ -137,9 +165,18 @@ export default function App() {
             </>
           ) : (
             <div className="empty">
-              <strong>Nothing logged yet</strong>
-              Log the first pull and this becomes a leaderboard.
+              <strong>{months.length > 0 ? 'Nothing scored here yet' : 'Nothing logged yet'}</strong>
+              {months.length > 0
+                ? 'No pull in this month has cleared its threshold.'
+                : 'Log the first pull and this becomes a leaderboard.'}
             </div>
+          )}
+
+          {awaiting > 0 && (
+            <p className="footnote">
+              {awaiting} {awaiting === 1 ? 'pull is' : 'pulls are'} waiting on a price and
+              score nothing yet.
+            </p>
           )}
           {!store.shared && (
             <p className="footnote">Saved on this device only. See the readme to share one table.</p>

@@ -4,12 +4,12 @@ create table if not exists public.pulls (
   id          uuid primary key,
   owner       text        not null,
   player_name text        not null,
-  rating      int         not null check (rating between 1 and 99),
+  rating      int         check (rating between 1 and 99),
   card_type   text        not null,
-  value       bigint      not null check (value >= 0),
+  value       bigint      check (value >= 0),   -- null until someone looks the price up
   pack_name   text,
   tradeable   boolean     not null default true,
-  pulled_at   date        not null,
+  pulled_at   text        not null,            -- YYYY-MM-DD, or YYYY-MM for the back catalogue
   note        text,
   deleted     boolean     not null default false,
   history     jsonb       not null default '[]'::jsonb,

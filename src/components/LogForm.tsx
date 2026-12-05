@@ -4,6 +4,7 @@ import { judge } from '../lib/scoring'
 import type { Pull } from '../lib/types'
 
 const today = () => new Date().toISOString().slice(0, 10)
+const thisMonth = () => new Date().toISOString().slice(0, 7)
 
 interface Draft {
   owner: string
@@ -13,7 +14,10 @@ interface Draft {
   value: string
   packName: string
   tradeable: boolean
-  pulledAt: string
+  /** 'day' records an exact date; 'month' is for back-filling the old record. */
+  precision: 'day' | 'month'
+  day: string
+  month: string
   note: string
 }
 
@@ -25,21 +29,28 @@ const blank = (owner: string): Draft => ({
   value: '',
   packName: '',
   tradeable: true,
-  pulledAt: today(),
+  precision: 'day',
+  day: today(),
+  month: thisMonth(),
   note: '',
 })
 
-const fromPull = (p: Pull): Draft => ({
-  owner: p.owner,
-  playerName: p.playerName,
-  rating: String(p.rating),
-  cardType: p.cardType,
-  value: String(p.value),
-  packName: p.packName ?? '',
-  tradeable: p.tradeable,
-  pulledAt: p.pulledAt,
-  note: p.note ?? '',
-})
+const fromPull = (p: Pull): Draft => {
+  const monthOnly = /^\d{4}-\d{2}$/.test(p.pulledAt)
+  return {
+    owner: p.owner,
+    playerName: p.playerName,
+    rating: p.rating === null ? '' : String(p.rating),
+    cardType: p.cardType,
+    value: p.value === null ? '' : String(p.value),
+    packName: p.packName ?? '',
+    tradeable: p.tradeable,
+    precision: monthOnly ? 'month' : 'day',
+    day: monthOnly ? today() : p.pulledAt,
+    month: monthOnly ? p.pulledAt : p.pulledAt.slice(0, 7),
+    note: p.note ?? '',
+  }
+}
 
 export function LogForm({
   me,
@@ -66,20 +77,16 @@ export function LogForm({
   const set = <K extends keyof Draft>(key: K, v: Draft[K]) =>
     setDraft((d) => ({ ...d, [key]: v }))
 
-  const value = Number(draft.value.replace(/[,\s]/g, ''))
-  const rating = Number(draft.rating)
+  const rawValue = draft.value.replace(/[,\s]/g, '')
+  const value = rawValue === '' ? null : Number(rawValue)
+  const rating = draft.rating === '' ? null : Number(draft.rating)
+
   const valid =
     draft.playerName.trim().length > 0 &&
-    Number.isFinite(value) &&
-    value > 0 &&
-    Number.isFinite(rating) &&
-    rating >= 1 &&
-    rating <= 99
+    (value === null || (Number.isFinite(value) && value > 0)) &&
+    (rating === null || (Number.isFinite(rating) && rating >= 1 && rating <= 99))
 
-  const verdict = useMemo(
-    () => (Number.isFinite(value) && value > 0 ? judge(draft.cardType, value) : null),
-    [draft.cardType, value],
-  )
+  const verdict = useMemo(() => judge(draft.cardType, value), [draft.cardType, value])
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
@@ -94,10 +101,10 @@ export function LogForm({
         value,
         packName: draft.packName.trim() || undefined,
         tradeable: draft.tradeable,
-        pulledAt: draft.pulledAt,
+        pulledAt: draft.precision === 'month' ? draft.month : draft.day,
         note: draft.note.trim() || undefined,
       })
-      setDraft(blank(draft.owner))
+      setDraft({ ...blank(draft.owner), precision: draft.precision, month: draft.month })
     } finally {
       setBusy(false)
     }
@@ -133,7 +140,7 @@ export function LogForm({
           list="known-players"
           value={draft.playerName}
           onChange={(e) => set('playerName', e.target.value)}
-          placeholder="Mbappé"
+          placeholder="Lamine Yamal"
           autoComplete="off"
         />
         <datalist id="known-players">
@@ -145,7 +152,9 @@ export function LogForm({
 
       <div className="pair">
         <label className="field-group">
-          <span>Rating</span>
+          <span>
+            Rating <span className="hint">optional</span>
+          </span>
           <input
             type="number"
             inputMode="numeric"
@@ -157,30 +166,55 @@ export function LogForm({
           />
         </label>
         <label className="field-group">
-          <span>Date</span>
-          <input
-            type="date"
-            value={draft.pulledAt}
-            max={today()}
-            onChange={(e) => set('pulledAt', e.target.value)}
-          />
+          <span>Card type</span>
+          <select value={draft.cardType} onChange={(e) => set('cardType', e.target.value)}>
+            {CARD_TYPES.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.label}
+              </option>
+            ))}
+          </select>
         </label>
       </div>
 
-      <label className="field-group">
-        <span>Card type</span>
-        <select value={draft.cardType} onChange={(e) => set('cardType', e.target.value)}>
-          {CARD_TYPES.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.label}
-            </option>
-          ))}
-        </select>
-      </label>
+      <div className="field-group">
+        <span>When</span>
+        <div className="segmented">
+          <button
+            type="button"
+            aria-pressed={draft.precision === 'day'}
+            onClick={() => set('precision', 'day')}
+          >
+            A date
+          </button>
+          <button
+            type="button"
+            aria-pressed={draft.precision === 'month'}
+            onClick={() => set('precision', 'month')}
+          >
+            A month
+          </button>
+        </div>
+        {draft.precision === 'day' ? (
+          <input
+            type="date"
+            value={draft.day}
+            max={today()}
+            onChange={(e) => set('day', e.target.value)}
+          />
+        ) : (
+          <input
+            type="month"
+            value={draft.month}
+            max={thisMonth()}
+            onChange={(e) => set('month', e.target.value)}
+          />
+        )}
+      </div>
 
       <label className="field-group">
         <span>
-          Market value <span className="hint">in coins, as it was on the day</span>
+          Market value <span className="hint">leave blank to look it up later</span>
         </span>
         <input
           inputMode="numeric"
@@ -190,11 +224,15 @@ export function LogForm({
         />
       </label>
 
-      {verdict && (
-        <p className={`verdict ${verdict.counts ? 'counts' : 'rejected'}`}>
-          {verdict.counts ? `This counts. ${verdict.reason}.` : `${verdict.reason}. Logged, but not scored.`}
-        </p>
-      )}
+      <p
+        className={`verdict ${verdict.pending ? 'pending' : verdict.counts ? 'counts' : 'rejected'}`}
+      >
+        {verdict.pending
+          ? 'On record, scoring nothing until a price is filled in.'
+          : verdict.counts
+            ? `This counts. ${verdict.reason}.`
+            : `${verdict.reason}. Logged, but not scored.`}
+      </p>
 
       <label className="field-group">
         <span>
@@ -231,7 +269,7 @@ export function LogForm({
           rows={2}
           value={draft.note}
           onChange={(e) => set('note', e.target.value)}
-          placeholder="Walkout from a free pack"
+          placeholder="Red pick, Thunder, SBC…"
         />
       </label>
 

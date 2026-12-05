@@ -19,7 +19,10 @@ export function PullList({
   const shown = pulls
     .filter((p) => owner === 'everyone' || p.owner === owner)
     .slice()
-    .sort((a, b) => b.pulledAt.localeCompare(a.pulledAt) || b.value - a.value)
+    .sort(
+      (a, b) =>
+        b.pulledAt.localeCompare(a.pulledAt) || (b.value ?? -1) - (a.value ?? -1),
+    )
 
   return (
     <>
@@ -50,13 +53,16 @@ export function PullList({
           {shown.map((pull) => {
             const type = cardType(pull.cardType)
             const verdict = judge(pull.cardType, pull.value)
-            const classes = ['pull', verdict.counts ? 'counts' : 'rejected']
+            const classes = [
+              'pull',
+              verdict.pending ? 'pending' : verdict.counts ? 'counts' : 'rejected',
+            ]
             if (pull.deleted) classes.push('gone')
 
             return (
               <li key={pull.id} className={classes.join(' ')}>
                 <span className="badge">
-                  <b>{pull.rating}</b>
+                  <b>{pull.rating ?? '–'}</b>
                   <small>{type?.short ?? '?'}</small>
                 </span>
 
@@ -68,11 +74,7 @@ export function PullList({
                     {!pull.tradeable && ', untradeable copy'}
                   </p>
                   <p className="pull-verdict">
-                    {pull.deleted
-                      ? 'Removed by group decision'
-                      : verdict.counts
-                        ? verdict.reason
-                        : verdict.reason}
+                    {pull.deleted ? 'Removed by group decision' : verdict.reason}
                   </p>
                 </div>
 
