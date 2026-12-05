@@ -122,3 +122,26 @@ along with the prices.
 "estimate" beside the value, and counted on the leaderboard, so they can all be
 found and replaced once real FUTBIN figures are available. Spellings and card
 types in that file are transcriptions and guesses; correct them freely.
+
+## Where this stands
+
+Everything in the Discord record is logged and priced. The leaderboard runs on
+real FUTBIN figures, not estimates.
+
+Four things are open, all small and all deliberate rather than forgotten:
+
+- **Osimhen, Red, October.** Saif logged both a Red and an inform Osimhen. The
+  Red takes the same Team of the Week figure, which is an approximation agreed
+  in conversation — the two are separate items in the game with their own
+  prices. Noted on the entry in `src/config/prices.json`.
+- **"juan garcia", October.** Written straight after "Joan Garcia+". The only
+  Juan Garcias in FC 27 are a 71 and a 61, neither of which could have
+  qualified, so it is read as a second Joan Garcia. Marked `CHECK` in
+  [`src/config/backlog.ts`](src/config/backlog.ts).
+- **"burno", September.** Read as Bruno Fernandes; Bruno Guimaraes also
+  exists. The assumption is recorded on the figure.
+- **A special whose gold also clears the bar** cannot be detected by the
+  threshold check and would be recorded as the cheaper gold. Saif's Vitinha is
+  the likeliest case. See the `method` block in `src/config/prices.json`.
+
+Nothing has been pushed to GitHub yet; the repository is local only.
