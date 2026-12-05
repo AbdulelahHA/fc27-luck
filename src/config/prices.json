@@ -460,6 +460,49 @@
       "max": 415724,
       "maxDay": "2026-10-28",
       "card": "/27/player/23694/klara-buhl"
+    },
+    "Lauren James|normal|2026-10|console": {
+      "avg": 9865,
+      "max": 35021,
+      "maxDay": "2026-10-01",
+      "card": "/27/player/144/lauren-james"
+    },
+    "Kika|normal|2026-10|console": {
+      "avg": 32186,
+      "max": 85736,
+      "maxDay": "2026-10-01",
+      "card": "/27/player/506/francisca-ramos-nazareth-sousa"
+    },
+    "Russo|normal|2026-09|console": {
+      "avg": 19483,
+      "max": 29432,
+      "maxDay": "2026-09-20",
+      "card": "/27/player/30/alessia-russo"
+    },
+    "Laudehr|hero|2026-10|console": {
+      "avg": 180982,
+      "max": 213095,
+      "maxDay": "2026-10-30",
+      "card": "/27/player/21610/simone-laudehr"
+    },
+    "Cisse|special|2026-10|console": {
+      "avg": 89570,
+      "max": 156833,
+      "maxDay": "2026-10-16",
+      "card": "/27/player/23497/alphadjo-cisse"
+    },
+    "Maza|special|2026-10|console": {
+      "avg": 23011,
+      "max": 64646,
+      "maxDay": "2026-10-01",
+      "card": "/27/player/23135/ibrahim-maza"
+    },
+    "Gordon|special|2026-11|console": {
+      "avg": 276648,
+      "max": 298715,
+      "maxDay": "2026-11-29",
+      "card": "/27/player/24712/anthony-gordon",
+      "note": "released 29 November, so the month average rests on two days"
     }
   },
   "method": {
