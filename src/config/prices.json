@@ -327,6 +327,66 @@
       "max": 90236,
       "maxDay": "2026-10-01",
       "card": "/27/player/44/vitor-machado-ferreira"
+    },
+    "Gabriel|normal|2026-09|console": {
+      "avg": 17354,
+      "max": 20224,
+      "maxDay": "2026-09-29",
+      "card": "/27/player/78/gabriel-dos-s-magalhaes"
+    },
+    "Gabriel|normal|2026-10|console": {
+      "avg": 19862,
+      "max": 23906,
+      "maxDay": "2026-10-24",
+      "card": "/27/player/78/gabriel-dos-s-magalhaes"
+    },
+    "De Jong|normal|2026-10|console": {
+      "avg": 60072,
+      "max": 111771,
+      "maxDay": "2026-10-01",
+      "card": "/27/player/552/frenkie-de-jong"
+    },
+    "Dumornay|normal|2026-10|console": {
+      "avg": 782078,
+      "max": 888991,
+      "maxDay": "2026-10-30",
+      "card": "/27/player/43/melchie-dumornay"
+    },
+    "Dumornay|normal|2026-11|console": {
+      "avg": 512643,
+      "max": 882165,
+      "maxDay": "2026-11-06",
+      "card": "/27/player/43/melchie-dumornay"
+    },
+    "Stanway|normal|2026-09|console": {
+      "avg": 27558,
+      "max": 52315,
+      "maxDay": "2026-09-30",
+      "card": "/27/player/115/georgia-stanway"
+    },
+    "Stanway|normal|2026-10|console": {
+      "avg": 45935,
+      "max": 67667,
+      "maxDay": "2026-10-05",
+      "card": "/27/player/115/georgia-stanway"
+    },
+    "Mbeumo|normal|2026-09|console": {
+      "avg": 28621,
+      "max": 40524,
+      "maxDay": "2026-09-20",
+      "card": "/27/player/760/bryan-mbeumo"
+    },
+    "Doku|normal|2026-10|console": {
+      "avg": 17590,
+      "max": 50155,
+      "maxDay": "2026-10-01",
+      "card": "/27/player/436/jeremy-doku"
+    },
+    "De Bruyne|inform|2026-10|console": {
+      "avg": 56210,
+      "max": 166139,
+      "maxDay": "2026-10-06",
+      "card": "/27/player/23177/kevin-de-bruyne"
     }
   },
   "method": {
