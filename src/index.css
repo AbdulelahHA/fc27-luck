@@ -46,8 +46,8 @@ body::after {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(90% 55% at 50% -8%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
-    radial-gradient(120% 90% at 50% 40%, transparent 35%, color-mix(in srgb, #000 42%, transparent));
+    radial-gradient(85% 50% at 50% -10%, rgb(255 255 255 / 0.07), transparent 70%),
+    radial-gradient(120% 90% at 50% 40%, transparent 38%, rgb(0 0 0 / 0.34));
 }
 
 * {

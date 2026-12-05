@@ -4,9 +4,11 @@
  * header band and the wall pattern are tokens, and nothing downstream knows
  * a hex.
  *
- * The identity is the pitch. The page is mown turf, panels are the chalked
- * surface on top of it, the header carries a strip of goal netting, and the
- * ladder stands on a touchline.
+ * The identity is the pitch, but held well back. The cards each carry their
+ * own event's colours — crimson, violet, indigo, amber — so the page beneath
+ * them keeps almost no chroma of its own: mown turf in near-neutral graphite,
+ * with the green saved for the chrome and the ladder, where nothing competes
+ * with it.
  */
 
 :root {
@@ -18,13 +20,13 @@
   --pat-size: 128px 64px;
   --pat-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='64'%3E%3Crect width='64' height='64'/%3E%3C/svg%3E");
 
-  --bg: #eef2ea;
-  --pat: #e4ebe0;
-  --wall: #e8eee5;
+  --bg: #f0f1ee;
+  --pat: #e8eae6;
+  --wall: #eceee9;
   --surface: #ffffff;
-  --ink: #10211a;
-  --muted: #5e7268;
-  --line: #d6e0d3;
+  --ink: #141715;
+  --muted: #5f665f;
+  --line: #dcdfda;
 
   --accent: #15663c;
   --on-accent: #ffffff;
@@ -32,8 +34,8 @@
   --ok: #2f7d4f;
   --win: #a9761a;
 
-  --head-bg: #0d2a1b;
-  --head-ink: #eef2ea;
+  --head-bg: #16231b;
+  --head-ink: #f0f1ee;
 
   /* One hue, four ordinal steps: the accent mixed toward the page. More is
      darker, which is the only thing the steps mean. Validated on both
@@ -68,13 +70,13 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #09150f;
-    --pat: #0c1b14;
-    --wall: #0b1811;
-    --surface: #112419;
-    --ink: #e9f1ec;
-    --muted: #8aa497;
-    --line: #1d3a2a;
+    --bg: #0d100e;
+    --pat: #121611;
+    --wall: #101410;
+    --surface: #171b18;
+    --ink: #e9ece9;
+    --muted: #8d958f;
+    --line: #262c28;
 
     --accent: #3cb46e;
     --on-accent: #06120b;
@@ -82,9 +84,9 @@
     --ok: #3cb46e;
     --win: #d9b457;
 
-    --head-bg: #050e09;
-    --head-ink: #e9f1ec;
-    --net: rgba(233, 241, 236, 0.14);
+    --head-bg: #090b09;
+    --head-ink: #e9ece9;
+    --net: rgba(233, 236, 233, 0.12);
     --s1: #3cb46e;
     --s2: #32945b;
     --s3: #2a7b4c;
@@ -94,13 +96,13 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #09150f;
-  --pat: #0c1b14;
-  --wall: #0b1811;
-  --surface: #112419;
-  --ink: #e9f1ec;
-  --muted: #8aa497;
-  --line: #1d3a2a;
+  --bg: #0d100e;
+  --pat: #121611;
+  --wall: #101410;
+  --surface: #171b18;
+  --ink: #e9ece9;
+  --muted: #8d958f;
+  --line: #262c28;
 
   --accent: #3cb46e;
   --on-accent: #06120b;
@@ -108,9 +110,9 @@
   --ok: #3cb46e;
   --win: #d9b457;
 
-  --head-bg: #050e09;
-  --head-ink: #e9f1ec;
-  --net: rgba(233, 241, 236, 0.14);
+  --head-bg: #090b09;
+  --head-ink: #e9ece9;
+  --net: rgba(233, 236, 233, 0.12);
   --s1: #3cb46e;
   --s2: #32945b;
   --s3: #2a7b4c;
