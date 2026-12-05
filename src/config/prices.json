@@ -158,6 +158,85 @@
       "max": 91472,
       "maxDay": "2026-09-20",
       "card": "/27/player/622/tabitha-chawinga"
+    },
+    "Doue|normal|2026-09|pc": {
+      "avg": 42514,
+      "max": 60663,
+      "maxDay": "2026-09-20",
+      "card": "/27/player/653/desire-doue"
+    },
+    "Doue|normal|2026-10|pc": {
+      "avg": 9062,
+      "max": 22594,
+      "maxDay": "2026-10-01",
+      "card": "/27/player/653/desire-doue"
+    },
+    "Eric Garcia|normal|2026-10|pc": {
+      "avg": 32507,
+      "max": 49696,
+      "maxDay": "2026-10-06",
+      "card": "/27/player/554/eric-garcia-martret"
+    },
+    "Joan Garcia|normal|2026-10|pc": {
+      "avg": 41699,
+      "max": 49302,
+      "maxDay": "2026-10-13",
+      "card": "/27/player/551/joan-garcia-pons"
+    },
+    "Bruno|normal|2026-09|pc": {
+      "avg": 24689,
+      "max": 36507,
+      "maxDay": "2026-09-20",
+      "card": "/27/player/53/bruno-miguel-borges-fernandes",
+      "note": "Bruno Fernandes assumed; Bruno Guimaraes also exists"
+    },
+    "Kvara|normal|2026-09|console": {
+      "avg": 202661,
+      "max": 276597,
+      "maxDay": "2026-09-17",
+      "card": "/27/player/49/khvicha-kvaratskhelia"
+    },
+    "Messi|normal|2026-09|console": {
+      "avg": 50011,
+      "max": 88028,
+      "maxDay": "2026-09-17",
+      "card": "/27/player/22/lionel-messi"
+    },
+    "Joao Neves|normal|2026-09|console": {
+      "avg": 36475,
+      "max": 52486,
+      "maxDay": "2026-09-20",
+      "card": "/27/player/97/joao-pedro-goncalves-neves"
+    },
+    "Joao Neves|normal|2026-10|console": {
+      "avg": 14315,
+      "max": 22500,
+      "maxDay": "2026-10-01",
+      "card": "/27/player/97/joao-pedro-goncalves-neves"
+    },
+    "Tabitha Chawinga|normal|2026-09|console": {
+      "avg": 55101,
+      "max": 83073,
+      "maxDay": "2026-09-20",
+      "card": "/27/player/622/tabitha-chawinga"
+    },
+    "Mariona|normal|2026-09|console": {
+      "avg": 92353,
+      "max": 125520,
+      "maxDay": "2026-09-20",
+      "card": "/27/player/17/maria-francesca-caldentey-oliver"
+    },
+    "Mariona|normal|2026-10|console": {
+      "avg": 77461,
+      "max": 106743,
+      "maxDay": "2026-10-01",
+      "card": "/27/player/17/maria-francesca-caldentey-oliver"
+    },
+    "Rodri|normal|2026-09|console": {
+      "avg": 29981,
+      "max": 38472,
+      "maxDay": "2026-09-17",
+      "card": "/27/player/13/rodrigo-hernandez-cascante"
     }
   }
 }

@@ -69,8 +69,7 @@ export const BACKLOG: BacklogEntry[] = [
   e('Osama', '2026-09', 'Mariona', 'normal', false),
   e('Osama', '2026-09', 'Mariona', 'normal', false),
   e('Osama', '2026-09', 'Saliba', 'normal', true),
-  // CHECK: which Chawinga. Temwa assumed.
-  e('Osama', '2026-09', 'Temwa Chawinga', 'normal', true),
+  e('Osama', '2026-09', 'Tabitha Chawinga', 'normal', true),
   e('Osama', '2026-09', 'Messi', 'normal', false),
   e('Osama', '2026-09', 'Rodri', 'normal', false),
   e('Osama', '2026-09', 'Rodri', 'normal', false),
