@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
 import { CARD_TYPES, PACKS, PLAYERS } from '../config/challenge'
-import { formatMonth, judge, seasonMonths } from '../lib/scoring'
+import { currentMonth, formatMonth, judge, seasonMonths } from '../lib/scoring'
 import type { Pull } from '../lib/types'
-
-const thisMonth = () => new Date().toISOString().slice(0, 7)
 
 interface Draft {
   owner: string
@@ -26,7 +24,7 @@ const blank = (owner: string): Draft => ({
   value: '',
   pack: PACKS[0].id,
   tradeable: null,
-  month: thisMonth(),
+  month: currentMonth(),
 })
 
 const fromPull = (p: Pull): Draft => ({

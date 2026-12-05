@@ -75,13 +75,26 @@ export function monthsOf(pulls: Pull[]): string[] {
 }
 
 /**
+ * The month it is where the person is.
+ *
+ * Not toISOString(), which is UTC: at 01:00 on the first of a month in Riyadh
+ * that still reads as the month before, so for the first few hours of every
+ * month the app would offer and default to the wrong one — and a pull made at
+ * 1am on the 1st could not be logged to the month it happened in at all.
+ */
+export function currentMonth(): string {
+  const now = new Date()
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
+}
+
+/**
  * Every month of the challenge so far, newest first: from the month the first
  * threshold took effect through the month now. The form offers these rather
  * than a date widget, since a pull can only belong to one of them.
  */
 export function seasonMonths(): string[] {
   const start = THRESHOLDS[0].from.slice(0, 7)
-  const now = new Date().toISOString().slice(0, 7)
+  const now = currentMonth()
   const months: string[] = []
   let [y, m] = start.split('-').map(Number)
   for (let guard = 0; guard < 240; guard += 1) {

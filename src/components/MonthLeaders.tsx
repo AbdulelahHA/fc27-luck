@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react'
 import { stepAt } from '../config/challenge'
-import { formatCoins, formatMonth } from '../lib/scoring'
+import { currentMonth, formatCoins, formatMonth } from '../lib/scoring'
 import type { MonthSplit } from '../lib/scoring'
-
-const thisMonth = () => new Date().toISOString().slice(0, 7)
 
 /** The month now, when it has anything in it; otherwise the latest that has. */
 function openOn(months: MonthSplit[]): string {
-  const now = thisMonth()
+  const now = currentMonth()
   return months.some((m) => m.month === now) ? now : (months[0]?.month ?? now)
 }
 
