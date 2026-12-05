@@ -20,6 +20,8 @@ that one file is the rulebook.
   4 October, and Hero 250,000 / Icon 400,000 from 18 October.
 - **A pull may be logged without a price.** It goes on record and scores
   nothing until a value is filled in.
+- **Pulls are dated by month**, which is how the Discord record was always
+  kept.
 - **Packs only.** A card you pulled counts even if your copy is untradeable, as
   long as that card is sold on the market. Cards that only come from Squad
   Building Challenges or objectives have no market value and cannot be logged.

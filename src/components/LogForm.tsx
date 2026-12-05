@@ -3,7 +3,6 @@ import { CARD_TYPES, PACKS, PLAYERS } from '../config/challenge'
 import { judge } from '../lib/scoring'
 import type { Pull } from '../lib/types'
 
-const today = () => new Date().toISOString().slice(0, 10)
 const thisMonth = () => new Date().toISOString().slice(0, 7)
 
 interface Draft {
@@ -15,9 +14,7 @@ interface Draft {
   pack: string
   /** Null until one of the two ticks is chosen. */
   tradeable: boolean | null
-  /** 'day' records an exact date; 'month' is for back-filling the old record. */
-  precision: 'day' | 'month'
-  day: string
+  /** The record is kept by month, so that is all a pull carries. */
   month: string
 }
 
@@ -29,26 +26,19 @@ const blank = (owner: string): Draft => ({
   value: '',
   pack: PACKS[0].id,
   tradeable: null,
-  precision: 'day',
-  day: today(),
   month: thisMonth(),
 })
 
-const fromPull = (p: Pull): Draft => {
-  const monthOnly = /^\d{4}-\d{2}$/.test(p.pulledAt)
-  return {
-    owner: p.owner,
-    playerName: p.playerName,
-    cardType: p.cardType,
-    specialType: p.specialType ?? '',
-    value: p.value === null ? '' : String(p.value),
-    pack: p.pack,
-    tradeable: p.tradeable,
-    precision: monthOnly ? 'month' : 'day',
-    day: monthOnly ? today() : p.pulledAt,
-    month: monthOnly ? p.pulledAt : p.pulledAt.slice(0, 7),
-  }
-}
+const fromPull = (p: Pull): Draft => ({
+  owner: p.owner,
+  playerName: p.playerName,
+  cardType: p.cardType,
+  specialType: p.specialType ?? '',
+  value: p.value === null ? '' : String(p.value),
+  pack: p.pack,
+  tradeable: p.tradeable,
+  month: p.pulledAt.slice(0, 7),
+})
 
 export function LogForm({
   me,
@@ -73,7 +63,7 @@ export function LogForm({
   const set = <K extends keyof Draft>(key: K, v: Draft[K]) =>
     setDraft((d) => ({ ...d, [key]: v }))
 
-  const stamp = draft.precision === 'month' ? draft.month : draft.day
+  const stamp = draft.month
   const rawValue = draft.value.replace(/[,\s]/g, '')
   const value = rawValue === '' ? null : Number(rawValue)
 
@@ -103,7 +93,7 @@ export function LogForm({
         tradeable: draft.tradeable === true,
         pulledAt: stamp,
       })
-      setDraft({ ...blank(draft.owner), precision: draft.precision, month: draft.month })
+      setDraft({ ...blank(draft.owner), month: draft.month })
     } finally {
       setBusy(false)
     }
@@ -170,40 +160,15 @@ export function LogForm({
         </label>
       )}
 
-      <div className="field-group">
-        <span>When</span>
-        <div className="segmented">
-          <button
-            type="button"
-            aria-pressed={draft.precision === 'day'}
-            onClick={() => set('precision', 'day')}
-          >
-            A date
-          </button>
-          <button
-            type="button"
-            aria-pressed={draft.precision === 'month'}
-            onClick={() => set('precision', 'month')}
-          >
-            A month
-          </button>
-        </div>
-        {draft.precision === 'day' ? (
-          <input
-            type="date"
-            value={draft.day}
-            max={today()}
-            onChange={(e) => set('day', e.target.value)}
-          />
-        ) : (
-          <input
-            type="month"
-            value={draft.month}
-            max={thisMonth()}
-            onChange={(e) => set('month', e.target.value)}
-          />
-        )}
-      </div>
+      <label className="field-group">
+        <span>Month</span>
+        <input
+          type="month"
+          value={draft.month}
+          max={thisMonth()}
+          onChange={(e) => set('month', e.target.value)}
+        />
+      </label>
 
       <label className="field-group">
         <span>Market value</span>
