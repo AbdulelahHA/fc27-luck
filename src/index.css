@@ -197,6 +197,7 @@ h3 {
  */
 .rung-bar {
   position: relative;
+  isolation: isolate;
   border-radius: var(--r) var(--r) 0 0;
   display: flex;
   align-items: flex-end;
@@ -241,6 +242,16 @@ h3 {
   color: var(--on-accent);
 }
 
+.rung-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, transparent 55%, rgb(0 0 0 / 0.12));
+  pointer-events: none;
+  z-index: -1;
+}
+
 @keyframes rise {
   from {
     clip-path: inset(100% 0 0 0);
@@ -258,7 +269,7 @@ h3 {
   padding: 0;
   background: var(--surface);
   border-radius: var(--r);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent);
   overflow: hidden;
 }
 
@@ -354,17 +365,35 @@ h3 {
 .section-head h3 {
   font: 700 1.3125rem/1.2 var(--font-display);
   letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.section-head h3::before {
+  content: '';
+  width: 3px;
+  height: 0.85em;
+  flex: none;
+  border-radius: 2px;
+  background: var(--accent);
 }
 
 .person-total {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .person-total b {
   color: var(--ink);
+  font: 700 1.75rem/1 var(--font-display);
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
 }
 
 .back {
@@ -411,7 +440,7 @@ h3 {
   padding: 12px 14px;
   background: var(--surface);
   border-radius: var(--r);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent);
 }
 
 .pull.pending {
@@ -491,7 +520,15 @@ textarea {
 input:hover,
 select:hover,
 textarea:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 /* The sliding-pill segmented control. */
@@ -593,7 +630,7 @@ textarea:hover {
   font-size: 0.875rem;
   margin-bottom: 16px;
   background: var(--surface);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -621,31 +658,62 @@ textarea:hover {
   height: 32px;
 }
 
-/* ═════════ thresholds ═════════ */
+/* ═════════ what counts: the bar per card type ═════════ */
 
-.rulebook {
-  background: var(--surface);
+.tiers {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
   border-radius: var(--r);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent);
+  overflow: hidden;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.tier {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 7px 12px;
+  padding: 13px 14px;
+  background: var(--surface);
+}
+
+.tier-types {
+  font-size: 0.875rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.tier-bar-figure {
+  font: 700 1.0625rem/1 var(--font-display);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* The bars are the figures to scale, on one track width. */
+.tier-track {
+  grid-column: 1 / -1;
+  height: 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
   overflow: hidden;
 }
 
-.rulebook div {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 11px 14px;
-  font-size: 0.875rem;
+.tier-track i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  animation: stretch 0.45s var(--ease-drawer) backwards;
 }
 
-.rulebook div + div {
-  border-top: 1px solid var(--line);
+.tier:nth-child(2) .tier-track i {
+  animation-delay: 70ms;
 }
 
-.rulebook span:last-child {
-  color: var(--accent);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+.tier:nth-child(n + 3) .tier-track i {
+  animation-delay: 140ms;
 }
 
 /* ═════════ tab bar ═════════ */
@@ -718,7 +786,7 @@ textarea:hover {
 .banner {
   background: var(--surface);
   border-radius: var(--r);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent);
   padding: 11px 14px;
   font-size: 0.8125rem;
   color: var(--muted);

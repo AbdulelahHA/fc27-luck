@@ -3,7 +3,8 @@ import { CHALLENGE_NAME, PLAYERS } from './config/challenge'
 import { LogForm } from './components/LogForm'
 import { PersonPulls } from './components/PersonPulls'
 import { MonthLeaders } from './components/MonthLeaders'
-import { Ladder, Rulebook } from './components/Podium'
+import { Tiers } from './components/Tiers'
+import { Ladder } from './components/Podium'
 import { monthLeaders, standings } from './lib/scoring'
 import { importBacklog } from './lib/importBacklog'
 import { openStore, stamp } from './lib/storage'
@@ -184,7 +185,7 @@ export default function App() {
             <div className="section-head">
               <h3>What counts now</h3>
             </div>
-            <Rulebook />
+            <Tiers />
             <div className="rule-gap" />
             <LogForm
               me={me}

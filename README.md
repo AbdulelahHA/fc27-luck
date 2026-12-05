@@ -47,6 +47,11 @@ views fade in rather than snapping. The subject is the pitch — the page is mow
 turf, panels are chalked surfaces on it, the header carries a strip of goal
 net, and the ladder stands on a touchline.
 
+What counts is drawn to scale rather than listed: card types sharing a
+figure share a row, highest first, and the bars are the thresholds
+themselves — so an Icon's bar runs sixteen times the length of a normal
+card's, which is the rule stated better than a number can.
+
 Two chart shapes, deliberately unalike: the all-time ladder is columns on a
 touchline, and the month-by-month leaders are horizontal bars on a shared
 scale, so neither is mistaken for the other at a glance.

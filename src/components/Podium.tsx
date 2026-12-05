@@ -1,5 +1,4 @@
-import { CARD_TYPES } from '../config/challenge'
-import { currentRule, formatCoins } from '../lib/scoring'
+import { formatCoins } from '../lib/scoring'
 import type { Standing } from '../lib/types'
 
 /**
@@ -38,20 +37,6 @@ export function Ladder({
             <span className="rung-rank">{row.rank}</span>
           </span>
         </button>
-      ))}
-    </div>
-  )
-}
-
-export function Rulebook() {
-  const rule = currentRule()
-  return (
-    <div className="rulebook">
-      {CARD_TYPES.map((type) => (
-        <div key={type.id}>
-          <span>{type.label}</span>
-          <span>{formatCoins(rule.minValue[type.id] ?? rule.minValue.default)}</span>
-        </div>
       ))}
     </div>
   )
