@@ -125,7 +125,10 @@ export interface MonthLeader {
   month: string
   /** Everyone who led that month — more than one only on a tie. */
   leaders: string[]
+  /** The leader's coins that month. */
   total: number
+  /** Everyone's coins that month, which is what the leader's share is of. */
+  monthTotal: number
 }
 
 /**
@@ -140,6 +143,7 @@ export function monthLeaders(pulls: Pull[], owners: string[]): MonthLeader[] {
       month,
       leaders: top > 0 ? rows.filter((r) => r.total === top).map((r) => r.owner) : [],
       total: top,
+      monthTotal: rows.reduce((sum, r) => sum + r.total, 0),
     }
   })
 }
