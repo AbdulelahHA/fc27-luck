@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CARD_TYPES, PACKS, PLAYERS } from '../config/challenge'
-import { currentMonth, formatMonth, judge, seasonMonths } from '../lib/scoring'
+import { defaultMonth, formatMonth, judge, seasonMonths } from '../lib/scoring'
 import type { Pull } from '../lib/types'
 
 interface Draft {
@@ -24,7 +24,7 @@ const blank = (owner: string): Draft => ({
   value: '',
   pack: PACKS[0].id,
   tradeable: null,
-  month: currentMonth(),
+  month: defaultMonth(),
 })
 
 const fromPull = (p: Pull): Draft => ({

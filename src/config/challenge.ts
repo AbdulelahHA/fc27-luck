@@ -70,6 +70,13 @@ export const PACKS: Pack[] = [
   { id: 'pick', label: 'Pick player pack' },
 ]
 
+/**
+ * The months the challenge runs over, inclusive. The form offers exactly
+ * these, so a month that has not arrived yet can still be picked — that is
+ * deliberate, not an oversight.
+ */
+export const SEASON = { from: '2026-09', to: '2027-03' }
+
 export interface ThresholdRule {
   /** In force from this date onwards, as YYYY-MM-DD. */
   from: string

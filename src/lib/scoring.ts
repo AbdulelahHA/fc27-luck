@@ -1,4 +1,4 @@
-import { CARD_TYPES, THRESHOLDS } from '../config/challenge'
+import { CARD_TYPES, SEASON, THRESHOLDS } from '../config/challenge'
 import type { Pull, Standing } from './types'
 
 export function cardType(id: string) {
@@ -87,20 +87,14 @@ export function currentMonth(): string {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
 }
 
-/**
- * Every month of the challenge so far, newest first: from the month the first
- * threshold took effect through the month now. The form offers these rather
- * than a date widget, since a pull can only belong to one of them.
- */
+/** The season's months, newest first: September through March. */
 export function seasonMonths(): string[] {
-  const start = THRESHOLDS[0].from.slice(0, 7)
-  const now = currentMonth()
   const months: string[] = []
-  let [y, m] = start.split('-').map(Number)
+  let [y, m] = SEASON.from.split('-').map(Number)
   for (let guard = 0; guard < 240; guard += 1) {
     const key = `${y}-${String(m).padStart(2, '0')}`
     months.push(key)
-    if (key === now) break
+    if (key === SEASON.to) break
     m += 1
     if (m > 12) {
       m = 1
@@ -108,6 +102,13 @@ export function seasonMonths(): string[] {
     }
   }
   return months.reverse()
+}
+
+/** The month to start on: the one it is now, or the season's last if it has ended. */
+export function defaultMonth(): string {
+  const now = currentMonth()
+  const months = seasonMonths()
+  return months.includes(now) ? now : months[0]
 }
 
 export function formatMonth(month: string): string {
