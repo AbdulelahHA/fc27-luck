@@ -26,3 +26,10 @@ alter table public.pulls enable row level security;
 create policy "anyone can read"   on public.pulls for select using (true);
 create policy "anyone can insert" on public.pulls for insert with check (true);
 create policy "anyone can update" on public.pulls for update using (true) with check (true);
+
+-- The project is created without "grant API access to new tables
+-- automatically", so nothing in the public schema is reachable unless it is
+-- named here. Only this table, and only the three operations the app makes:
+-- removal is a soft flag, so no delete is granted.
+grant usage on schema public to anon;
+grant select, insert, update on public.pulls to anon;
