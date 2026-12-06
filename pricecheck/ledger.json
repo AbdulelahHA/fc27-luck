@@ -16,7 +16,16 @@
       "priorMax": 36507,
       "priorMaxDay": "2026-09-20",
       "priorCard": "/27/player/53/bruno-miguel-borges-fernandes",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 24689,
+      "checkedMax": 36507,
+      "checkedMaxDay": "2026-09-20",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 24689,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/53/bruno-miguel-borges-fernandes",
+      "checkedAt": "2026-12-06T23:26:51.533Z"
     },
     {
       "id": "dbad13a1-c195-554b-808e-1525371c42c7",
@@ -32,7 +41,16 @@
       "priorMax": 57275,
       "priorMaxDay": "2026-09-21",
       "priorCard": "/27/player/97/joao-pedro-goncalves-neves",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 37981,
+      "checkedMax": 57275,
+      "checkedMaxDay": "2026-09-21",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 37981,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/97/joao-pedro-goncalves-neves",
+      "checkedAt": "2026-12-06T23:26:51.605Z"
     },
     {
       "id": "3c08d704-eaf8-5e0c-8381-ded404e810a3",
@@ -48,7 +66,16 @@
       "priorMax": 20665,
       "priorMaxDay": "2026-09-22",
       "priorCard": "/27/player/651/marcos-aoas-correa",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 17364,
+      "checkedMax": 20665,
+      "checkedMaxDay": "2026-09-22",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 17364,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/651/marcos-aoas-correa",
+      "checkedAt": "2026-12-06T23:26:51.678Z"
     },
     {
       "id": "696f79c4-f1a7-573b-84dd-68181d6afc9f",
@@ -64,7 +91,16 @@
       "priorMax": 101545,
       "priorMaxDay": "2026-09-17",
       "priorCard": "/27/player/22/lionel-messi",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 63057,
+      "checkedMax": 101545,
+      "checkedMaxDay": "2026-09-17",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 63057,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/22/lionel-messi",
+      "checkedAt": "2026-12-06T23:28:02.704Z"
     },
     {
       "id": "c837b641-bddf-50f1-859e-97133ff1a8cc",
@@ -80,7 +116,16 @@
       "priorMax": 16832,
       "priorMaxDay": "2026-09-17",
       "priorCard": "/27/player/103/cole-palmer",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 6296,
+      "checkedMax": 16832,
+      "checkedMaxDay": "2026-09-17",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 16832,
+      "basis": "peak-day",
+      "source": "https://www.futbin.com/27/player/103/cole-palmer",
+      "checkedAt": "2026-12-06T23:26:51.451Z"
     },
     {
       "id": "0326f13d-c63a-5fbf-83c6-194b3be188fa",
@@ -96,7 +141,16 @@
       "priorMax": 18229,
       "priorMaxDay": "2026-09-20",
       "priorCard": "/27/player/222/jordan-pickford",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 10116,
+      "checkedMax": 18229,
+      "checkedMaxDay": "2026-09-20",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 18229,
+      "basis": "peak-day",
+      "source": "https://www.futbin.com/27/player/222/jordan-pickford",
+      "checkedAt": "2026-12-06T23:28:02.802Z"
     },
     {
       "id": "c570034e-b8e5-5d32-8e23-4752fced5b1f",
@@ -112,7 +166,16 @@
       "priorMax": 43436,
       "priorMaxDay": "2026-09-20",
       "priorCard": "/27/player/559/rodrygo-silva-de-goes",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 25714,
+      "checkedMax": 43436,
+      "checkedMaxDay": "2026-09-20",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 25714,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/559/rodrygo-silva-de-goes",
+      "checkedAt": "2026-12-06T23:28:02.876Z"
     },
     {
       "id": "9b38776e-d15b-5c10-88c2-73a4f4fd3b44",
@@ -128,7 +191,16 @@
       "priorMax": 160043,
       "priorMaxDay": "2026-09-15",
       "priorCard": "/27/player/92/william-saliba",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 114212,
+      "checkedMax": 160043,
+      "checkedMaxDay": "2026-09-15",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 114212,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/92/william-saliba",
+      "checkedAt": "2026-12-06T23:28:02.950Z"
     },
     {
       "id": "471da129-3e86-5b0a-8484-c3eb813a30bc",
@@ -144,7 +216,16 @@
       "priorMax": 91472,
       "priorMaxDay": "2026-09-20",
       "priorCard": "/27/player/622/tabitha-chawinga",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 66667,
+      "checkedMax": 91472,
+      "checkedMaxDay": "2026-09-20",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 66667,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/622/tabitha-chawinga",
+      "checkedAt": "2026-12-06T23:29:13.158Z"
     },
     {
       "id": "83a8033d-b3ea-5481-8bb2-9d931c9ecb0e",
@@ -160,7 +241,16 @@
       "priorMax": 39536,
       "priorMaxDay": "2026-09-20",
       "priorCard": "/27/player/20/temwa-chawinga",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 29514,
+      "checkedMax": 39536,
+      "checkedMaxDay": "2026-09-20",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 29514,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/20/temwa-chawinga",
+      "checkedAt": "2026-12-06T23:29:13.232Z"
     },
     {
       "id": "8b8b9603-60eb-5ac5-8503-05dbb48e1817",
@@ -192,7 +282,16 @@
       "priorMax": 341382,
       "priorMaxDay": "2026-10-15",
       "priorCard": "/27/player/6/aitana-bonmati-conca",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 310637,
+      "checkedMax": 341382,
+      "checkedMaxDay": "2026-10-15",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 310637,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/6/aitana-bonmati-conca",
+      "checkedAt": "2026-12-06T23:29:13.305Z"
     },
     {
       "id": "cbd9c3e7-f81d-5974-87cc-b76b41481e8b",
@@ -208,7 +307,16 @@
       "priorMax": 22594,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/653/desire-doue",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 9062,
+      "checkedMax": 22594,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 22594,
+      "basis": "peak-day",
+      "source": "https://www.futbin.com/27/player/653/desire-doue",
+      "checkedAt": "2026-12-06T23:29:13.375Z"
     },
     {
       "id": "4380c3ee-2be1-5445-8ab7-637ae307930d",
