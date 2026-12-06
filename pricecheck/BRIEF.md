@@ -80,9 +80,45 @@ Highcharts.charts.filter(Boolean).map((c) => ({
 // Each point is [timestampMs, price].
 ```
 
-Platform matters on FUTBIN: the page wraps PC and console figures in
-`.platform-pc-only` and `.platform-ps-only`. Make sure the series read
-matches the platform the owner needs.
+### Platform on FUTBIN — verified, and the easiest thing to get wrong
+
+The whole site is in one platform mode at a time, and **the chart silently
+returns that mode's numbers**. Read the mode off the `<html>` element:
+
+```js
+/platform-pc/.test(document.documentElement.className)   // true = PC, false = console
+```
+
+To switch, click the platform control in the header and then the `PC` or
+`Console` button in the menu it opens. **This reloads the site and throws
+you to the homepage**, so switch first, then navigate to the player. The
+choice persists across pages afterwards.
+
+Because switching costs a page load, do all of Abdulelah's PC entries in one
+pass, then switch once and do the other three's console entries.
+
+Always assert the mode in the same call that reads the chart, and record it
+with the figures. A number read in the wrong mode looks completely normal.
+
+### The graph is lazy
+
+The history chart is not built until it is scrolled into view
+(`.price-graphs-wrapper-new` starts at `opacity-0`). Scroll to it, wait a
+few seconds, then pick the chart that actually has a long series — there is
+a small decorative 5-point chart on the page that is not the price history:
+
+```js
+document.querySelector('.price-graphs-wrapper-new').scrollIntoView({ block: 'center' })
+await new Promise((r) => setTimeout(r, 3500))
+const c = Highcharts.charts.filter(Boolean).find((x) => x.series.some((s) => (s.options.data || []).length > 20))
+```
+
+### This method is calibrated
+
+Running it on Palmer in PC mode returns September avg 6,296, peak 16,832 on
+the 17th — exactly the figures already recorded. If a spot-check of Palmer
+ever stops reproducing those numbers, the extraction has drifted and should
+be fixed before trusting anything else it produces.
 
 `pricecheck/ledger.json` carries each entry's `priorCard` — the FUTBIN path
 used last time, e.g. `/27/player/103/cole-palmer`. Start from that card, but
