@@ -36,7 +36,7 @@ export default function App() {
 
   const reload = () =>
     store
-      .list()
+      ?.list()
       .then(setPulls)
       .catch((e: Error) => setError(e.message))
 
@@ -59,6 +59,7 @@ export default function App() {
         ? { ...editing, ...draft, history: [...editing.history, stamp(me, 'edited')] }
         : { ...draft, id: newId(), deleted: false, history: [stamp(me, 'created')] }
 
+      if (!store) return
       await store.save(pull)
       await reload()
       setEditing(null)
@@ -75,6 +76,7 @@ export default function App() {
     )
     if (!ok) return
     try {
+      if (!store) return
       await store.remove(pull.id, me)
       await reload()
     } catch (e) {
@@ -84,6 +86,7 @@ export default function App() {
 
   async function handleRestore(pull: Pull) {
     try {
+      if (!store) return
       await store.restore(pull.id, me)
       await reload()
     } catch (e) {
@@ -91,16 +94,13 @@ export default function App() {
     }
   }
 
-  const knownPlayers = useMemo(
-    () => [...new Set(pulls.map((p) => p.playerName))].sort(),
-    [pulls],
-  )
 
   const scored = rows.some((r) => r.counted > 0)
 
   async function handleImport() {
     setImporting(true)
     try {
+      if (!store) return
       await importBacklog(store, me)
       await reload()
     } catch (e) {
@@ -108,6 +108,23 @@ export default function App() {
     } finally {
       setImporting(false)
     }
+  }
+
+  if (!store) {
+    return (
+      <>
+        <header className="masthead">
+          <h1>{CHALLENGE_NAME}</h1>
+        </header>
+        <div className="shell">
+          <div className="empty">
+            <strong>No database connected</strong>
+            Pulls are never kept in this browser, so there is nothing to show
+            until the shared table is set up. The readme has the four steps.
+          </div>
+        </div>
+      </>
+    )
   }
 
   return (
@@ -149,12 +166,7 @@ export default function App() {
               </div>
             )}
 
-            {/* Whether this is one shared table or a private copy is the
-                difference between the app working and only looking like it
-                does, and nothing else on the page says which. */}
-            <p className="standing">
-              {store.shared ? 'Shared with everyone' : 'This device only'}
-            </p>
+            <p className="standing">Shared with everyone</p>
           </div>
         )}
 
@@ -185,8 +197,7 @@ export default function App() {
             <LogForm
               me={me}
               editing={editing}
-              knownPlayers={knownPlayers}
-              onSubmit={handleSubmit}
+                onSubmit={handleSubmit}
               onCancel={() => {
                 setEditing(null)
                 setTab('table')

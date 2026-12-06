@@ -41,13 +41,11 @@ const fromPull = (p: Pull): Draft => ({
 export function LogForm({
   me,
   editing,
-  knownPlayers,
   onSubmit,
   onCancel,
 }: {
   me: string
   editing: Pull | null
-  knownPlayers: string[]
   onSubmit: (draft: Omit<Pull, 'id' | 'deleted' | 'history'>) => Promise<void>
   onCancel: () => void
 }) {
@@ -123,17 +121,11 @@ export function LogForm({
       <label className="field-group">
         <span>Player</span>
         <input
-          list="known-players"
           value={draft.playerName}
           onChange={(e) => set('playerName', e.target.value)}
           placeholder="Lamine Yamal"
           autoComplete="off"
         />
-        <datalist id="known-players">
-          {knownPlayers.map((n) => (
-            <option key={n} value={n} />
-          ))}
-        </datalist>
       </label>
 
       <label className="field-group">

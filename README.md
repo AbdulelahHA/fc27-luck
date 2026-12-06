@@ -61,6 +61,17 @@ The ladder's four bars are one hue in four ordinal steps, the accent mixed
 checks: single hue, monotone lightness, visible gaps between steps, and the
 faintest bar clearing the page behind it.
 
+## The database is required
+
+Pulls are never kept in the browser. There is no local fallback, on purpose: a
+browser-local copy lets the app look like it is working while four people each
+keep a private table, and nothing on screen says so. Without the two
+environment variables the app reports that it is unconfigured and shows
+nothing.
+
+The only thing kept locally is which name signs an edit, which is a preference
+of the device rather than part of the record.
+
 ## Running it locally
 
 ```
@@ -68,15 +79,17 @@ npm install
 npm run dev
 ```
 
-With no database configured the app saves to your browser only. That is useful
-for trying it out, but each person would see their own private table.
+You will need `.env` filled in first — see below.
 
-## Sharing one table with everyone
+## Setting the database up
 
 1. Create a free project at [supabase.com](https://supabase.com).
 2. Open the SQL editor and run [`supabase-schema.sql`](supabase-schema.sql).
 3. In Project settings, Data API, copy the project URL and the `anon` key.
 4. Copy `.env.example` to `.env` and paste both in, then restart `npm run dev`.
+5. For the deployed site, add the same two as repository secrets under
+   Settings, Secrets and variables, Actions — named exactly
+   `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
 
 The `anon` key is meant to be public and ships inside the built JavaScript.
 The table's security policy lets anyone with the link read and write, which
