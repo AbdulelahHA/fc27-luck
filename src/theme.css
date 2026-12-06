@@ -78,12 +78,6 @@
   --s2: #26c567;
   --s3: #2daa61;
   --s4: #278f52;
-
-  /* Mown stripes, barely there: enough for the glass to have something to
-     bend, not enough to read as a pattern. */
-  --pat: rgb(255 255 255 / 0.016);
-  --pat-size: 128px 64px;
-  --pat-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='64'%3E%3Crect width='64' height='64'/%3E%3C/svg%3E");
 }
 
 /* Reduced transparency: the glass becomes a solid panel with a real border.

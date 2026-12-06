@@ -33,40 +33,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* The mown stripes, faint enough to be felt rather than seen. Without them
-   the glass has nothing to refract and reads as flat grey paint. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background: var(--pat);
-  -webkit-mask: var(--pat-svg) 0 0 / var(--pat-size) repeat;
-  mask: var(--pat-svg) 0 0 / var(--pat-size) repeat;
-}
-
 /*
- * Floodlights. Three very soft pools of colour, well below the threshold
- * where they would read as a gradient, plus a vignette holding the edges at
- * black.
+ * Nothing behind the page but black.
  *
- * These are not decoration: a translucent sheet over a uniform black page
- * blurs nothing and saturates nothing, so it stops being glass and becomes
- * grey paint. The pools give every panel something to bend and deepen, and
- * are the reason the material reads as material.
+ * No pattern, no pools of light, no photograph. The panels carry their own
+ * light instead: the gradient across the top of each sheet and its rim are
+ * what separate it from the page, rather than anything showing through from
+ * underneath. The blur still earns its keep on the header and the tab bar,
+ * where real content slides beneath them.
  */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(44rem 30rem at 10% -8%, rgb(70 199 124 / 0.16), transparent 62%),
-    radial-gradient(36rem 28rem at 94% 10%, rgb(66 150 205 / 0.09), transparent 64%),
-    radial-gradient(42rem 34rem at 52% 104%, rgb(70 199 124 / 0.09), transparent 62%),
-    radial-gradient(125% 95% at 50% 42%, transparent 40%, rgb(0 0 0 / 0.55));
-}
 
 * {
   box-sizing: border-box;
