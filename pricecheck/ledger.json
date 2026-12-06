@@ -266,7 +266,16 @@
       "priorMax": 3294655,
       "priorMaxDay": "2026-10-14",
       "priorCard": "/27/player/23166/jude-bellingham",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 2744272,
+      "checkedMax": 3294655,
+      "checkedMaxDay": "2026-10-14",
+      "checkedDays": 25,
+      "bar": 25000,
+      "chosen": 2744272,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/23166/jude-bellingham",
+      "checkedAt": "2026-12-06T23:31:30.584Z"
     },
     {
       "id": "2ce11715-6091-5747-8377-00ebed6a158c",
@@ -332,7 +341,16 @@
       "priorMax": 49696,
       "priorMaxDay": "2026-10-06",
       "priorCard": "/27/player/554/eric-garcia-martret",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 32507,
+      "checkedMax": 49696,
+      "checkedMaxDay": "2026-10-06",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 32507,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/554/eric-garcia-martret",
+      "checkedAt": "2026-12-06T23:30:20.617Z"
     },
     {
       "id": "c33a04fa-a64d-5639-8c67-4bd2fbb37c65",
@@ -348,7 +366,16 @@
       "priorMax": 49302,
       "priorMaxDay": "2026-10-13",
       "priorCard": "/27/player/551/joan-garcia-pons",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 41699,
+      "checkedMax": 49302,
+      "checkedMaxDay": "2026-10-13",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 41699,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/551/joan-garcia-pons",
+      "checkedAt": "2026-12-06T23:30:20.691Z"
     },
     {
       "id": "aaec57ab-07ec-5d92-8546-8f939b2da023",
@@ -364,7 +391,16 @@
       "priorMax": 49302,
       "priorMaxDay": "2026-10-13",
       "priorCard": "/27/player/551/joan-garcia-pons",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 41699,
+      "checkedMax": 49302,
+      "checkedMaxDay": "2026-10-13",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 41699,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/551/joan-garcia-pons",
+      "checkedAt": "2026-12-06T23:30:20.692Z"
     },
     {
       "id": "d6f04da3-4411-5789-847c-0b37134a23a1",
@@ -380,7 +416,16 @@
       "priorMax": 138729,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/49/khvicha-kvaratskhelia",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 72386,
+      "checkedMax": 138729,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 72386,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/49/khvicha-kvaratskhelia",
+      "checkedAt": "2026-12-06T23:30:20.767Z"
     },
     {
       "id": "c742b1e4-9893-5d6b-8c79-84fc5a6df1a7",
@@ -396,7 +441,16 @@
       "priorMax": 280660,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/81/lamine-yamal-nasraoui-ebana",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 177330,
+      "checkedMax": 280660,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 177330,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/81/lamine-yamal-nasraoui-ebana",
+      "checkedAt": "2026-12-06T23:30:20.839Z"
     },
     {
       "id": "c8d14956-28f2-53ab-8721-d59cbdf79c80",
@@ -412,7 +466,16 @@
       "priorMax": 115063,
       "priorMaxDay": "2026-10-29",
       "priorCard": "/27/player/23057/martin-odegaard",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 103825,
+      "checkedMax": 115063,
+      "checkedMaxDay": "2026-10-29",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 103825,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/23057/martin-odegaard",
+      "checkedAt": "2026-12-06T23:31:30.660Z"
     },
     {
       "id": "953413b5-7506-5923-8a78-a0df9522d944",
@@ -428,7 +491,16 @@
       "priorMax": 295496,
       "priorMaxDay": "2026-10-23",
       "priorCard": "/27/player/21695/park",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 281763,
+      "checkedMax": 295496,
+      "checkedMaxDay": "2026-10-23",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 281763,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/21695/park",
+      "checkedAt": "2026-12-06T23:31:30.734Z"
     },
     {
       "id": "77cd64a0-a6d4-5f30-82ae-60c0756803a5",
@@ -444,7 +516,16 @@
       "priorMax": 295496,
       "priorMaxDay": "2026-10-23",
       "priorCard": "/27/player/21695/park",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 281763,
+      "checkedMax": 295496,
+      "checkedMaxDay": "2026-10-23",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 281763,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/21695/park",
+      "checkedAt": "2026-12-06T23:31:30.734Z"
     },
     {
       "id": "b82b848b-5932-572d-88f8-b93b6b68e0bd",
@@ -460,7 +541,16 @@
       "priorMax": 2763429,
       "priorMaxDay": "2026-10-27",
       "priorCard": "/27/player/21717/ramires",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 2098704,
+      "checkedMax": 2763429,
+      "checkedMaxDay": "2026-10-27",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 2098704,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/21717/ramires",
+      "checkedAt": "2026-12-06T23:31:30.811Z"
     },
     {
       "id": "61e78730-8e0a-56e7-8387-f9e4d1ece3ab",
@@ -476,7 +566,16 @@
       "priorMax": 152058,
       "priorMaxDay": "2026-11-22",
       "priorCard": "/27/player/24382/elena-julve-perez",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 95977,
+      "checkedMax": 152058,
+      "checkedMaxDay": "2026-11-22",
+      "checkedDays": 11,
+      "bar": 25000,
+      "chosen": 95977,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/24382/elena-julve-perez",
+      "checkedAt": "2026-12-06T23:32:29.037Z"
     },
     {
       "id": "9b069040-7e84-5954-8f54-f3e870e0673b",
@@ -492,7 +591,16 @@
       "priorMax": 87666,
       "priorMaxDay": "2026-11-18",
       "priorCard": "/27/player/24310/maya-le-tissier",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 29957,
+      "checkedMax": 87666,
+      "checkedMaxDay": "2026-11-18",
+      "checkedDays": 13,
+      "bar": 25000,
+      "chosen": 29957,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/24310/maya-le-tissier",
+      "checkedAt": "2026-12-06T23:33:34.563Z"
     },
     {
       "id": "260e354b-354f-5c70-89a7-5549a74aff80",
@@ -508,7 +616,16 @@
       "priorMax": 378600,
       "priorMaxDay": "2026-11-20",
       "priorCard": "/27/player/24376/warren-zaire-emery",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 277306,
+      "checkedMax": 378600,
+      "checkedMaxDay": "2026-11-20",
+      "checkedDays": 11,
+      "bar": 25000,
+      "chosen": 277306,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/24376/warren-zaire-emery",
+      "checkedAt": "2026-12-06T23:33:34.637Z"
     },
     {
       "id": "62e3abbb-7a3d-57cb-8e85-450d95900c2e",
@@ -524,7 +641,16 @@
       "priorMax": 842840,
       "priorMaxDay": "2026-12-03",
       "priorCard": "/27/player/24213/antonio-valencia",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 828762,
+      "checkedMax": 858757,
+      "checkedMaxDay": "2026-12-05",
+      "checkedDays": 5,
+      "bar": 250000,
+      "chosen": 828762,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/24213/antonio-valencia",
+      "checkedAt": "2026-12-06T23:33:34.713Z"
     },
     {
       "id": "3b1044fc-9809-54a8-88a9-53a4ed1c15c3",

@@ -105,12 +105,17 @@ with the figures. A number read in the wrong mode looks completely normal.
 The history chart is not built until it is scrolled into view
 (`.price-graphs-wrapper-new` starts at `opacity-0`). Scroll to it, wait a
 few seconds, then pick the chart that actually has a long series — there is
-a small decorative 5-point chart on the page that is not the price history:
+a small decorative 5-point chart on the page that is not the price history.
+
+Use `> 5`, not `> 20`. A card released late in the season has only a couple of
+weeks of history — Elena Julve Thunderstruck has 16 points — and a higher
+threshold silently skips exactly the cards most likely to be mispriced.
+Allow about 6 seconds for the chart to build; 3.5 is sometimes not enough.
 
 ```js
 document.querySelector('.price-graphs-wrapper-new').scrollIntoView({ block: 'center' })
 await new Promise((r) => setTimeout(r, 3500))
-const c = Highcharts.charts.filter(Boolean).find((x) => x.series.some((s) => (s.options.data || []).length > 20))
+const c = Highcharts.charts.filter(Boolean).find((x) => x.series.some((s) => (s.options.data || []).length > 5))
 ```
 
 ### This method is calibrated
@@ -243,3 +248,11 @@ ledger is on disk and the next run continues from it.
 - Do not touch the three test-row names `ZZ TEST ENTRY`, `ZZ TEST TWO`,
   `ZZ TEST THREE` — they were removed already and should not reappear.
 - Do not re-import the Discord backlog.
+
+## A note on December
+
+December 2026 is the month in progress. Its average moves every day, so a
+December figure re-read later will not match one read earlier, and neither
+is wrong. Valencia drifted 0.9% between 5 and 7 December for exactly this
+reason. Treat December figures as provisional, say so in the report, and do
+not churn the database over sub-1% movement in that month.
