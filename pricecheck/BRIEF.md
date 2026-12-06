@@ -256,3 +256,18 @@ December figure re-read later will not match one read earlier, and neither
 is wrong. Valencia drifted 0.9% between 5 and 7 December for exactly this
 reason. Treat December figures as provisional, say so in the report, and do
 not churn the database over sub-1% movement in that month.
+
+## Where this got to (7 December, first run)
+
+All 26 of Abdulelah's **PC** entries are settled and every one was correct —
+no corrections were needed, and nothing in the database has been changed.
+
+**The 70 console entries are still pending.** That is the whole of the
+remaining work, and it belongs to Osama, Saif and Mohammed.
+
+The next run must **switch the site to Console before reading anything**.
+The browser was left in PC mode. Clicking the platform control in the header
+reloads the site and lands on the homepage, so switch first and navigate
+after, and assert the mode in the same call that reads each chart — a figure
+read in the wrong mode looks entirely normal and would be wrong by tens of
+thousands of coins.
