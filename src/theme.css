@@ -1,121 +1,110 @@
 /*
- * One theme, light and dark, built the way the AFC2027 project builds its
- * styles: every colour, the display/UI font pair, the corner radius, the
- * header band and the wall pattern are tokens, and nothing downstream knows
- * a hex.
+ * One theme: black, with everything above it made of glass.
  *
- * The identity is the pitch, but held well back. The cards each carry their
- * own event's colours — crimson, violet, indigo, amber — so the page beneath
- * them keeps almost no chroma of its own: mown turf in near-neutral graphite,
- * with the green saved for the chrome and the ladder, where nothing competes
- * with it.
+ * The page is true black. Every panel is a translucent grey sheet over it,
+ * built the way the AFC2027 project builds its match card — a light gradient
+ * catching the top edge, a thin surface tint, blur with the saturation pushed
+ * up, and three shadows: a hairline rim, a specular top edge, and a cast
+ * shadow underneath.
+ *
+ * Glass needs something behind it or it is just a flat grey box. Two things
+ * supply that: the faint mown stripes and the bloom below, and — the one that
+ * does the real work — content scrolling under the header and the tab bar.
+ *
+ * The green is the identity and is kept for the ladder, the marks and the
+ * accents. Nothing else carries chroma, so the glass stays grey.
  */
 
 :root {
   --font-display: 'Saira Condensed', 'Arial Narrow', system-ui, sans-serif;
   --font-ui: 'Inter Tight', system-ui, sans-serif;
-  --r: 10px;
+  --r: 14px;
+  --r-sm: 10px;
 
-  /* Mown stripes: the mower's alternating pass across the pitch. */
+  color-scheme: dark;
+
+  /* ── the page ───────────────────────────────────────────────────── */
+  --bg: #000000;
+  --ink: #f3f5f4;
+  /* Vibrancy: over a translucent sheet, flat mid-grey text dissolves. This
+     sits higher than a dark theme normally would, and the rules below give
+     it a touch more weight too. */
+  --muted: #9ea7a3;
+  --line: rgb(255 255 255 / 0.11);
+  /* The one opaque colour, used only where transparency is refused. */
+  --surface: #15181a;
+
+  --accent: #46c77c;
+  --on-accent: #04130a;
+  --live: #ff7361;
+  --ok: #46c77c;
+  --win: #e0ba5e;
+
+  /* ── glass, in three weights ────────────────────────────────────── */
+  /* A bigger surface reads as a thicker one: more blur, a deeper shadow.
+     Never put one of these inside another — two light translucent sheets
+     stacked lose all their legibility. Nested things use --fill instead. */
+
+  /* Panels: the ladder, the month board, a logged card, the form. */
+  --panel: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.085),
+      rgb(255 255 255 / 0.02) 42%
+    ),
+    rgb(255 255 255 / 0.045);
+  --panel-blur: blur(22px) saturate(170%);
+  --panel-rim: inset 0 0 0 1px rgb(255 255 255 / 0.09),
+    inset 0 1px 0 rgb(255 255 255 / 0.15), 0 14px 34px rgb(0 0 0 / 0.5);
+
+  /* Chrome: the header and the tab bar, which content passes beneath.
+     Heavier and more opaque, so what slides under reads as texture and not
+     as words. */
+  --chrome: rgb(9 11 10 / 0.58);
+  --chrome-blur: blur(30px) saturate(180%);
+  --chrome-rim: inset 0 1px 0 rgb(255 255 255 / 0.08);
+
+  /* Chips and tracks: flat tints for anything sitting inside a panel. */
+  --fill: rgb(255 255 255 / 0.06);
+  --fill-strong: rgb(255 255 255 / 0.1);
+  --fill-rim: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+
+  /* ── the ladder: one hue, four ordinal steps ────────────────────── */
+  /* Darker means further down the order, and that is all the steps mean.
+     One hue (145°), saturation held above 0.55 so the ramp never slides into
+     grey, lightness falling in even steps of about 0.085, the faintest step
+     clearing the glass at 4.5:1 — and every step dark enough underneath its
+     rank numeral to carry it at 4.5:1 as well, which is what sets the floor. */
+  --s1: #3ddd7f;
+  --s2: #26c567;
+  --s3: #2daa61;
+  --s4: #278f52;
+
+  /* Mown stripes, barely there: enough for the glass to have something to
+     bend, not enough to read as a pattern. */
+  --pat: rgb(255 255 255 / 0.016);
   --pat-size: 128px 64px;
   --pat-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='64'%3E%3Crect width='64' height='64'/%3E%3C/svg%3E");
-
-  --bg: #f0f1ee;
-  --pat: #e8eae6;
-  --wall: #eceee9;
-  --surface: #ffffff;
-  --ink: #141715;
-  --muted: #5f665f;
-  --line: #dcdfda;
-
-  --accent: #15663c;
-  --on-accent: #ffffff;
-  --live: #b23a2b;
-  --ok: #2f7d4f;
-  --win: #a9761a;
-
-  --head-bg: #16231b;
-  --head-ink: #f0f1ee;
-
-  /* One hue, four ordinal steps: the accent mixed toward the page. More is
-     darker, which is the only thing the steps mean. Validated on both
-     surfaces for single hue, monotone lightness, step gaps and the faintest
-     step clearing the page. */
-  --s1: #15663c;
-  --s2: #40825f;
-  --s3: #63987b;
-  --s4: #82ac93;
-  --net: rgba(255, 255, 255, 0.16);
-  --band-h: 10px;
 }
 
-/* The header band is a strip of goal net. */
-:root {
-  --band: linear-gradient(
-        45deg,
-        transparent calc(50% - 0.5px),
-        var(--net) calc(50% - 0.5px) calc(50% + 0.5px),
-        transparent calc(50% + 0.5px)
-      )
-      0 0 / 10px 10px repeat,
-    linear-gradient(
-        -45deg,
-        transparent calc(50% - 0.5px),
-        var(--net) calc(50% - 0.5px) calc(50% + 0.5px),
-        transparent calc(50% + 0.5px)
-      )
-      0 0 / 10px 10px repeat,
-    var(--head-bg);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #0d100e;
-    --pat: #121611;
-    --wall: #101410;
-    --surface: #171b18;
-    --ink: #e9ece9;
-    --muted: #8d958f;
-    --line: #262c28;
-
-    --accent: #3cb46e;
-    --on-accent: #06120b;
-    --live: #ff6f5c;
-    --ok: #3cb46e;
-    --win: #d9b457;
-
-    --head-bg: #090b09;
-    --head-ink: #e9ece9;
-    --net: rgba(233, 236, 233, 0.12);
-    --s1: #3cb46e;
-    --s2: #32945b;
-    --s3: #2a7b4c;
-    --s4: #23653f;
-    color-scheme: dark;
+/* Reduced transparency: the glass becomes a solid panel with a real border.
+   Nothing moves and nothing is lost — only the see-through goes. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --panel: #15181a;
+    --panel-blur: none;
+    --panel-rim: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+    --chrome: #0a0c0b;
+    --chrome-blur: none;
+    --fill: #1d2123;
+    --fill-strong: #262b2d;
   }
 }
 
-:root[data-theme='dark'] {
-  --bg: #0d100e;
-  --pat: #121611;
-  --wall: #101410;
-  --surface: #171b18;
-  --ink: #e9ece9;
-  --muted: #8d958f;
-  --line: #262c28;
-
-  --accent: #3cb46e;
-  --on-accent: #06120b;
-  --live: #ff6f5c;
-  --ok: #3cb46e;
-  --win: #d9b457;
-
-  --head-bg: #090b09;
-  --head-ink: #e9ece9;
-  --net: rgba(233, 236, 233, 0.12);
-  --s1: #3cb46e;
-  --s2: #32945b;
-  --s3: #2a7b4c;
-  --s4: #23653f;
-  color-scheme: dark;
+@media (prefers-contrast: more) {
+  :root {
+    --muted: #c3cac7;
+    --line: rgb(255 255 255 / 0.3);
+    --panel-rim: inset 0 0 0 1px rgb(255 255 255 / 0.28);
+    --fill-rim: inset 0 0 0 1px rgb(255 255 255 / 0.24);
+  }
 }

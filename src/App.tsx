@@ -140,15 +140,17 @@ export default function App() {
           <div className="view">
             {scored ? (
               <>
-                <Ladder rows={rows} onPick={setViewing} />
+                <section className="panel">
+                  <Ladder rows={rows} onPick={setViewing} />
+                </section>
 
                 {months.length > 0 && (
-                  <>
+                  <section className="panel">
                     <div className="section-head">
                       <h3>Month by month</h3>
                     </div>
                     <MonthLeaders months={months} onPick={setViewing} />
-                  </>
+                  </section>
                 )}
               </>
             ) : (
@@ -194,15 +196,17 @@ export default function App() {
             </div>
             <Tiers />
             <div className="rule-gap" />
-            <LogForm
-              me={me}
-              editing={editing}
+            <section className="panel">
+              <LogForm
+                me={me}
+                editing={editing}
                 onSubmit={handleSubmit}
-              onCancel={() => {
-                setEditing(null)
-                setTab('table')
-              }}
-            />
+                onCancel={() => {
+                  setEditing(null)
+                  setTab('table')
+                }}
+              />
+            </section>
           </div>
         )}
 

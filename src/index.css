@@ -1,12 +1,18 @@
 /*
- * Components, written against the regional tokens in regions.css — the same
- * way the AFC2027 project splits them. Colour lives there; this file is
- * layout, and the press-and-settle motion that project uses throughout.
+ * Components. Colour, glass and radius are tokens in theme.css; this file is
+ * layout, material and the press-and-settle motion.
+ *
+ * The material rule, kept throughout: a glass sheet sits on the page, never
+ * on another glass sheet. Anything nested inside a panel uses --fill, a flat
+ * tint, so no two translucent layers ever stack.
  */
 
 :root {
   --page-w: 34rem;
+  /* The drawer curve: fast away, long settle. Every transition here uses it
+     or a short linear ease-out; nothing else. */
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --press: 0.12s ease-out;
 }
 
 html {
@@ -24,9 +30,11 @@ body {
   z-index: 0;
   min-height: 100%;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* The faint wall pattern behind every page. */
+/* The mown stripes, faint enough to be felt rather than seen. Without them
+   the glass has nothing to refract and reads as flat grey paint. */
 body::before {
   content: '';
   position: fixed;
@@ -37,8 +45,16 @@ body::before {
   mask: var(--pat-svg) 0 0 / var(--pat-size) repeat;
 }
 
-/* Floodlight falling from above the near touchline, and the far corners
-   dropping away — the stripes alone read flat. */
+/*
+ * Floodlights. Three very soft pools of colour, well below the threshold
+ * where they would read as a gradient, plus a vignette holding the edges at
+ * black.
+ *
+ * These are not decoration: a translucent sheet over a uniform black page
+ * blurs nothing and saturates nothing, so it stops being glass and becomes
+ * grey paint. The pools give every panel something to bend and deepen, and
+ * are the reason the material reads as material.
+ */
 body::after {
   content: '';
   position: fixed;
@@ -46,8 +62,10 @@ body::after {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(85% 50% at 50% -10%, rgb(255 255 255 / 0.07), transparent 70%),
-    radial-gradient(120% 90% at 50% 40%, transparent 38%, rgb(0 0 0 / 0.34));
+    radial-gradient(44rem 30rem at 10% -8%, rgb(70 199 124 / 0.16), transparent 62%),
+    radial-gradient(36rem 28rem at 94% 10%, rgb(66 150 205 / 0.09), transparent 64%),
+    radial-gradient(42rem 34rem at 52% 104%, rgb(70 199 124 / 0.09), transparent 62%),
+    radial-gradient(125% 95% at 50% 42%, transparent 40%, rgb(0 0 0 / 0.55));
 }
 
 * {
@@ -76,53 +94,89 @@ h3 {
   line-height: 1.2;
 }
 
-/* ═════════ header: a material, with content passing under it ═════════ */
+/* ═════════ the glass sheet ═════════ */
+
+/*
+ * One recipe, used by every panel: a gradient catching the top edge, a thin
+ * grey tint, blur with the saturation lifted, then a hairline rim, a bright
+ * top edge and a cast shadow. Height and shadow are what make a panel read
+ * as thick, so the modifiers below only change those.
+ */
+.panel {
+  position: relative;
+  border-radius: var(--r);
+  background: var(--panel);
+  -webkit-backdrop-filter: var(--panel-blur);
+  backdrop-filter: var(--panel-blur);
+  box-shadow: var(--panel-rim);
+  padding: 16px;
+  margin-bottom: 14px;
+  animation: materialise 0.45s var(--ease-drawer) backwards;
+}
+
+.panel:nth-of-type(2) {
+  animation-delay: 70ms;
+}
+
+/*
+ * Glass arrives as a material, not as an image fading up: it comes forward,
+ * resolves out of a blur, and the light catches its top edge last.
+ */
+@keyframes materialise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+    filter: blur(8px);
+  }
+}
+
+/* ═════════ header: chrome, with content passing under it ═════════ */
 
 .masthead {
   position: sticky;
   top: 0;
   z-index: 4;
-  margin-bottom: calc(var(--band-h) + 20px);
+  margin-bottom: 18px;
   padding: calc(14px + env(safe-area-inset-top, 0px))
-    max(16px, calc((100% - var(--page-w)) / 2 + 16px)) 12px;
-  color: var(--head-ink);
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--head-bg) 88%, transparent),
-      color-mix(in srgb, var(--head-bg) 62%, transparent)
-    );
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
+    max(16px, calc((100% - var(--page-w)) / 2 + 16px)) 13px;
+  color: var(--ink);
+  background: var(--chrome);
+  -webkit-backdrop-filter: var(--chrome-blur);
+  backdrop-filter: var(--chrome-blur);
+  box-shadow: var(--chrome-rim);
 }
 
+/* A scroll edge rather than a rule: the chrome fades into the page instead
+   of being cut off from it by a line. */
 .masthead::after {
   content: '';
   position: absolute;
   inset-inline: 0;
-  bottom: calc(-1 * var(--band-h));
-  height: var(--band-h);
-  background: var(--band);
+  bottom: -18px;
+  height: 18px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.45), transparent);
 }
 
 .masthead h1 {
-  /* Tracking is size-specific: large display type reads too loose unless
+  /* Tracking is size-specific. Display type this large reads loose unless
      it is pulled in. */
   font: 700 clamp(1.75rem, 7vw, 2.5rem) / 1 var(--font-display);
-  letter-spacing: -0.005em;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
 }
 
-/* A chalk tick, the same mark the sections use, at the masthead's scale. */
+/* The chalk tick, the same mark the sections use, at the masthead's scale. */
 .masthead h1::before {
   content: '';
   width: 4px;
   align-self: stretch;
   border-radius: 2px;
   background: var(--accent);
+  box-shadow: 0 0 14px rgb(70 199 124 / 0.55);
 }
 
 /* ═════════ page ═════════ */
@@ -133,29 +187,31 @@ h3 {
   padding: 0 16px 7rem;
 }
 
+/* A panel is a material arriving, so it scales and lightens together rather
+   than merely fading. */
 .view {
-  animation: view-in 0.2s ease-out;
+  animation: view-in 0.34s var(--ease-drawer) both;
 }
 
 @keyframes view-in {
   from {
     opacity: 0;
+    transform: translateY(6px) scale(0.993);
   }
 }
 
 /* ═════════ the ladder ═════════ */
 
 .ladder {
-  margin-top: 4px;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
   align-items: end;
-  gap: 2px;
+  gap: 6px;
   height: 15rem;
-  margin-bottom: 24px;
   /* the chalked touchline the bars stand on */
-  border-bottom: 2px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-bottom: 1px solid rgb(255 255 255 / 0.14);
+  padding-bottom: 1px;
 }
 
 .rung {
@@ -170,16 +226,37 @@ h3 {
   cursor: pointer;
   text-align: center;
   color: inherit;
-  transition: transform 0.12s ease-out;
+  transition: transform var(--press);
 }
 
 .rung:active {
   transform: scale(0.97);
 }
 
+/* A mouse can hover and a finger cannot, so the lift is offered only where
+   it can be felt; the press below is what a finger gets. */
+@media (hover: hover) and (pointer: fine) {
+  .rung {
+    transition: transform 0.2s var(--ease-drawer);
+  }
+
+  .rung:hover {
+    transform: translateY(-3px);
+  }
+
+  .rung:active {
+    transform: scale(0.97);
+    transition: transform var(--press);
+  }
+}
+
+/* Four columns on a phone leave about 70px each, and "Mohammed" does not fit
+   there at the full size. The name shrinks with the column rather than being
+   cut off, which is the one thing a leaderboard must not do to a name. */
 .rung-name {
-  font-size: 0.8125rem;
+  font-size: clamp(0.6875rem, 2.9vw, 0.8125rem);
   font-weight: 600;
+  letter-spacing: 0.005em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -190,53 +267,53 @@ h3 {
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--muted);
-  margin-bottom: 6px;
+  margin-bottom: 7px;
   font-variant-numeric: tabular-nums;
 }
 
 /*
- * One hue, four ordinal steps: the accent mixed 100 / 80 / 64 / 50 percent
- * toward the page. Both modes pass the ordinal checks — single hue, monotone
- * lightness, visible gaps, and the faintest step clearing the surface
- * (2.24:1 light, 2.73:1 dark).
+ * One hue in four ordinal steps, set from the component. A taller bar is a
+ * lighter one, so tone and height say the same thing instead of competing.
  */
 .rung-bar {
   position: relative;
   isolation: isolate;
-  border-radius: var(--r) var(--r) 0 0;
+  border-radius: var(--r-sm) var(--r-sm) 2px 2px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: 6px;
-  animation: rise 0.5s var(--ease-drawer) backwards;
+  padding-bottom: 7px;
+  animation: rise 0.6s var(--ease-drawer) backwards;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
 }
 
 .rung:nth-child(2) .rung-bar {
-  animation-delay: 60ms;
+  animation-delay: 70ms;
 }
 
 .rung:nth-child(3) .rung-bar {
-  animation-delay: 120ms;
+  animation-delay: 140ms;
 }
 
 .rung:nth-child(n + 4) .rung-bar {
-  animation-delay: 180ms;
+  animation-delay: 210ms;
 }
 
-/* The numeral sits on a saturated fill, so it takes the fill's own ink. */
+/* The numeral sits on a saturated fill, so it takes that fill's own ink. */
 .rung-rank {
   font-size: 0.875rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: #0b0b0b;
+  color: #06160d;
 }
 
+/* The bar's own shading, under its contents. */
 .rung-bar::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(180deg, transparent 55%, rgb(0 0 0 / 0.12));
+  background: linear-gradient(180deg, transparent 52%, rgb(0 0 0 / 0.22));
   pointer-events: none;
   z-index: -1;
 }
@@ -250,8 +327,11 @@ h3 {
   }
 }
 
-/* ═════════ month by month: a ranking inside each month ═════════ */
+/* ═════════ month by month ═════════ */
 
+/* The row scrolls sideways, and a chip cut off at a hard edge looks like a
+   layout fault rather than an invitation. It fades out instead, which reads
+   as "there is more this way". */
 .months {
   display: flex;
   gap: 7px;
@@ -259,25 +339,30 @@ h3 {
   scrollbar-width: none;
   margin-bottom: 16px;
   padding-bottom: 2px;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
 }
 
 .months::-webkit-scrollbar {
   display: none;
 }
 
+/* Inside a panel, so a flat tint rather than more glass. */
 .chip {
   flex: none;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  border: 0;
+  background: var(--fill);
+  box-shadow: var(--fill-rim);
   border-radius: 999px;
-  padding: 6px 13px;
+  padding: 7px 14px;
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: 0.005em;
   color: var(--muted);
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s,
-    transform 0.12s ease-out;
+  transition: background-color 0.18s, color 0.18s, transform var(--press),
+    box-shadow 0.18s;
 }
 
 .chip:active {
@@ -286,22 +371,20 @@ h3 {
 
 .chip[aria-pressed='true'] {
   background: var(--accent);
-  border-color: var(--accent);
   color: var(--on-accent);
+  box-shadow: 0 2px 12px rgb(70 199 124 / 0.3);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .chip:hover {
+    background: var(--fill-strong);
     color: var(--ink);
   }
 
   .chip[aria-pressed='true']:hover {
+    background: var(--accent);
     color: var(--on-accent);
   }
-}
-
-.run {
-  animation: view-in 0.2s ease-out;
 }
 
 .run h4 {
@@ -309,15 +392,19 @@ h3 {
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  margin: 0 0 8px;
-  font: 600 0.8125rem/1 var(--font-display);
-  letter-spacing: 0.02em;
+  margin: 0 0 10px;
+  font: 600 0.75rem/1 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
 .run h4 span {
   font-family: var(--font-ui);
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
 }
@@ -327,14 +414,14 @@ h3 {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 5px;
+  gap: 7px;
 }
 
 .run li {
   display: grid;
   grid-template-columns: 5.5rem minmax(0, 1fr) 3.25rem;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
 }
 
 .run li button {
@@ -345,11 +432,11 @@ h3 {
   text-align: start;
   color: var(--ink);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  transition: transform 0.12s ease-out;
+  transition: transform var(--press), color 0.18s;
 }
 
 .run li button:active {
@@ -360,33 +447,35 @@ h3 {
    quiet month as in a loud one. */
 .run-track {
   height: 10px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  border-radius: 999px;
+  background: var(--fill);
+  box-shadow: var(--fill-rim);
   overflow: hidden;
 }
 
 .run-track i {
   display: block;
   height: 100%;
-  border-radius: 3px;
-  animation: stretch 0.45s var(--ease-drawer) backwards;
+  border-radius: 999px;
+  animation: stretch 0.55s var(--ease-drawer) backwards;
 }
 
 .run li:nth-child(2) .run-track i {
-  animation-delay: 50ms;
+  animation-delay: 60ms;
 }
 
 .run li:nth-child(3) .run-track i {
-  animation-delay: 100ms;
+  animation-delay: 120ms;
 }
 
 .run li:nth-child(n + 4) .run-track i {
-  animation-delay: 150ms;
+  animation-delay: 180ms;
 }
 
 .run-value {
   text-align: end;
   font-size: 0.75rem;
+  font-weight: 500;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -404,18 +493,18 @@ h3 {
 
 .section-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin: 0 0 10px;
+  margin: 0 0 12px;
 }
 
 .section-head h3 {
   font: 700 1.3125rem/1.2 var(--font-display);
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
 }
 
 .section-head h3::before {
@@ -425,23 +514,24 @@ h3 {
   flex: none;
   border-radius: 2px;
   background: var(--accent);
+  box-shadow: 0 0 10px rgb(70 199 124 / 0.5);
 }
 
 .person-total {
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   color: var(--muted);
   font-size: 0.8125rem;
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 9px;
   flex-wrap: wrap;
 }
 
 .person-total b {
   color: var(--ink);
-  font: 700 1.75rem/1 var(--font-display);
+  font: 700 1.875rem/1 var(--font-display);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
 }
 
 .back {
@@ -449,25 +539,32 @@ h3 {
   align-items: center;
   gap: 4px;
   border: 0;
-  background: none;
+  background: var(--fill);
+  box-shadow: var(--fill-rim);
   cursor: pointer;
-  padding: 8px 6px;
-  margin-inline-end: -6px;
-  border-radius: 10px;
-  color: var(--accent);
+  padding: 7px 14px 7px 10px;
+  border-radius: 999px;
+  color: var(--ink);
   font-weight: 600;
-  font-size: 0.9375rem;
-  transition: transform 0.12s ease-out;
+  font-size: 0.8125rem;
+  transition: transform var(--press), background-color 0.18s;
 }
 
 .back::before {
   content: '‹';
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   line-height: 0.8;
+  color: var(--accent);
 }
 
 .back:active {
   transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .back:hover {
+    background: var(--fill-strong);
+  }
 }
 
 /* ═════════ the history ═════════ */
@@ -480,24 +577,27 @@ h3 {
   gap: 10px;
 }
 
+/* A logged card is its own glass sheet, sitting straight on the page. */
 .pull {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 4px 12px;
+  gap: 6px 13px;
   align-items: center;
-  padding: 10px 12px;
-  background: var(--surface);
+  padding: 11px 13px;
   border-radius: var(--r);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent);
+  background: var(--panel);
+  -webkit-backdrop-filter: var(--panel-blur);
+  backdrop-filter: var(--panel-blur);
+  box-shadow: var(--panel-rim);
+  transition: transform var(--press), opacity 0.2s;
 }
 
 .pull.pending {
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
-  box-shadow: inset 0 0 0 1px var(--line);
+  opacity: 0.78;
 }
 
 .pull.gone {
-  opacity: 0.5;
+  opacity: 0.42;
 }
 
 .pull.gone .pull-player {
@@ -505,9 +605,9 @@ h3 {
 }
 
 /*
- * The plaque stands in for the card itself. Its colours and overlay are taken
- * from the real card art for that event, so a Thunderstruck pull reads as a
- * Thunderstruck pull before the words are read.
+ * The plaque stands in for the card itself. Its colours and overlay come from
+ * the real card art for that event, so a Thunderstruck pull reads as one
+ * before the words are read.
  */
 .plaque {
   position: relative;
@@ -515,7 +615,7 @@ h3 {
   overflow: hidden;
   width: 4.25rem;
   height: 5.5rem;
-  border-radius: 7px;
+  border-radius: 9px;
   display: grid;
   align-content: center;
   justify-items: center;
@@ -523,8 +623,9 @@ h3 {
   padding: 6px 5px;
   text-align: center;
   box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.14),
-    0 2px 6px rgb(0 0 0 / 0.35);
+    inset 0 0 0 1px rgb(255 255 255 / 0.16),
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 4px 12px rgb(0 0 0 / 0.5);
 }
 
 .plaque b {
@@ -615,63 +716,100 @@ h3 {
 .pull-player {
   margin: 0;
   font-weight: 600;
+  letter-spacing: 0;
   overflow-wrap: anywhere;
 }
 
 .pull-meta {
-  margin: 2px 0 0;
+  margin: 3px 0 0;
   color: var(--muted);
   font-size: 0.8125rem;
+  letter-spacing: 0.005em;
 }
 
 .guess {
-  margin: 3px 0 0;
+  margin: 4px 0 0;
   font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
 .pull-actions {
   grid-column: 2;
   display: flex;
-  gap: 16px;
+  gap: 8px;
+}
+
+/* Once there is room, the actions move to the end of the row instead of
+   below the name, and the row loses a line of height. */
+@media (min-width: 540px) {
+  .pull {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .pull-actions {
+    grid-column: 3;
+    align-self: center;
+  }
 }
 
 /* ═════════ form ═════════ */
 
 .field-group {
   display: grid;
-  gap: 6px;
+  gap: 7px;
   margin-bottom: 16px;
 }
 
 .field-group > span {
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
+/* Fields live inside the form's panel, so a flat tint, not more glass. */
 input,
 select,
 textarea {
   width: 100%;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  padding: 11px 12px;
-  transition: border-color 0.15s;
+  background: var(--fill);
+  border: 0;
+  box-shadow: var(--fill-rim);
+  border-radius: var(--r-sm);
+  padding: 12px 13px;
+  transition: box-shadow 0.18s, background-color 0.18s;
 }
 
-input:hover,
-select:hover,
-textarea:hover {
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+input::placeholder {
+  color: color-mix(in srgb, var(--muted) 70%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  input:hover,
+  select:hover,
+  textarea:hover {
+    background: var(--fill-strong);
+  }
 }
 
 input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+  background: var(--fill-strong);
+  box-shadow:
+    inset 0 0 0 1px var(--accent),
+    0 0 0 3px rgb(70 199 124 / 0.18);
+}
+
+/* Native dropdown menus are drawn by the system, which paints them light
+   unless the page says it is dark. */
+select option {
+  background: #15181a;
+  color: var(--ink);
 }
 
 /* The sliding-pill segmented control. */
@@ -682,7 +820,8 @@ textarea:focus {
   grid-template-columns: repeat(var(--n, 2), 1fr);
   padding: 3px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  background: var(--fill);
+  box-shadow: var(--fill-rim);
 }
 
 .seg-pill {
@@ -691,10 +830,12 @@ textarea:focus {
   inset-inline-start: 3px;
   width: calc((100% - 6px) / var(--n, 2));
   border-radius: 999px;
-  background: var(--surface);
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 18%, transparent);
+  background: rgb(255 255 255 / 0.14);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 2px 6px rgb(0 0 0 / 0.4);
   transform: translateX(calc(var(--pos) * 100%));
-  transition: transform 0.35s var(--ease-drawer), opacity 0.2s ease;
+  transition: transform 0.4s var(--ease-drawer), opacity 0.2s ease;
 }
 
 .seg[data-chosen='false'] .seg-pill {
@@ -705,13 +846,13 @@ textarea:focus {
   position: relative;
   border: 0;
   background: none;
-  padding: 9px 6px;
+  padding: 10px 6px;
   border-radius: 999px;
   cursor: pointer;
   font-weight: 600;
   font-size: 0.875rem;
-  color: color-mix(in srgb, var(--ink) 55%, transparent);
-  transition: color 0.2s;
+  color: var(--muted);
+  transition: color 0.2s, transform var(--press);
 }
 
 .seg button[aria-pressed='true'] {
@@ -725,26 +866,33 @@ textarea:focus {
 .btn {
   border: 0;
   cursor: pointer;
-  padding: 11px 16px;
+  padding: 12px 18px;
   border-radius: 999px;
   background: var(--accent);
   color: var(--on-accent);
-  font-weight: 600;
-  transition: transform 0.12s ease-out, opacity 0.15s;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  box-shadow: 0 4px 16px rgb(70 199 124 / 0.26);
+  transition: transform var(--press), opacity 0.15s, box-shadow 0.18s;
 }
 
 .btn:active {
   transform: scale(0.96);
+  box-shadow: 0 2px 8px rgb(70 199 124 / 0.2);
 }
 
 .btn-primary {
   width: 100%;
-  padding: 13px;
-  margin-top: 8px;
+  padding: 14px;
+  margin-top: 10px;
 }
 
+/* A dimmed green still reads as the button you are meant to press. A button
+   that cannot be pressed says so by not being green at all. */
 .btn:disabled {
-  opacity: 0.4;
+  background: var(--fill);
+  color: var(--muted);
+  box-shadow: var(--fill-rim);
   cursor: not-allowed;
 }
 
@@ -752,31 +900,43 @@ textarea:focus {
   transform: none;
 }
 
+/* A quiet action: a tint, not a bare word, so the hit target is visible. */
 .btn-quiet {
-  background: none;
+  background: var(--fill);
+  box-shadow: var(--fill-rim);
   border: none;
-  color: var(--accent);
-  padding: 4px 0;
-  font-size: 0.8125rem;
+  color: var(--ink);
+  /* A finger needs somewhere to land: these sit at the bottom of a dense
+     list, so they get real height rather than the height of their words. */
+  min-height: 36px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.12s ease-out;
+  transition: transform var(--press), background-color 0.18s;
 }
 
 .btn-quiet:active {
   transform: scale(0.95);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .btn-quiet:hover {
+    background: var(--fill-strong);
+  }
+}
+
 .verdict {
-  border-radius: var(--r);
-  padding: 11px 12px;
+  border-radius: var(--r-sm);
+  padding: 12px 13px;
   font-size: 0.875rem;
   margin-bottom: 16px;
-  background: var(--surface);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent);
+  background: var(--fill);
+  box-shadow: var(--fill-rim);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   color: var(--muted);
 }
 
@@ -787,6 +947,7 @@ textarea:focus {
   border-radius: 50%;
   flex: none;
   background: currentColor;
+  box-shadow: 0 0 8px currentColor;
 }
 
 .verdict.counts {
@@ -797,37 +958,35 @@ textarea:focus {
   color: var(--live);
 }
 
-.rule-gap {
-  height: 32px;
-}
-
 /* ═════════ what counts: the bar per card type ═════════ */
 
 .tiers {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 9px;
 }
 
 .tier {
-  background: var(--surface);
   border-radius: var(--r);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent);
-  padding: 14px 12px;
+  background: var(--panel);
+  -webkit-backdrop-filter: var(--panel-blur);
+  backdrop-filter: var(--panel-blur);
+  box-shadow: var(--panel-rim);
+  padding: 15px 13px;
 }
 
 .tier-figure {
   margin: 0;
   font: 700 1.625rem/1 var(--font-display);
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
 .tier-types {
-  margin: 7px 0 0;
+  margin: 8px 0 0;
   font-size: 0.75rem;
-  line-height: 1.3;
+  line-height: 1.35;
   color: var(--muted);
 }
 
@@ -838,12 +997,22 @@ textarea:focus {
   bottom: 0;
   inset-inline: 0;
   z-index: 3;
-  padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
-  background: color-mix(in srgb, var(--bg) 68%, transparent);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
-  /* a bright top edge, as light catching the near face of the material */
-  border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  padding: 9px 16px calc(9px + env(safe-area-inset-bottom, 0px));
+  background: var(--chrome);
+  -webkit-backdrop-filter: var(--chrome-blur);
+  backdrop-filter: var(--chrome-blur);
+  box-shadow: var(--chrome-rim);
+}
+
+/* The scroll edge above the bar, so content dissolves into it. */
+.tabs::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: -20px;
+  height: 20px;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgb(0 0 0 / 0.45), transparent);
 }
 
 .tabs-in {
@@ -853,7 +1022,8 @@ textarea:focus {
   margin-inline: auto;
   padding: 3px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  background: var(--fill);
+  box-shadow: var(--fill-rim);
   position: relative;
 }
 
@@ -861,17 +1031,21 @@ textarea:focus {
   position: relative;
   border: 0;
   background: none;
-  padding: 9px 6px;
+  padding: 10px 6px;
   border-radius: 999px;
   cursor: pointer;
   font-weight: 600;
   font-size: 0.875rem;
-  color: color-mix(in srgb, var(--ink) 55%, transparent);
-  transition: color 0.2s, transform 0.12s ease-out;
+  color: var(--muted);
+  transition: color 0.2s, background-color 0.2s, transform var(--press);
 }
 
 .tab[aria-current='true'] {
   color: var(--ink);
+  background: rgb(255 255 255 / 0.14);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 2px 6px rgb(0 0 0 / 0.4);
 }
 
 .tab:active {
@@ -881,88 +1055,65 @@ textarea:focus {
 /* ═════════ misc ═════════ */
 
 .empty {
-  margin: 28px 0;
-  padding: 20px;
-  border: 1px dashed var(--line);
+  margin: 0 0 14px;
+  padding: 26px 20px;
   border-radius: var(--r);
+  background: var(--panel);
+  -webkit-backdrop-filter: var(--panel-blur);
+  backdrop-filter: var(--panel-blur);
+  box-shadow: var(--panel-rim);
   color: var(--muted);
   text-align: center;
   font-size: 0.875rem;
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
 }
 
 .empty strong {
   display: block;
   color: var(--ink);
   font-weight: 700;
-  margin-bottom: 4px;
+  font-size: 1.125rem;
+  letter-spacing: -0.005em;
+  margin-bottom: 6px;
   font-family: var(--font-display);
 }
 
 .banner {
-  background: var(--surface);
-  border-radius: var(--r);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent);
-  padding: 11px 14px;
+  border-radius: var(--r-sm);
+  background: var(--fill);
+  box-shadow: var(--fill-rim);
+  padding: 12px 14px;
   font-size: 0.8125rem;
   color: var(--muted);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .banner.error {
   color: var(--live);
-  box-shadow: inset 0 0 0 1px var(--live);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--live) 50%, transparent);
 }
 
-@media (prefers-reduced-transparency: reduce) {
-  .masthead {
-    background: var(--head-bg);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-
-  .tabs {
-    background: var(--bg);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
+.rule-gap {
+  height: 20px;
 }
 
-@media (prefers-contrast: more) {
-  .pull,
-  .tier,
-  .verdict {
-    outline: 1px solid var(--line);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-  }
-
-  .seg-pill,
-  .view {
-    transition: none !important;
-  }
-}
-
-/* In the form the months must all be visible at once — a row that scrolls
+/* In the form every month must be visible at once: a row that scrolls
    sideways hides the older ones behind a gesture nobody will think to make. */
 .months-field {
   flex-wrap: wrap;
   overflow: visible;
   margin-bottom: 0;
+  /* Nothing is off-screen here, so nothing should fade. */
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 /* States which copy of the data you are looking at. Quiet, but never absent:
    a private copy that looks shared is the one failure nobody would notice. */
 .standing {
-  margin: 20px 0 0;
+  margin: 18px 0 0;
   text-align: center;
   font-size: 0.75rem;
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 
@@ -974,5 +1125,42 @@ textarea:focus {
   border-radius: 50%;
   margin-inline-end: 7px;
   vertical-align: 1px;
-  background: currentColor;
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+}
+
+/* ═════════ a wider screen ═════════ */
+
+@media (min-width: 900px) {
+  :root {
+    --page-w: 46rem;
+  }
+
+  .tiers {
+    gap: 12px;
+  }
+
+  .ladder {
+    height: 18rem;
+  }
+}
+
+/* ═════════ reduced motion ═════════ */
+
+/* Not "no feedback": the press states and colour changes stay, because they
+   are what tells you a tap landed. What goes is anything that travels. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+
+  .view {
+    animation: none !important;
+  }
+
+  .seg-pill {
+    transition: opacity 0.2s ease !important;
+  }
 }
