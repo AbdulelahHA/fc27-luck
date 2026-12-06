@@ -97,7 +97,18 @@ const BY_SPECIAL: Record<string, keyof typeof LOOKS> = {
  * event the card came from; otherwise the card type decides.
  */
 export function lookFor(cardType: string, specialType?: string): CardLook {
-  if (specialType && BY_SPECIAL[specialType]) return LOOKS[BY_SPECIAL[specialType]]
+  /*
+   * Object.hasOwn, not a bare truthy test. "Which special" is a free text
+   * field, and a plain object answers to "constructor", "toString" and
+   * "valueOf" with inherited values that are perfectly truthy — so those
+   * typed as a special would look up a nonexistent entry, return undefined
+   * from here, and throw on the first property read in the list. The record
+   * is shared, so one person typing it would white-screen that page for
+   * everyone and keep it that way until the row was repaired.
+   */
+  if (specialType && Object.hasOwn(BY_SPECIAL, specialType)) {
+    return LOOKS[BY_SPECIAL[specialType]]
+  }
   if (cardType === 'hero') return LOOKS.hero
   if (cardType === 'icon') return LOOKS.icon
   if (cardType === 'inform') return LOOKS.inform

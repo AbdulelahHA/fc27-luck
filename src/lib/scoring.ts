@@ -27,7 +27,17 @@ export function ruleFor(stamp: string) {
 
 export function thresholdFor(cardTypeId: string, stamp: string): number {
   const rule = ruleFor(stamp)
-  return rule.minValue[cardTypeId] ?? rule.minValue.default
+  /*
+   * The same guard as in lookFor. ?? only catches null and undefined, and an
+   * inherited member such as "constructor" is neither: the lookup would hand
+   * back a function, every comparison against it would be false, and the card
+   * would quietly never count. A silently uncounted card is worse than a
+   * visible error, because nobody would go looking for it.
+   */
+  const own = Object.hasOwn(rule.minValue, cardTypeId)
+    ? rule.minValue[cardTypeId]
+    : undefined
+  return own ?? rule.minValue.default
 }
 
 /** The rules as they stand now. */
