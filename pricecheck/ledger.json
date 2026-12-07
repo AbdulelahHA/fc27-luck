@@ -766,7 +766,16 @@
       "priorMax": 162396,
       "priorMaxDay": "2026-09-17",
       "priorCard": "/27/player/92/william-saliba",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 111142,
+      "checkedMax": 162396,
+      "checkedMaxDay": "2026-09-17",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 111142,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/92/william-saliba",
+      "checkedAt": "2026-12-07T05:54:44.665Z"
     },
     {
       "id": "f87a0348-4cb6-5957-837c-d8acab211ddb",
@@ -1332,7 +1341,16 @@
       "priorMax": 162396,
       "priorMaxDay": "2026-09-17",
       "priorCard": "/27/player/92/william-saliba",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 111142,
+      "checkedMax": 162396,
+      "checkedMaxDay": "2026-09-17",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 111142,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/92/william-saliba",
+      "checkedAt": "2026-12-07T05:54:44.666Z"
     },
     {
       "id": "12ef348c-bfdc-5624-8a55-3c705f4bc0e5",
@@ -1825,7 +1843,16 @@
       "priorMax": 63406,
       "priorMaxDay": "2026-09-20",
       "priorCard": "/27/player/653/desire-doue",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 44122,
+      "checkedMax": 63406,
+      "checkedMaxDay": "2026-09-20",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 44122,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/653/desire-doue",
+      "checkedAt": "2026-12-07T05:54:36.132Z"
     },
     {
       "id": "05caff81-c0d7-5998-873f-cfa37dd0d748",
@@ -1841,7 +1868,16 @@
       "priorMax": 29432,
       "priorMaxDay": "2026-09-20",
       "priorCard": "/27/player/30/alessia-russo",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 19483,
+      "checkedMax": 29432,
+      "checkedMaxDay": "2026-09-20",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 19483,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/30/alessia-russo",
+      "checkedAt": "2026-12-07T05:54:36.183Z"
     },
     {
       "id": "6b358ef1-9fff-531b-8c35-286b9a9bdee8",
@@ -1882,7 +1918,16 @@
       "priorMax": 23846,
       "priorMaxDay": "2026-10-24",
       "priorCard": "/27/player/53/bruno-miguel-borges-fernandes",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 19819,
+      "checkedMax": 23846,
+      "checkedMaxDay": "2026-10-24",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 23846,
+      "basis": "peak-day",
+      "source": "https://www.futbin.com/27/player/53/bruno-miguel-borges-fernandes",
+      "checkedAt": "2026-12-07T05:54:36.231Z"
     },
     {
       "id": "1faa430d-cd3d-5024-826b-28859922c5d7",
@@ -1898,7 +1943,16 @@
       "priorMax": 156833,
       "priorMaxDay": "2026-10-16",
       "priorCard": "/27/player/23497/alphadjo-cisse",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 89570,
+      "checkedMax": 156833,
+      "checkedMaxDay": "2026-10-16",
+      "checkedDays": 15,
+      "bar": 25000,
+      "chosen": 89570,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/23497/alphadjo-cisse",
+      "checkedAt": "2026-12-07T05:54:36.280Z"
     },
     {
       "id": "5566fb2c-f808-5538-817f-250c3d836d11",
@@ -1989,7 +2043,16 @@
       "priorMax": 79931,
       "priorMaxDay": "2026-10-06",
       "priorCard": "/27/player/23185/milos-kerkez",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 36085,
+      "checkedMax": 79931,
+      "checkedMaxDay": "2026-10-06",
+      "checkedDays": 25,
+      "bar": 25000,
+      "chosen": 36085,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/23185/milos-kerkez",
+      "checkedAt": "2026-12-07T05:54:36.326Z"
     },
     {
       "id": "cb2d81da-2863-5b2d-86b3-aba2e3916135",
@@ -2055,7 +2118,17 @@
       "priorMax": 213095,
       "priorMaxDay": "2026-10-30",
       "priorCard": "/27/player/21610/simone-laudehr",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 180982,
+      "checkedMax": 213095,
+      "checkedMaxDay": "2026-10-30",
+      "checkedDays": 30,
+      "bar": 250000,
+      "chosen": 213095,
+      "basis": "peak-day",
+      "source": "https://www.futbin.com/27/player/21610/simone-laudehr",
+      "checkedAt": "2026-12-07T05:55:25.927Z",
+      "note": "Judged on the app's own hero bar of 250,000. src/lib/scoring.ts judges a month-only stamp by the rule in force at the END of that month, so a hero stamped 2026-10 takes the 18 Oct hero bar of 250,000 - not the 25,000 that BRIEF.md's \"lowest bar in force\" gloss and pricecheck/record.mjs barFor() both assume. October average 180,982 falls under 250,000, so the month's best day (213,095 on the 30th) is the figure, which is exactly what is recorded. Had record.mjs judged this it would have wrongly cut Saif by 32,113. This is the ONLY entry of the 96 where the two readings of the bar give different answers; all six other hero/icon entries agree either way. Market data itself is unchanged from the 5 December read. Abdulelah should decide which rule he means and fix whichever of the two files is wrong."
     },
     {
       "id": "e0221e3f-b3a9-5087-88f3-3fe5823d5328",
@@ -2071,7 +2144,16 @@
       "priorMax": 203187,
       "priorMaxDay": "2026-10-28",
       "priorCard": "/27/player/23698/victor-osimhen",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 102201,
+      "checkedMax": 203187,
+      "checkedMaxDay": "2026-10-28",
+      "checkedDays": 4,
+      "bar": 25000,
+      "chosen": 102201,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/23698/victor-osimhen",
+      "checkedAt": "2026-12-07T05:54:36.376Z"
     },
     {
       "id": "ea9180d0-9648-592e-8240-4d066508c6d8",
@@ -2087,7 +2169,16 @@
       "priorMax": 203187,
       "priorMaxDay": "2026-10-28",
       "priorCard": "/27/player/23698/victor-osimhen",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 102201,
+      "checkedMax": 203187,
+      "checkedMaxDay": "2026-10-28",
+      "checkedDays": 4,
+      "bar": 25000,
+      "chosen": 102201,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/23698/victor-osimhen",
+      "checkedAt": "2026-12-07T05:54:36.377Z"
     },
     {
       "id": "0d504db0-d068-56c1-8d7b-5e62217698d2",
@@ -2103,7 +2194,16 @@
       "priorMax": 64844,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/810/marcus-rashford",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 33294,
+      "checkedMax": 64844,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 33294,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/810/marcus-rashford",
+      "checkedAt": "2026-12-07T05:54:36.424Z"
     },
     {
       "id": "4ee7f390-a990-5d0f-8197-709895e88d9b",
@@ -2119,7 +2219,16 @@
       "priorMax": 87128,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/92/william-saliba",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 56842,
+      "checkedMax": 87128,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 56842,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/92/william-saliba",
+      "checkedAt": "2026-12-07T05:54:44.666Z"
     },
     {
       "id": "9e8c1a57-afde-51fd-82ec-d29f45df7c43",
@@ -2135,7 +2244,16 @@
       "priorMax": 90236,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/44/vitor-machado-ferreira",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 54593,
+      "checkedMax": 90236,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 54593,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/44/vitor-machado-ferreira",
+      "checkedAt": "2026-12-07T05:54:36.472Z"
     },
     {
       "id": "fddeb3bc-0383-5637-89ac-03b0aa2779ef",
@@ -2151,7 +2269,16 @@
       "priorMax": 281111,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/81/lamine-yamal-nasraoui-ebana",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 195063,
+      "checkedMax": 281111,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 195063,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/81/lamine-yamal-nasraoui-ebana",
+      "checkedAt": "2026-12-07T05:54:36.520Z"
     },
     {
       "id": "25a1afec-4c50-5050-8b49-eecca1fa6193",
@@ -2192,7 +2319,16 @@
       "priorMax": 55067,
       "priorMaxDay": "2026-11-01",
       "priorCard": "/27/player/1/erling-haaland",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 47173,
+      "checkedMax": 55067,
+      "checkedMaxDay": "2026-11-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 47173,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/1/erling-haaland",
+      "checkedAt": "2026-12-07T05:54:36.569Z"
     },
     {
       "id": "90e25068-bb0b-53ad-8627-e70e9f4f95fe",
@@ -2208,7 +2344,16 @@
       "priorMax": 97665,
       "priorMaxDay": "2026-11-01",
       "priorCard": "/27/player/62/michael-olise",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 49663,
+      "checkedMax": 97665,
+      "checkedMaxDay": "2026-11-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 49663,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/62/michael-olise",
+      "checkedAt": "2026-12-07T05:54:36.617Z"
     },
     {
       "id": "054517c2-8b0c-5d17-88bd-271c57f5f5dc",
@@ -2224,7 +2369,16 @@
       "priorMax": 188266,
       "priorMaxDay": "2026-11-01",
       "priorCard": "/27/player/23/patricia-guijarro-gutierrez",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 86007,
+      "checkedMax": 188266,
+      "checkedMaxDay": "2026-11-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 86007,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/23/patricia-guijarro-gutierrez",
+      "checkedAt": "2026-12-07T05:54:36.666Z"
     },
     {
       "id": "0edd637c-ae65-5db4-83b5-93089e97be9d",
@@ -2240,7 +2394,16 @@
       "priorMax": 130465,
       "priorMaxDay": "2026-11-06",
       "priorCard": "/27/player/24081/matias-soule",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 39874,
+      "checkedMax": 130465,
+      "checkedMaxDay": "2026-11-06",
+      "checkedDays": 25,
+      "bar": 25000,
+      "chosen": 39874,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/24081/matias-soule",
+      "checkedAt": "2026-12-07T05:54:36.714Z"
     }
   ]
 }
