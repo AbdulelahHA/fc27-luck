@@ -5,19 +5,22 @@ export function cardType(id: string) {
   return CARD_TYPES.find((t) => t.id === id)
 }
 
-/** The last day of the month a YYYY-MM stamp names. */
-function endOfMonth(month: string): string {
-  const [y, m] = month.split('-').map(Number)
-  const last = new Date(Date.UTC(y, m, 0)).getUTCDate()
-  return `${month}-${String(last).padStart(2, '0')}`
-}
-
 /**
- * The rule in force when a pull happened. A month-only stamp is judged by the
- * rule in force at the end of that month.
+ * The rule a pull is judged by.
+ *
+ * A pull carries only a month, and a bar can rise part-way through one: 25k
+ * arrived mid-October. The month alone cannot say which side of that rise a
+ * card was pulled on, so the month's OPENING bar applies — the one everyone
+ * was playing to when the month began.
+ *
+ * This used to take the month's closing bar, which read every October pull as
+ * though it had been made on the 31st. That rejected five cards logged in good
+ * faith under the 15k bar then in force, Saif's Laudehr among them. Nobody
+ * logs a card they know will not count, so where the month is ambiguous the
+ * benefit goes to the pull.
  */
 export function ruleFor(stamp: string) {
-  const day = /^\d{4}-\d{2}$/.test(stamp) ? endOfMonth(stamp) : stamp
+  const day = /^\d{4}-\d{2}$/.test(stamp) ? `${stamp}-01` : stamp
   let rule = THRESHOLDS[0]
   for (const candidate of THRESHOLDS) {
     if (candidate.from <= day) rule = candidate
