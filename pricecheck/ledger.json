@@ -957,7 +957,16 @@
       "priorMax": 104264,
       "priorMaxDay": "2026-10-08",
       "priorCard": "/27/player/59/sakina-karchaoui",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 87269,
+      "checkedMax": 104264,
+      "checkedMaxDay": "2026-10-08",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 87269,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/59/sakina-karchaoui",
+      "checkedAt": "2026-12-07T05:52:31.558Z"
     },
     {
       "id": "d544d593-4dd3-583d-8077-9c818f4e2ce0",
@@ -973,7 +982,16 @@
       "priorMax": 445013,
       "priorMaxDay": "2026-10-29",
       "priorCard": "/27/player/21622/marchisio",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 397434,
+      "checkedMax": 445013,
+      "checkedMaxDay": "2026-10-29",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 397434,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/21622/marchisio",
+      "checkedAt": "2026-12-07T05:52:31.606Z"
     },
     {
       "id": "aa1d502e-642d-5934-829f-f7306ac16512",
@@ -989,7 +1007,16 @@
       "priorMax": 106743,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/17/maria-francesca-caldentey-oliver",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 77461,
+      "checkedMax": 106743,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 77461,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/17/maria-francesca-caldentey-oliver",
+      "checkedAt": "2026-12-07T05:52:31.652Z"
     },
     {
       "id": "1c4c0e8b-3158-54fc-8838-bb99d62ec814",
@@ -1005,7 +1032,16 @@
       "priorMax": 107542,
       "priorMaxDay": "2026-10-06",
       "priorCard": "/27/player/23183/omar-marmoush",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 47120,
+      "checkedMax": 107542,
+      "checkedMaxDay": "2026-10-06",
+      "checkedDays": 25,
+      "bar": 25000,
+      "chosen": 47120,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/23183/omar-marmoush",
+      "checkedAt": "2026-12-07T05:52:31.703Z"
     },
     {
       "id": "f366e6a5-8967-595f-849f-0e2324eec8b8",
@@ -1021,7 +1057,16 @@
       "priorMax": 64646,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/23135/ibrahim-maza",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 23011,
+      "checkedMax": 64646,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 64646,
+      "basis": "peak-day",
+      "source": "https://www.futbin.com/27/player/23135/ibrahim-maza",
+      "checkedAt": "2026-12-07T05:52:31.750Z"
     },
     {
       "id": "6f1f4f88-d050-5f62-861d-2b8ea0fc8f58",
@@ -1037,7 +1082,16 @@
       "priorMax": 103349,
       "priorMaxDay": "2026-11-01",
       "priorCard": "/27/player/102/achraf-hakimi",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 62327,
+      "checkedMax": 103349,
+      "checkedMaxDay": "2026-11-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 62327,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/102/achraf-hakimi",
+      "checkedAt": "2026-12-07T05:52:31.797Z"
     },
     {
       "id": "28c72ae5-31ab-5a85-8848-260d3ebd5d81",
@@ -1053,7 +1107,16 @@
       "priorMax": 112099,
       "priorMaxDay": "2026-11-06",
       "priorCard": "/27/player/24066/senne-lammens",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 58077,
+      "checkedMax": 112099,
+      "checkedMaxDay": "2026-11-06",
+      "checkedDays": 25,
+      "bar": 25000,
+      "chosen": 58077,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/24066/senne-lammens",
+      "checkedAt": "2026-12-07T05:52:31.846Z"
     },
     {
       "id": "86b00b58-8517-528c-8fac-c75c186cc29f",
@@ -1069,7 +1132,16 @@
       "priorMax": 65733,
       "priorMaxDay": "2026-09-20",
       "priorCard": "/27/player/67/gianluigi-donnarumma",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 46674,
+      "checkedMax": 65733,
+      "checkedMaxDay": "2026-09-20",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 46674,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/67/gianluigi-donnarumma",
+      "checkedAt": "2026-12-07T05:52:31.893Z"
     },
     {
       "id": "09a77cec-4c93-5c9d-8baf-918addffbf14",
@@ -1085,7 +1157,16 @@
       "priorMax": 16637,
       "priorMaxDay": "2026-09-17",
       "priorCard": "/27/player/763/piero-hincapie",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 7699,
+      "checkedMax": 16637,
+      "checkedMaxDay": "2026-09-17",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 16637,
+      "basis": "peak-day",
+      "source": "https://www.futbin.com/27/player/763/piero-hincapie",
+      "checkedAt": "2026-12-07T05:52:31.944Z"
     },
     {
       "id": "0def8ac3-89f1-5169-8f32-420fcc649dd1",
@@ -1101,7 +1182,16 @@
       "priorMax": 276597,
       "priorMaxDay": "2026-09-17",
       "priorCard": "/27/player/49/khvicha-kvaratskhelia",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 202661,
+      "checkedMax": 276597,
+      "checkedMaxDay": "2026-09-17",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 202661,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/49/khvicha-kvaratskhelia",
+      "checkedAt": "2026-12-07T05:52:31.990Z"
     },
     {
       "id": "927e1961-fbaf-5b3c-8524-fae51ac70d39",
@@ -1117,7 +1207,16 @@
       "priorMax": 125520,
       "priorMaxDay": "2026-09-20",
       "priorCard": "/27/player/17/maria-francesca-caldentey-oliver",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 92353,
+      "checkedMax": 125520,
+      "checkedMaxDay": "2026-09-20",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 92353,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/17/maria-francesca-caldentey-oliver",
+      "checkedAt": "2026-12-07T05:52:31.653Z"
     },
     {
       "id": "607705a2-bbbb-53a1-83d2-ba4a3c4dea1b",
@@ -1133,7 +1232,16 @@
       "priorMax": 125520,
       "priorMaxDay": "2026-09-20",
       "priorCard": "/27/player/17/maria-francesca-caldentey-oliver",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 92353,
+      "checkedMax": 125520,
+      "checkedMaxDay": "2026-09-20",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 92353,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/17/maria-francesca-caldentey-oliver",
+      "checkedAt": "2026-12-07T05:52:31.653Z"
     },
     {
       "id": "52f2a5c0-a5bb-519e-8c29-0a4a9b599a10",
@@ -1149,7 +1257,16 @@
       "priorMax": 88028,
       "priorMaxDay": "2026-09-17",
       "priorCard": "/27/player/22/lionel-messi",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 50011,
+      "checkedMax": 88028,
+      "checkedMaxDay": "2026-09-17",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 50011,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/22/lionel-messi",
+      "checkedAt": "2026-12-07T05:52:32.132Z"
     },
     {
       "id": "f6042f20-28c5-54d4-8f20-75185a255503",
@@ -1165,7 +1282,16 @@
       "priorMax": 38472,
       "priorMaxDay": "2026-09-17",
       "priorCard": "/27/player/13/rodrigo-hernandez-cascante",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 29981,
+      "checkedMax": 38472,
+      "checkedMaxDay": "2026-09-17",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 29981,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/13/rodrigo-hernandez-cascante",
+      "checkedAt": "2026-12-07T05:52:32.039Z"
     },
     {
       "id": "af312b1d-8824-5173-8115-314945db0015",
@@ -1181,7 +1307,16 @@
       "priorMax": 38472,
       "priorMaxDay": "2026-09-17",
       "priorCard": "/27/player/13/rodrigo-hernandez-cascante",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 29981,
+      "checkedMax": 38472,
+      "checkedMaxDay": "2026-09-17",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 29981,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/13/rodrigo-hernandez-cascante",
+      "checkedAt": "2026-12-07T05:52:32.039Z"
     },
     {
       "id": "587f02e2-f855-5e6a-86c0-6fc2e35ed631",
@@ -1238,7 +1373,16 @@
       "priorMax": 83073,
       "priorMaxDay": "2026-09-20",
       "priorCard": "/27/player/622/tabitha-chawinga",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 55101,
+      "checkedMax": 83073,
+      "checkedMaxDay": "2026-09-20",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 55101,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/622/tabitha-chawinga",
+      "checkedAt": "2026-12-07T05:52:32.084Z"
     },
     {
       "id": "20831749-86c1-54c4-85d3-8da9a61f40dd",
@@ -1455,7 +1599,16 @@
       "priorMax": 103349,
       "priorMaxDay": "2026-11-01",
       "priorCard": "/27/player/102/achraf-hakimi",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 62327,
+      "checkedMax": 103349,
+      "checkedMaxDay": "2026-11-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 62327,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/102/achraf-hakimi",
+      "checkedAt": "2026-12-07T05:52:31.797Z"
     },
     {
       "id": "e7e2389c-668f-5652-813c-b5fee66bef5a",
@@ -1471,7 +1624,16 @@
       "priorMax": 103349,
       "priorMaxDay": "2026-11-01",
       "priorCard": "/27/player/102/achraf-hakimi",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 62327,
+      "checkedMax": 103349,
+      "checkedMaxDay": "2026-11-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 62327,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/102/achraf-hakimi",
+      "checkedAt": "2026-12-07T05:52:31.797Z"
     },
     {
       "id": "ed7800fe-551c-5045-8f4d-687260a78db1",
@@ -1487,7 +1649,16 @@
       "priorMax": 112099,
       "priorMaxDay": "2026-11-06",
       "priorCard": "/27/player/24066/senne-lammens",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 58077,
+      "checkedMax": 112099,
+      "checkedMaxDay": "2026-11-06",
+      "checkedDays": 25,
+      "bar": 25000,
+      "chosen": 58077,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/24066/senne-lammens",
+      "checkedAt": "2026-12-07T05:52:31.846Z"
     },
     {
       "id": "93466f6b-60b8-5a5f-88b1-c287f9c76a71",
