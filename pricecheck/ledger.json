@@ -1398,7 +1398,16 @@
       "priorMax": 415724,
       "priorMaxDay": "2026-10-28",
       "priorCard": "/27/player/23694/klara-buhl",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 271415,
+      "checkedMax": 415724,
+      "checkedMaxDay": "2026-10-28",
+      "checkedDays": 4,
+      "bar": 25000,
+      "chosen": 271415,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/23694/klara-buhl",
+      "checkedAt": "2026-12-07T05:53:28.993Z"
     },
     {
       "id": "1a214a42-f7bb-54d8-8e20-6168e934ebea",
@@ -1414,7 +1423,16 @@
       "priorMax": 111771,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/552/frenkie-de-jong",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 60072,
+      "checkedMax": 111771,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 60072,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/552/frenkie-de-jong",
+      "checkedAt": "2026-12-07T05:53:29.043Z"
     },
     {
       "id": "7adb94c6-bfc7-5765-884f-3506f0e55fe1",
@@ -1430,7 +1448,16 @@
       "priorMax": 38050,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/614/yan-diomande",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 15634,
+      "checkedMax": 38050,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 38050,
+      "basis": "peak-day",
+      "source": "https://www.futbin.com/27/player/614/yan-diomande",
+      "checkedAt": "2026-12-07T05:53:29.090Z"
     },
     {
       "id": "56fc008b-55d0-521e-8af8-fa7d875df69a",
@@ -1446,7 +1473,16 @@
       "priorMax": 157000,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/23134/robin-gosens",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 37524,
+      "checkedMax": 157000,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 37524,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/23134/robin-gosens",
+      "checkedAt": "2026-12-07T05:53:29.138Z"
     },
     {
       "id": "3e202683-89ba-5eb4-8fda-0f31896ac792",
@@ -1462,7 +1498,16 @@
       "priorMax": 66776,
       "priorMaxDay": "2026-10-29",
       "priorCard": "/27/player/23056/viktor-gyokeres",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 58075,
+      "checkedMax": 66776,
+      "checkedMaxDay": "2026-10-29",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 58075,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/23056/viktor-gyokeres",
+      "checkedAt": "2026-12-07T05:53:29.185Z"
     },
     {
       "id": "006af5a3-0b44-5961-8db5-5d71f600868a",
@@ -1503,7 +1548,16 @@
       "priorMax": 38469,
       "priorMaxDay": "2026-10-24",
       "priorCard": "/27/player/7/khadija-shaw",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 31498,
+      "checkedMax": 38469,
+      "checkedMaxDay": "2026-10-24",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 31498,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/7/khadija-shaw",
+      "checkedAt": "2026-12-07T05:53:29.233Z"
     },
     {
       "id": "0aced541-4e7c-5ee6-8f14-0277fc14a38e",
@@ -1519,7 +1573,16 @@
       "priorMax": 85736,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/506/francisca-ramos-nazareth-sousa",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 32186,
+      "checkedMax": 85736,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 32186,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/506/francisca-ramos-nazareth-sousa",
+      "checkedAt": "2026-12-07T05:53:29.285Z"
     },
     {
       "id": "843e3517-984f-5d08-8afc-ff53aa966339",
@@ -1535,7 +1598,16 @@
       "priorMax": 35021,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/144/lauren-james",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 9865,
+      "checkedMax": 35021,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 35021,
+      "basis": "peak-day",
+      "source": "https://www.futbin.com/27/player/144/lauren-james",
+      "checkedAt": "2026-12-07T05:53:29.334Z"
     },
     {
       "id": "926f6159-9280-5dd5-8d58-34458fcffe4f",
@@ -1551,7 +1623,16 @@
       "priorMax": 67667,
       "priorMaxDay": "2026-10-05",
       "priorCard": "/27/player/115/georgia-stanway",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 45935,
+      "checkedMax": 67667,
+      "checkedMaxDay": "2026-10-05",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 45935,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/115/georgia-stanway",
+      "checkedAt": "2026-12-07T05:53:29.382Z"
     },
     {
       "id": "8aaa4a3e-b082-5f80-8fb0-2b383868fd0e",
@@ -1567,7 +1648,16 @@
       "priorMax": 67667,
       "priorMaxDay": "2026-10-05",
       "priorCard": "/27/player/115/georgia-stanway",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 45935,
+      "checkedMax": 67667,
+      "checkedMaxDay": "2026-10-05",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 45935,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/115/georgia-stanway",
+      "checkedAt": "2026-12-07T05:53:29.383Z"
     },
     {
       "id": "d76035f2-13e7-59b5-800e-6d321559d8c5",
@@ -1583,7 +1673,16 @@
       "priorMax": 298715,
       "priorMaxDay": "2026-11-29",
       "priorCard": "/27/player/24712/anthony-gordon",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 276648,
+      "checkedMax": 298715,
+      "checkedMaxDay": "2026-11-29",
+      "checkedDays": 2,
+      "bar": 25000,
+      "chosen": 276648,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/24712/anthony-gordon",
+      "checkedAt": "2026-12-07T05:53:29.428Z"
     },
     {
       "id": "dd1f82e7-d799-5893-8521-00d1df3cc8a0",
@@ -1674,7 +1773,18 @@
       "priorMax": 39441,
       "priorMaxDay": "2026-12-02",
       "priorCard": "/27/player/23168/gianluigi-donnarumma",
-      "status": "pending"
+      "status": "corrected",
+      "checkedAvg": 40615,
+      "checkedMax": 48519,
+      "checkedMaxDay": "2026-12-06",
+      "checkedDays": 6,
+      "bar": 25000,
+      "chosen": 40615,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/23168/gianluigi-donnarumma",
+      "checkedAt": "2026-12-07T05:53:29.475Z",
+      "wasRecorded": 38033,
+      "note": "December 2026 is the month in progress. This average covers 1-6 Dec only and will keep moving; the 5 Dec read saw fewer days. Provisional, not a correction of a settled figure."
     },
     {
       "id": "05191520-7056-5a01-86c3-1706ff509d96",
@@ -1690,7 +1800,16 @@
       "priorMax": 96375,
       "priorMaxDay": "2026-09-20",
       "priorCard": "/27/player/98/thibaut-courtois",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 74099,
+      "checkedMax": 96375,
+      "checkedMaxDay": "2026-09-20",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 74099,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/98/thibaut-courtois",
+      "checkedAt": "2026-12-07T05:53:29.523Z"
     },
     {
       "id": "2d039952-e8b6-5063-827f-102cc9a66b04",
@@ -1738,7 +1857,16 @@
       "priorMax": 52315,
       "priorMaxDay": "2026-09-30",
       "priorCard": "/27/player/115/georgia-stanway",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 27558,
+      "checkedMax": 52315,
+      "checkedMaxDay": "2026-09-30",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 27558,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/115/georgia-stanway",
+      "checkedAt": "2026-12-07T05:53:29.383Z"
     },
     {
       "id": "dd2833dd-352b-5b89-8861-caa3d254e91a",
@@ -1786,7 +1914,16 @@
       "priorMax": 111771,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/552/frenkie-de-jong",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 60072,
+      "checkedMax": 111771,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 60072,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/552/frenkie-de-jong",
+      "checkedAt": "2026-12-07T05:53:29.044Z"
     },
     {
       "id": "5336e6a3-b8ca-5677-8fcd-d9bb140c3545",
@@ -1868,7 +2005,16 @@
       "priorMax": 38469,
       "priorMaxDay": "2026-10-24",
       "priorCard": "/27/player/7/khadija-shaw",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 31498,
+      "checkedMax": 38469,
+      "checkedMaxDay": "2026-10-24",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 31498,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/7/khadija-shaw",
+      "checkedAt": "2026-12-07T05:53:29.233Z"
     },
     {
       "id": "2cd1d92f-5045-575a-833b-3f97334ae7a9",
@@ -1884,7 +2030,16 @@
       "priorMax": 85736,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/506/francisca-ramos-nazareth-sousa",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 32186,
+      "checkedMax": 85736,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 32186,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/506/francisca-ramos-nazareth-sousa",
+      "checkedAt": "2026-12-07T05:53:29.285Z"
     },
     {
       "id": "8db5b696-dfe0-5ea7-82d9-51d822516b1e",
