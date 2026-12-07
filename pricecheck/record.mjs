@@ -18,12 +18,28 @@ import { readFileSync, writeFileSync } from 'node:fs'
 
 const LEDGER = 'pricecheck/ledger.json'
 
-/** The lowest bar in force during the given month, by card type. */
+/**
+ * The bar a month-only stamp is judged against — taken from the app, not from
+ * a gloss of it.
+ *
+ * An earlier version of this file said the lowest bar in force during the
+ * month applied. That is wrong: src/lib/scoring.ts walks the rules and keeps
+ * the last one whose start date is on or before the END of the month, so a
+ * hero stamped 2026-10 meets the 18 October hero bar of 250,000, not 25,000.
+ *
+ * The difference is not academic. Under the wrong reading Saif's Laudehr —
+ * October average 180,982, best day 213,095 — would have been written down to
+ * the average and cost him 32,113 coins, because 180,982 clears 25,000 but
+ * misses 250,000. The recorded 213,095 is what the app's own rule produces.
+ */
 function barFor(cardType, month) {
-  // 1 Sep: 15k flat. 4 Oct: 25k flat. 18 Oct: hero 250k, icon 400k.
-  // A month-only stamp takes the lowest bar that applied during it.
-  if (month <= '2026-09') return 15_000
-  if (month === '2026-10') return 25_000 // 25k applied from the 4th, and is lower than the later hero/icon bars
+  if (month <= '2026-09') return 15_000 // the 4 Oct rise had not happened
+  if (month === '2026-10') {
+    // By 31 October the hero and icon bars are in force.
+    if (cardType === 'hero') return 250_000
+    if (cardType === 'icon') return 400_000
+    return 25_000
+  }
   if (cardType === 'hero') return 250_000
   if (cardType === 'icon') return 400_000
   return 25_000
