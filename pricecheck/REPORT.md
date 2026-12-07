@@ -79,32 +79,46 @@ wrong — `barFor()` in `pricecheck/record.mjs`, or the threshold table and
 `ruleFor()` in the app. Right now a future run using `record.mjs` would silently
 cut Saif's Laudehr.
 
-### 2. Eight pairs of identical rows
+### 2. Seven pairs of same-player rows — checked since, and they look genuine
 
-Eight pairs of rows are identical in owner, player, card type, month and value.
-Each pair is counted twice in the totals above.
+This section originally said eight pairs, called them possible double-logs,
+and left the question open. Checked against the transcription afterwards,
+that framing was wrong on both counts.
 
-| Owner | Card | Month | Value each |
-| --- | --- | --- | --- |
-| Abdulelah | Joan Garcia, normal | 2026-10 | 41,699 |
-| Abdulelah | Park Ji Sung, hero | 2026-10 | 281,763 |
-| Osama | Mariona, normal | 2026-09 | 92,353 |
-| Osama | Rodri, normal | 2026-09 | 29,981 |
-| Osama | Stanway, normal | 2026-10 | 45,935 |
-| Osama | Hakimi, normal | 2026-11 | 62,327 |
-| Saif | Osimhen, inform | 2026-10 | 102,201 |
-| Mohammed | Joan Garcia, normal | 2026-10 | 37,600 |
+**There are seven groups, not eight.** Saif's Osimhen pair does not belong on
+the list: one row is the Team of the Week inform, the other is the Red
+special. Two different cards. They carry the same 102,201 only because the
+Red was deliberately priced off the same TOTW card, which the earlier price
+note records as instructed.
 
-These may be genuine — two people really can pull the same card twice in a month
-— or they may be double-logs from the Discord import. **Nothing was done about
-them.** They are a data-entry question, not a pricing one, this task has no
-authority to delete rows, and the row-level security on the key cannot delete
-anyway. Four of the eight are Osama's, so if they are double-logs his total is
-the most affected.
+**All seven look like real pulls, not duplicates.** Six of them are two
+consecutive identical lines in `src/config/backlog.ts`:
 
-Note the Osimhen pair: the ledger carried one as `inform` and one as a `Red`
-special, but both database rows are `inform` with the same value, priced off the
-same Team of the Week card.
+| Owner | Card | Month | Value each | Lines |
+| --- | --- | --- | --- | --- |
+| Abdulelah | Joan Garcia, normal | 2026-10 | 41,699 | 52–53 |
+| Abdulelah | Park Ji Sung, hero | 2026-10 | 281,763 | 55–56 |
+| Osama | Mariona, normal | 2026-09 | 92,353 | 69–70 |
+| Osama | Rodri, normal | 2026-09 | 29,981 | 74–75 |
+| Osama | Stanway, normal | 2026-10 | 45,935 | 86–87 |
+| Osama | Hakimi, normal | 2026-11 | 62,327 | 89–90 |
+
+Consecutive pairs are how the Discord record's "2x" notation was transcribed:
+"2x" meant how many copies were packed, and since the app has no quantity
+field — it was removed deliberately — two copies can only be two rows. The
+duplication is the intended representation, not an accident.
+
+The seventh, Mohammed's Joan Garcia, is a different case and the strongest of
+the lot: the two rows **differ in tradeable**, one marked `+` and one not. The
+record read "Joan Garcia+" and then "juan garcia", and `backlog.ts` carries a
+note explaining that neither Juan Garcia in FC 27 could have qualified, so it
+was read as a second Joan Garcia. A copy-paste slip would not change the
+tradeable flag.
+
+**Nothing was changed, and on this reading nothing should be.** For the
+record: if the six identical pairs ever were judged to be double-logs, the
+second copies are worth 323,462 to Abdulelah and 230,596 to Osama — and even
+then Abdulelah stays first and Osama stays fourth, so no rank turns on it.
 
 ## December is provisional
 
