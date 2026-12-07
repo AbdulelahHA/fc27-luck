@@ -1,7 +1,7 @@
 {
   "note": "Market prices read from FUTBIN's daily price history, keyed name|type|month|platform. avg is that month's mean of the daily averages; max and maxDay are the month's peak, used when the mean falls under the threshold. Entries absent here keep a generated estimate.",
   "source": "futbin.com, EA FC 27 daily price history",
-  "readOn": "2026-12-05",
+  "readOn": "2026-12-07",
   "prices": {
     "Saliba|normal|2026-09|console": {
       "avg": 111142,
@@ -251,9 +251,9 @@
       "card": "/27/player/67/gianluigi-donnarumma"
     },
     "Donnarumma|inform|2026-12|console": {
-      "avg": 38033,
-      "max": 39441,
-      "maxDay": "2026-12-02",
+      "avg": 40615,
+      "max": 48519,
+      "maxDay": "2026-12-06",
       "card": "/27/player/23168/gianluigi-donnarumma"
     },
     "Gyokeres|inform|2026-10|console": {

@@ -257,17 +257,20 @@ is wrong. Valencia drifted 0.9% between 5 and 7 December for exactly this
 reason. Treat December figures as provisional, say so in the report, and do
 not churn the database over sub-1% movement in that month.
 
-## Where this got to (7 December, first run)
+## Where this got to — FINISHED (7 December)
 
-All 26 of Abdulelah's **PC** entries are settled and every one was correct —
-no corrections were needed, and nothing in the database has been changed.
+All 96 entries are settled: 95 confirmed, 1 corrected, 0 unresolved. The 26 PC
+entries were done by the first run; the 70 console entries by the second.
+`pricecheck/REPORT.md` has the result and the two things left for Abdulelah to
+decide.
 
-**The 70 console entries are still pending.** That is the whole of the
-remaining work, and it belongs to Osama, Saif and Mohammed.
+The scheduled task `fc27-price-recheck` has been deleted, so this does not fire
+again. There is nothing left to resume.
 
-The next run must **switch the site to Console before reading anything**.
-The browser was left in PC mode. Clicking the platform control in the header
-reloads the site and lands on the homepage, so switch first and navigate
-after, and assert the mode in the same call that reads each chart — a figure
-read in the wrong mode looks entirely normal and would be wrong by tens of
-thousands of coins.
+**If this brief is ever reused, fix `barFor()` in `pricecheck/record.mjs` first.**
+The rule stated above — that a month-only stamp takes the *lowest* bar in force
+during the month, "that is how the existing app scores it" — is wrong about the
+app. `src/lib/scoring.ts` judges a month-only stamp by the rule in force at the
+**end** of the month, so a hero stamped `2026-10` takes the 18 October hero bar
+of 250,000, not 25,000. `record.mjs` copies that mistaken description and would
+have cut Saif's October Laudehr from 213,095 to 180,982. See REPORT.md.
