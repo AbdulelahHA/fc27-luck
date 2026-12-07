@@ -666,7 +666,16 @@
       "priorMax": 309472,
       "priorMaxDay": "2026-09-20",
       "priorCard": "/27/player/6/aitana-bonmati-conca",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 278023,
+      "checkedMax": 309472,
+      "checkedMaxDay": "2026-09-20",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 278023,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/6/aitana-bonmati-conca",
+      "checkedAt": "2026-12-07T05:51:33.031Z"
     },
     {
       "id": "c2917b00-a673-5bca-8f31-ce4ab7ca0590",
@@ -682,7 +691,16 @@
       "priorMax": 20224,
       "priorMaxDay": "2026-09-29",
       "priorCard": "/27/player/78/gabriel-dos-s-magalhaes",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 17354,
+      "checkedMax": 20224,
+      "checkedMaxDay": "2026-09-29",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 17354,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/78/gabriel-dos-s-magalhaes",
+      "checkedAt": "2026-12-07T05:51:33.083Z"
     },
     {
       "id": "78466ca5-e0e5-592f-850e-f26d9fa0f955",
@@ -698,7 +716,16 @@
       "priorMax": 52486,
       "priorMaxDay": "2026-09-20",
       "priorCard": "/27/player/97/joao-pedro-goncalves-neves",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 36475,
+      "checkedMax": 52486,
+      "checkedMaxDay": "2026-09-20",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 36475,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/97/joao-pedro-goncalves-neves",
+      "checkedAt": "2026-12-07T05:51:33.135Z"
     },
     {
       "id": "481d938a-847b-5fe4-864e-576495a2ad08",
@@ -714,7 +741,16 @@
       "priorMax": 40524,
       "priorMaxDay": "2026-09-20",
       "priorCard": "/27/player/760/bryan-mbeumo",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 28621,
+      "checkedMax": 40524,
+      "checkedMaxDay": "2026-09-20",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 28621,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/760/bryan-mbeumo",
+      "checkedAt": "2026-12-07T05:51:33.183Z"
     },
     {
       "id": "256e74eb-da2b-55b5-800b-0bff1afbc221",
@@ -746,7 +782,16 @@
       "priorMax": 37615,
       "priorMaxDay": "2026-09-17",
       "priorCard": "/27/player/739/nico-schlotterbeck",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 20270,
+      "checkedMax": 37615,
+      "checkedMaxDay": "2026-09-17",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 20270,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/739/nico-schlotterbeck",
+      "checkedAt": "2026-12-07T05:51:33.230Z"
     },
     {
       "id": "d60a3f63-5136-5a6e-80e7-e5ff6dd9b961",
@@ -762,7 +807,16 @@
       "priorMax": 166139,
       "priorMaxDay": "2026-10-06",
       "priorCard": "/27/player/23177/kevin-de-bruyne",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 56210,
+      "checkedMax": 166139,
+      "checkedMaxDay": "2026-10-06",
+      "checkedDays": 25,
+      "bar": 25000,
+      "chosen": 56210,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/23177/kevin-de-bruyne",
+      "checkedAt": "2026-12-07T05:51:33.280Z"
     },
     {
       "id": "33a860a6-d768-5963-8f41-0f1c60ee7258",
@@ -778,7 +832,16 @@
       "priorMax": 50155,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/436/jeremy-doku",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 17590,
+      "checkedMax": 50155,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 50155,
+      "basis": "peak-day",
+      "source": "https://www.futbin.com/27/player/436/jeremy-doku",
+      "checkedAt": "2026-12-07T05:51:33.329Z"
     },
     {
       "id": "8a508026-9a0c-51af-86c2-e3a0dbf70780",
@@ -794,7 +857,16 @@
       "priorMax": 888991,
       "priorMaxDay": "2026-10-30",
       "priorCard": "/27/player/43/melchie-dumornay",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 782078,
+      "checkedMax": 888991,
+      "checkedMaxDay": "2026-10-30",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 782078,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/43/melchie-dumornay",
+      "checkedAt": "2026-12-07T05:51:33.378Z"
     },
     {
       "id": "020bc00a-6f9b-5db9-8be0-67de26ea2bd1",
@@ -810,7 +882,16 @@
       "priorMax": 468569,
       "priorMaxDay": "2026-10-30",
       "priorCard": "/27/player/21620/gilberto-silva",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 378285,
+      "checkedMax": 468569,
+      "checkedMaxDay": "2026-10-30",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 378285,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/21620/gilberto-silva",
+      "checkedAt": "2026-12-07T05:51:33.426Z"
     },
     {
       "id": "a28de33b-697d-51ef-8b8e-9791c3ad32e4",
@@ -826,7 +907,16 @@
       "priorMax": 43059,
       "priorMaxDay": "2026-10-13",
       "priorCard": "/27/player/551/joan-garcia-pons",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 37600,
+      "checkedMax": 43059,
+      "checkedMaxDay": "2026-10-13",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 37600,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/551/joan-garcia-pons",
+      "checkedAt": "2026-12-07T05:51:33.473Z"
     },
     {
       "id": "d28d2b5d-dc08-50f9-8188-c861a92581d1",
@@ -842,7 +932,16 @@
       "priorMax": 43059,
       "priorMaxDay": "2026-10-13",
       "priorCard": "/27/player/551/joan-garcia-pons",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 37600,
+      "checkedMax": 43059,
+      "checkedMaxDay": "2026-10-13",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 37600,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/551/joan-garcia-pons",
+      "checkedAt": "2026-12-07T05:51:33.473Z"
     },
     {
       "id": "eeb9d209-82a8-5b1a-8935-2901d65f389f",
@@ -1114,7 +1213,16 @@
       "priorMax": 37615,
       "priorMaxDay": "2026-09-17",
       "priorCard": "/27/player/739/nico-schlotterbeck",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 20270,
+      "checkedMax": 37615,
+      "checkedMaxDay": "2026-09-17",
+      "checkedDays": 16,
+      "bar": 15000,
+      "chosen": 20270,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/739/nico-schlotterbeck",
+      "checkedAt": "2026-12-07T05:51:33.231Z"
     },
     {
       "id": "ea6ff6e6-5b5f-5677-8d2b-491847a3e5ec",
@@ -1226,7 +1334,16 @@
       "priorMax": 22500,
       "priorMaxDay": "2026-10-01",
       "priorCard": "/27/player/97/joao-pedro-goncalves-neves",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 14315,
+      "checkedMax": 22500,
+      "checkedMaxDay": "2026-10-01",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 22500,
+      "basis": "peak-day",
+      "source": "https://www.futbin.com/27/player/97/joao-pedro-goncalves-neves",
+      "checkedAt": "2026-12-07T05:51:33.135Z"
     },
     {
       "id": "ccd5d1b5-a046-5016-87bc-d1d54763da47",
@@ -1514,7 +1631,16 @@
       "priorMax": 888991,
       "priorMaxDay": "2026-10-30",
       "priorCard": "/27/player/43/melchie-dumornay",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 782078,
+      "checkedMax": 888991,
+      "checkedMaxDay": "2026-10-30",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 782078,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/43/melchie-dumornay",
+      "checkedAt": "2026-12-07T05:51:33.378Z"
     },
     {
       "id": "5c9592cb-1e0f-5b4b-8551-7b516150f78e",
@@ -1530,7 +1656,16 @@
       "priorMax": 23906,
       "priorMaxDay": "2026-10-24",
       "priorCard": "/27/player/78/gabriel-dos-s-magalhaes",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 19862,
+      "checkedMax": 23906,
+      "checkedMaxDay": "2026-10-24",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 23906,
+      "basis": "peak-day",
+      "source": "https://www.futbin.com/27/player/78/gabriel-dos-s-magalhaes",
+      "checkedAt": "2026-12-07T05:51:33.084Z"
     },
     {
       "id": "e1d45511-e81f-5bde-82be-4de572fba3b9",
@@ -1706,7 +1841,16 @@
       "priorMax": 882165,
       "priorMaxDay": "2026-11-06",
       "priorCard": "/27/player/43/melchie-dumornay",
-      "status": "pending"
+      "status": "ok",
+      "checkedAvg": 512643,
+      "checkedMax": 882165,
+      "checkedMaxDay": "2026-11-06",
+      "checkedDays": 30,
+      "bar": 25000,
+      "chosen": 512643,
+      "basis": "average",
+      "source": "https://www.futbin.com/27/player/43/melchie-dumornay",
+      "checkedAt": "2026-12-07T05:51:33.378Z"
     },
     {
       "id": "a666e110-eece-5120-8057-78ec967d26f5",
