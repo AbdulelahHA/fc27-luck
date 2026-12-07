@@ -1139,3 +1139,96 @@ select option {
     transition: opacity 0.2s ease !important;
   }
 }
+
+/* ═════════ waiting for the table ═════════ */
+
+.waiting {
+  display: grid;
+  place-items: center;
+  /* The ladder's own height, so the panel does not resize when the real
+     thing lands in it. */
+  min-height: 15rem;
+}
+
+/*
+ * "ول يا حظك" — the thing one of them actually says when a card drops.
+ *
+ * A light sweeps across it, right to left, the way the words are read, and
+ * the whole phrase breathes with it. It is doing the job a spinner would,
+ * so it has to move; but it is also the first thing anyone sees, so it
+ * should look pleased with itself rather than busy.
+ */
+.waiting-word {
+  margin: 0;
+  font-family: 'Cairo', system-ui, sans-serif;
+  font-weight: 900;
+  /* Arabic needs the room: the dots and descenders sit outside the band
+     Latin type occupies, and a tight line-height clips them. */
+  font-size: clamp(2rem, 9vw, 3.25rem);
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--accent);
+  text-align: center;
+  animation: waiting-breathe 2.4s ease-in-out infinite;
+}
+
+/* The sweep only applies where the text can actually be used as a mask;
+   without this guard an unsupporting browser paints transparent on black. */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .waiting-word {
+    background: linear-gradient(
+      -100deg,
+      var(--s4) 18%,
+      var(--accent) 38%,
+      #ddfff0 50%,
+      var(--accent) 62%,
+      var(--s4) 82%
+    );
+    background-size: 280% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: waiting-sweep 2.4s linear infinite,
+      waiting-breathe 2.4s ease-in-out infinite;
+  }
+}
+
+/* Right to left, following the text. */
+@keyframes waiting-sweep {
+  from {
+    background-position: -140% 0;
+  }
+  to {
+    background-position: 140% 0;
+  }
+}
+
+@keyframes waiting-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+/* Reduced motion: it holds still and simply sits there in the accent. The
+   page still says "Loading the record" to a screen reader either way. */
+@media (prefers-reduced-motion: reduce) {
+  .waiting-word {
+    animation: none !important;
+    background: none !important;
+    color: var(--accent) !important;
+  }
+}
+
+/* Visually hidden, but read aloud. */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

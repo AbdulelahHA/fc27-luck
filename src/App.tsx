@@ -29,6 +29,15 @@ export default function App() {
   const [editing, setEditing] = useState<Pull | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [importing, setImporting] = useState(false)
+  /*
+   * Whether the table has answered yet. Without this the first render — with
+   * no pulls in hand — is indistinguishable from an empty table, so the page
+   * announced "Nothing logged yet" and offered to re-import the record every
+   * single time anyone opened it. Telling someone their record is gone, and
+   * handing them an Import button, is the worst possible thing to say while
+   * you are still asking.
+   */
+  const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
     localStorage.setItem(ME_KEY, me)
@@ -39,6 +48,7 @@ export default function App() {
       ?.list()
       .then(setPulls)
       .catch((e: Error) => setError(e.message))
+      .finally(() => setLoaded(true))
 
   useEffect(() => {
     void reload()
@@ -138,7 +148,15 @@ export default function App() {
 
         {tab === 'table' && viewing === null && (
           <div className="view">
-            {scored ? (
+            {!loaded ? (
+              <section className="panel waiting" aria-busy="true">
+                <p className="waiting-word" dir="rtl" lang="ar">
+                  ول يا حظك
+                </p>
+                {/* Said aloud for anyone who cannot see the animation. */}
+                <p className="vh">Loading the record</p>
+              </section>
+            ) : scored ? (
               <>
                 <section className="panel">
                   <Ladder rows={rows} onPick={setViewing} />
