@@ -122,6 +122,19 @@ churning the database over sub-1% movement in the in-progress month.
 that the repo's record and the database continue to agree — writing the fresher
 figure there would make a later run "correct" the database on a sub-1% drift.
 
+## One thing this run could not do
+
+**The scheduled task `fc27-price-recheck` is still live and still firing every
+four hours.** The brief’s last step is for the run to delete it. Both the delete
+and the pause need a person’s approval, and an unattended run cannot give one,
+so the attempt was refused. Abdulelah needs to delete it himself, or ask Claude
+to in a session he is present for.
+
+It is harmless in the meantime rather than merely cheap: `ledger.json` has no
+`pending` entry left, and a STOP banner at the top of `BRIEF.md` tells any
+further run to do nothing and say so. It will not re-read prices or touch the
+database again.
+
 ## Method, and how it was checked
 
 Prices come from the daily series FUTBIN embeds in each player page, read out of

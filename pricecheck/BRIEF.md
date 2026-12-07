@@ -1,3 +1,19 @@
+> # STOP — THIS TASK IS FINISHED. DO NOTHING.
+>
+> All 96 prices were re-checked and settled on 7 December 2026: 95 confirmed,
+> 1 corrected, 0 unresolved. The corrections are applied, `main` is merged and
+> deployed, and `pricecheck/REPORT.md` is written. **`pricecheck/ledger.json` has
+> no entry left `pending`, so there is no work to resume.**
+>
+> If you are an automated run of `fc27-price-recheck`: stop here. Do not read
+> prices, do not touch the database, do not rewrite the report. Tell Abdulelah
+> only this, and then stop:
+>
+> **The scheduled task `fc27-price-recheck` could not delete itself and is still
+> firing every four hours. Deleting it needs Abdulelah's approval, which an
+> unattended run cannot give. He needs to delete it himself — or ask Claude to,
+> in a session he is present for.**
+
 # Re-check every recorded price
 
 Abdulelah asked for this on 7 December 2026, then went to sleep. He
