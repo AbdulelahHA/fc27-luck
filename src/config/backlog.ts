@@ -104,9 +104,10 @@ export const BACKLOG: BacklogEntry[] = [
   e('Saif', '2026-10', 'Kika', 'normal', false),
   e('Saif', '2026-10', 'Kerkez', 'inform', true),
   e('Saif', '2026-10', 'Saliba', 'normal', true),
-  // Posted in Saif's October list, but pulled in September: she released on
-  // 15 September and Abdulelah confirmed the month was wrong.
-  e('Saif', '2026-09', 'Laudehr', 'hero', false),
+  // The month was queried and confirmed as October. She only failed to score
+  // there while October was being judged at the 250,000 hero bar; at the
+  // 15,000 bar actually in force she clears it on the month average.
+  e('Saif', '2026-10', 'Laudehr', 'hero', false),
   e('Saif', '2026-10', 'Rashford', 'normal', false),
   e('Saif', '2026-10', 'De Jong', 'normal', true),
   e('Saif', '2026-10', 'Khadija Shaw', 'normal', false),
