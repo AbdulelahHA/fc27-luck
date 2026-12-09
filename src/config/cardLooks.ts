@@ -61,6 +61,24 @@ export const LOOKS: Record<string, CardLook> = {
     ink: '#fff0d8',
     effect: 'burst',
   },
+  /*
+   * A special this file has no art for.
+   *
+   * Grey on purpose, and a neutral grey rather than a tinted one: every
+   * other look here carries an event's colours, so the one that means "a
+   * special, and we do not know which" must not read as any of them. FC 27
+   * ships a new promo most weeks, so this is the common case over time, not
+   * an edge case — the list above is art this app happens to have, never a
+   * list of the specials that exist.
+   *
+   * Its label is replaced at lookup with whatever was actually typed.
+   */
+  specialOther: {
+    label: 'Special',
+    background: 'linear-gradient(150deg, #24262a 0%, #3b3e43 52%, #191b1d 100%)',
+    ink: '#e6e8ea',
+    effect: 'sheen',
+  },
   destinedForGlory: {
     label: 'Destined for Glory',
     background: 'linear-gradient(150deg, #06302c 0%, #0d5349 55%, #04201d 100%)',
@@ -112,6 +130,23 @@ export function lookFor(cardType: string, specialType?: string): CardLook {
   if (cardType === 'hero') return LOOKS.hero
   if (cardType === 'icon') return LOOKS.icon
   if (cardType === 'inform') return LOOKS.inform
-  if (cardType === 'special') return LOOKS.starPerformer
+
+  /*
+   * A special outside the seven above.
+   *
+   * This used to fall through to Star Performer, which meant a card typed as
+   * anything else — a new promo, a test — was shown in Star Performer's
+   * orange and labelled "Star Performer" on the plaque, while the line
+   * beneath it read what was actually typed. The row contradicted itself and
+   * claimed an event the pull had nothing to do with.
+   *
+   * It now takes a neutral plaque and is labelled with the typed name. The
+   * list above is a list of art we happen to have, not a list of specials
+   * that exist, and the app should not pretend otherwise.
+   */
+  if (cardType === 'special') {
+    const named = specialType?.trim()
+    return named ? { ...LOOKS.specialOther, label: named } : LOOKS.specialOther
+  }
   return LOOKS.normal
 }

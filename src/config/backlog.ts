@@ -89,7 +89,10 @@ export const BACKLOG: BacklogEntry[] = [
   e('Osama', '2026-11', 'Hakimi', 'normal', true),
   e('Osama', '2026-11', 'Hakimi', 'normal', true),
   e('Osama', '2026-11', 'Lammens', 'special', false, { special: 'UCL RTTK' }),
-  e('Osama', '2026-11', 'Gordon', 'special', false),
+  // Named, because the card is one: FUTBIN has 24712 as Gordon's Star
+  // Performer. It was logged as a bare special and only looked like one
+  // because unnamed specials used to fall through to that art by accident.
+  e('Osama', '2026-11', 'Gordon', 'special', false, { special: 'Star Performer' }),
   e('Osama', '2026-12', 'Donnarumma', 'inform', false),
 
   // ---- Saif ----

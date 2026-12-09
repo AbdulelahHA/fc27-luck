@@ -609,11 +609,19 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
+/* The label is now whatever was typed into "which special", not only the
+   seven names this app ships art for, so it has to survive a long one:
+   three lines, then an ellipsis, rather than growing the plaque. */
 .plaque small {
   font-size: 0.5rem;
   line-height: 1.15;
   opacity: 0.82;
   overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .plaque::after {
