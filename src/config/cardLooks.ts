@@ -15,7 +15,7 @@ export interface CardLook {
   /** Ink that reads on it. */
   ink: string
   /** Which overlay the plaque draws: see the `look-*` rules in the stylesheet. */
-  effect: 'lightning' | 'burst' | 'sheen' | 'trophy' | 'starball' | 'flat'
+  effect: 'lightning' | 'burst' | 'sheen' | 'trophy' | 'starball' | 'surge' | 'flat'
 }
 
 export const LOOKS: Record<string, CardLook> = {
@@ -62,6 +62,25 @@ export const LOOKS: Record<string, CardLook> = {
     effect: 'burst',
   },
   /*
+   * Barclaysmen, the Premier League promo. Colours read off the card art
+   * itself (FUTBIN's 18_pl_barclaysmen_hero): deep navy at the foot rising
+   * through a vivid blue to the bright cyan band across the middle.
+   */
+  barclaysmen: {
+    label: 'Barclaysmen',
+    background: 'linear-gradient(150deg, #0a2a86 0%, #007bfb 44%, #00c8fe 62%, #061a6a 100%)',
+    ink: '#eef8ff',
+    effect: 'surge',
+  },
+  /* The Icon version of the same promo is the inverse: pale ivory and aqua
+     rather than navy, so it takes dark ink. */
+  barclaysmenIcon: {
+    label: 'Barclaysmen Icon',
+    background: 'linear-gradient(150deg, #f1f1e6 0%, #adeee8 48%, #8fd6e5 76%, #96c3ea 100%)',
+    ink: '#0d3448',
+    effect: 'sheen',
+  },
+  /*
    * A special this file has no art for.
    *
    * Grey on purpose, and a neutral grey rather than a tinted one: every
@@ -100,15 +119,44 @@ export const LOOKS: Record<string, CardLook> = {
 }
 
 /** The special names the record actually uses, mapped to a look. */
+/**
+ * What people type in "which special", and the art it means.
+ *
+ * Matched on a flattened form — lower case, letters and digits only — so
+ * "UCL RTTK", "ucl rttk" and "uclrttk" are one key, and a stray capital or
+ * space cannot drop a card to the grey plaque. Several spellings of the same
+ * promo are listed on purpose: this is a free text field typed on a phone,
+ * usually straight after opening a pack.
+ */
 const BY_SPECIAL: Record<string, keyof typeof LOOKS> = {
   Thunder: 'thunderstruck',
+  Thunderstruck: 'thunderstruck',
   'Hall of Fut': 'hallOfFut',
+  'Hall of FUT Unleashed': 'hallOfFut',
   Red: 'red',
   'UCL RTTK': 'uclRttk',
   UEFA: 'uclRttk',
+  'UCL Road to the Knockouts': 'uclRttk',
   'Star Performer': 'starPerformer',
   'Destined for Glory': 'destinedForGlory',
+  // The Premier League promo, December 2026.
+  Barclaysmen: 'barclaysmen',
+  Barclaysman: 'barclaysmen',
+  Barclays: 'barclaysmen',
+  'Barclaysmen Hero': 'barclaysmen',
+  'PL Barclaysmen': 'barclaysmen',
+  'Barclaysmen Icon': 'barclaysmenIcon',
+  'Barclaysmen Icons': 'barclaysmenIcon',
 }
+
+/** Letters and digits only, lower case: "Hall of FUT!" and "halloffut" meet here. */
+const flatten = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
+
+/* A Map, not an object: it has no inherited keys, so a special typed as
+   "constructor" or "toString" finds nothing instead of finding Object's. */
+const SPECIAL_INDEX = new Map(
+  Object.entries(BY_SPECIAL).map(([typed, look]) => [flatten(typed), look]),
+)
 
 /**
  * A card's look. The special it was logged under wins, since that is the
@@ -116,17 +164,15 @@ const BY_SPECIAL: Record<string, keyof typeof LOOKS> = {
  */
 export function lookFor(cardType: string, specialType?: string): CardLook {
   /*
-   * Object.hasOwn, not a bare truthy test. "Which special" is a free text
-   * field, and a plain object answers to "constructor", "toString" and
-   * "valueOf" with inherited values that are perfectly truthy — so those
-   * typed as a special would look up a nonexistent entry, return undefined
-   * from here, and throw on the first property read in the list. The record
-   * is shared, so one person typing it would white-screen that page for
-   * everyone and keep it that way until the row was repaired.
+   * Looked up on the flattened form, through a Map rather than an object.
+   * "Which special" is free text, and a plain object answers to
+   * "constructor", "toString" and "valueOf" with inherited values that are
+   * perfectly truthy — those once returned undefined from here and threw on
+   * the first property read in the list. The record is shared, so one person
+   * typing it white-screened that page for everyone.
    */
-  if (specialType && Object.hasOwn(BY_SPECIAL, specialType)) {
-    return LOOKS[BY_SPECIAL[specialType]]
-  }
+  const key = specialType ? SPECIAL_INDEX.get(flatten(specialType)) : undefined
+  if (key) return LOOKS[key]
   if (cardType === 'hero') return LOOKS.hero
   if (cardType === 'icon') return LOOKS.icon
   if (cardType === 'inform') return LOOKS.inform

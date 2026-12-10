@@ -683,6 +683,21 @@ h3 {
     linear-gradient(122deg, transparent 38%, rgb(255 255 255 / 0.14) 50%, transparent 60%);
 }
 
+/* A band of light driven across the card, as the Barclaysmen art has: a
+   cyan surge through the middle with a white core, over a broad glow. */
+.look-surge::after {
+  background:
+    linear-gradient(
+      101deg,
+      transparent 30%,
+      rgb(120 231 255 / 0.5) 45%,
+      rgb(255 255 255 / 0.42) 50%,
+      rgb(120 231 255 / 0.5) 55%,
+      transparent 70%
+    ),
+    radial-gradient(78% 38% at 50% 56%, rgb(0 200 254 / 0.32), transparent 74%);
+}
+
 .look-flat::after {
   background: linear-gradient(
     122deg,
